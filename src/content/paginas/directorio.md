@@ -17,7 +17,7 @@ hero:
     - Este índice organiza las 32 entidades federativas de México para que el directorio pueda crecer de forma clara, consistente y útil para personas, empresas e instituciones.
     - Cada ficha estatal se habilitará únicamente cuando exista información institucional verificable; esta primera versión no publica estaciones, horarios, teléfonos ni direcciones.
   ctas:
-    - { text: Explorar estaciones de bomberos por estado, href: "#estados", variant: primary }
+    - { text: Estaciones de bomberos por estado, href: "#estados", variant: primary }
     - { text: Contactar sobre el directorio de bomberos, href: /contacto, variant: outline }
 menu:
   items:

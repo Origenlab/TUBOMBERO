@@ -8,4 +8,4 @@ const page = await getEntry('paginas', 'sectores');
 const details = page?.data.sections.find((section) => section.type === 'sectorDetails');
 const description = details?.type === 'sectorDetails' ? details.items.find((item) => item.slug === sector.slug)?.summary : undefined;
 ---
-<CategoryCard label={sector.label} href={href} image={sector.image} imageAlt={sector.imageAlt} blurb={description} ctaLabel={`Ver ${sector.label.toLocaleLowerCase('es-MX')}`} />
+<CategoryCard label={sector.label} href={href} image={sector.image} imageAlt={sector.imageAlt} blurb={description} ctaLabel={sector.label.toLocaleLowerCase('es-MX')} />

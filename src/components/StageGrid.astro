@@ -9,7 +9,7 @@ const { items } = Astro.props;
   {items.map((item, index) => {
     const [primary, ...related] = item.links;
     const href = primary?.href ?? '/contacto';
-    const ctaLabel = primary ? `Ver ${primary.label.toLocaleLowerCase('es-MX')}` : 'Solicitar asesoría';
+    const ctaLabel = primary ? primary.label : 'Solicitar asesoría';
     return <li><CategoryCard label={item.title} blurb={item.desc} href={href} badge={String(index + 1).padStart(2, '0')} ctaLabel={ctaLabel}>
       {related.length > 0 && <ul class="related-links">{related.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>}
     </CategoryCard></li>;

@@ -94,7 +94,7 @@ const featureOf = (slug: string) => {
               badge={category.tag}
               blurb={category.description}
               subcategories={category.subcategories}
-              ctaLabel={`Ver ${category.cta.toLocaleLowerCase('es-MX')}`}
+              ctaLabel={category.cta}
             />
           ))}
         </div>
@@ -123,7 +123,7 @@ const featureOf = (slug: string) => {
       )}
       {section.type === 'guides' && (
         <div class="grid-4">
-          {guides.map((guide) => guide && <ArticleCard title={guide.data.title} excerpt={guide.data.excerpt} href={`/guias/${guide.id}`} cta={`Leer guía de ${guide.data.keyword}`} image={guide.data.image ? img(guide.data.image) : undefined} imageAlt={guide.data.imageAlt} />)}
+          {guides.map((guide) => guide && <ArticleCard title={guide.data.title} excerpt={guide.data.excerpt} href={`/guias/${guide.id}`} cta={`Guía de ${guide.data.keyword}`} image={guide.data.image ? img(guide.data.image) : undefined} imageAlt={guide.data.imageAlt} />)}
         </div>
       )}
     </div>

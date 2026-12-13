@@ -7,7 +7,7 @@ interface Props { eyebrow?: string; title: string; titleAccent?: string; desc?: 
 const { eyebrow = 'Cómo trabajamos', title, titleAccent, desc, body = [], steps } = Astro.props;
 const routes = [
   { href: '/contacto', label: 'Iniciar solicitud', media: SERVICES[0] },
-  { href: '/productos', label: 'Ver catálogo de equipo', media: CATEGORIES[0] },
+  { href: '/productos', label: 'catálogo de equipo', media: CATEGORIES[0] },
   { href: '/contacto', label: 'Solicitar asesoría', media: SERVICES[3] },
 ];
 ---
