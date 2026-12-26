@@ -141,4 +141,44 @@ const paginas = defineCollection({
   }).strict(),
 });
 
-export const collections = { guias, paginas };
+const texto = z.string().trim().min(1);
+const slugProducto = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const campoValor = z.object({ campo: texto, valor: texto }).strict();
+
+const productos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/productos' }),
+  schema: z.object({
+    marca: texto,
+    modelo: texto,
+    nombre: texto,
+    title: texto.max(60),
+    description: texto.min(100).max(155),
+    h1: texto,
+    resumen: texto,
+    imagenes: z.array(z.object({
+      src: texto, alt: texto, pie: z.literal('Imagen ilustrativa, no es fotografía del producto'),
+    }).strict()).length(3),
+    datosClave: z.array(campoValor).min(1),
+    requisitos: z.array(z.object({
+      tema: z.enum(['Agua', 'Presión', 'Conexión', 'Espuma', 'Operación']),
+      dato: texto, fuente: texto, comoComprobarlo: texto,
+    }).strict()).length(5).refine(filas => new Set(filas.map(fila => fila.tema)).size === 5,
+      'Los requisitos deben cubrir agua, presión, conexión, espuma y operación'),
+    practica: z.array(z.object({ paso: texto, detalle: texto, fuente: texto }).strict()).min(1),
+    especificaciones: z.array(campoValor).min(1),
+    numerosParte: z.array(z.object({ numero: texto, descripcion: texto }).strict()),
+    documentos: z.array(texto).min(1),
+    faq: z.array(z.object({ question: texto, answer: texto }).strict()).min(1),
+    relacionados: z.array(slugProducto),
+    opcionesFormulario: z.array(texto),
+    selector: z.object({
+      caudal: z.array(z.enum(['mano', 'medio', 'alto'])).min(1),
+      espuma: z.array(z.enum(['accesorio', 'autoeductora'])).min(1),
+    }).strict(),
+    comparativa: z.object({
+      caudal: texto, presion: texto, entrada: texto, peso: texto, documento: texto,
+    }).strict(),
+  }).strict(),
+});
+
+export const collections = { guias, paginas, productos };

@@ -16,6 +16,8 @@ interface Props {
   titleAccent?: string
   desc?: string
   body?: string[]
+  producto?: string
+  modelos?: string[]
   textareaPlaceholder?: string
   help?: Help
 }
@@ -32,6 +34,8 @@ const {
     'Reunimos las preguntas más frecuentes para que llegues al primer contacto con todo claro.',
     '¿Tu duda no está aquí? Usa el formulario y te respondemos directamente por WhatsApp.',
   ],
+  producto,
+  modelos = [],
   textareaPlaceholder = 'Superficie aproximada, equipo con el que ya cuentas y fecha en que lo necesitas',
   help = {
     eyebrow: '¿No encuentras tu respuesta?',
@@ -55,7 +59,7 @@ const STATES = [
 ] as const
 const waReady = Boolean(waNumber)
 // Enlace directo sin JS: mismo número del SSoT con el mensaje de cotización precargado.
-const waFallback = waUrl(WA_MESSAGES.cotizar)
+const waFallback = producto ? waUrl(`${WA_MESSAGES.cotizar} Producto: ${producto}`) : waUrl(WA_MESSAGES.cotizar)
 ---
 
 <section id={id} class="fwc">
@@ -92,7 +96,13 @@ const waFallback = waUrl(WA_MESSAGES.cotizar)
 
             <div class="fwc__field"><label class="fwc__label" for="fwc-sector">Tipo de instalación</label><div class="fwc__select-wrap"><select id="fwc-sector" name="sector" class="fwc__input fwc__select"><option value="" selected>Selecciona…</option>{SECTORS.map((sector) => <option value={sector.label}>{sector.label}</option>)}</select><span class="fwc__chevron" aria-hidden="true"><Icon name="chevron-down" size={16} /></span></div></div></div>
 
-            <div class="fwc__field"><label class="fwc__label" for="fwc-interest">Equipo o servicio de interés<span class="fwc__req" aria-hidden="true">*</span></label><div class="fwc__select-wrap"><select id="fwc-interest" name="interest" class="fwc__input fwc__select" required><option value="" disabled selected>Selecciona una opción…</option><optgroup label="Categorías">{CATEGORIES.map((category) => <option value={category.label}>{category.label}</option>)}</optgroup><optgroup label="Servicios">{SERVICES.map((service) => <option value={service.label}>{service.label}</option>)}</optgroup></select><span class="fwc__chevron" aria-hidden="true"><Icon name="chevron-down" size={16} /></span></div></div>
+            <div class="fwc__field"><label class="fwc__label" for="fwc-interest">Equipo o servicio de interés<span class="fwc__req" aria-hidden="true">*</span></label><div class="fwc__select-wrap"><select id="fwc-interest" name="interest" class="fwc__input fwc__select" required>{producto || modelos.length ? <>
+              {producto && <option value={producto}>{producto}</option>}
+              {modelos.map(modelo => {
+                const opcion = producto ? `${producto} — ${modelo}` : modelo;
+                return <option value={opcion}>{opcion}</option>;
+              })}
+            </> : <><option value="" disabled selected>Selecciona una opción…</option><optgroup label="Categorías">{CATEGORIES.map((category) => <option value={category.label}>{category.label}</option>)}</optgroup><optgroup label="Servicios">{SERVICES.map((service) => <option value={service.label}>{service.label}</option>)}</optgroup></>}</select><span class="fwc__chevron" aria-hidden="true"><Icon name="chevron-down" size={16} /></span></div></div>
 
             <div class="fwc__field fwc__field--grow"><label class="fwc__label" for="fwc-detail">Detalle de tu necesidad</label><textarea id="fwc-detail" name="detail" class="fwc__input fwc__textarea" placeholder={textareaPlaceholder} rows="4" maxlength="600"></textarea></div>
 

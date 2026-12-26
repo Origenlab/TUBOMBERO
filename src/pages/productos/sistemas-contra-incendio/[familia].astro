@@ -1,0 +1,48 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import PageLayout from '@layouts/PageLayout.astro';
+import Hero from '@components/Hero.astro';
+import SectionMenu from '@components/SectionMenu.astro';
+import ProseTable from '@components/ProseTable.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import PageSections from '@components/PageSections.astro';
+import SelectorProductos from '@components/SelectorProductos.astro';
+import { familia, padres } from '@lib/familia-productos';
+
+interface Props { productos: CollectionEntry<'productos'>[] }
+
+export async function getStaticPaths() {
+  const productos = await getCollection('productos');
+  return productos.length ? [{ params: { familia: familia.slug }, props: { productos } }] : [];
+}
+const { productos } = Astro.props;
+const entrada = await getEntry('paginas', familia.href.slice(1));
+if (!entrada) throw new Error(`Falta la entrada de ${familia.href}`);
+const { Content } = await render(entrada);
+const { seoTitle, title, breadcrumb, description, hero, menu, sections } = entrada.data;
+---
+<PageLayout title={seoTitle} description={description} canonical={familia.href}
+  breadcrumbs={[...padres, { label: breadcrumb }]} pageType="category"
+  schemaData={{ faqs: sections.flatMap(s => s.type === 'faq' ? s.items : []), list: { name: title, description, path: familia.href, items: productos.map(p => ({ name: p.data.nombre, path: `${familia.href}/${p.id}` })) } }}>
+  <Hero badge={hero.badge} title={hero.title} accent={hero.accent} after={hero.after} descRight={hero.paragraphs} ctas={hero.ctas} />
+  <SectionMenu items={menu.items} cta={menu.cta} />
+  <SelectorProductos productos={productos} />
+  <section class="container">
+    <SectionHeading id="comparativa" title="Comparativa de boquillas y monitores" />
+    <ProseTable labelId="comparativa">
+      <table class="comparativa">
+        <thead><tr>{['Equipo', 'Caudal', 'Presión', 'Entrada', 'Peso', 'Documento'].map(t => <th scope="col">{t}</th>)}</tr></thead>
+        <tbody>{productos.map(({ id, data: { nombre, comparativa } }) => <tr>
+          <th scope="row"><a href={`${familia.href}/${id}`}>{nombre}</a></th>
+          <td>{comparativa.caudal}</td><td>{comparativa.presion}</td><td>{comparativa.entrada}</td>
+          <td>{comparativa.peso}</td><td>{comparativa.documento}</td>
+        </tr>)}</tbody>
+      </table>
+    </ProseTable>
+  </section>
+  {sections.length > 0 && <PageSections sections={sections} Content={Content} />}
+</PageLayout>
+
+<style>
+  .comparativa th[scope="row"] a { color: inherit; }
+</style>

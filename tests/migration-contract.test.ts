@@ -90,11 +90,11 @@ describe('contrato de migración a Astro 7', () => {
     expect(contact).toContain('<script is:inline define:vars={{ waNumber }}>');
   });
 
-  it('declara sólo las colecciones que tienen contenido publicado', () => {
+  it('declara las colecciones de guías, páginas y fichas de producto', () => {
     const contentConfig = read('src/content.config.ts');
 
-    expect(contentConfig).toContain('export const collections = { guias, paginas };');
-    expect(contentConfig).not.toContain('const productos = defineCollection');
+    expect(contentConfig).toContain('export const collections = { guias, paginas, productos };');
+    expect(contentConfig).toContain('const productos = defineCollection');
     expect(contentConfig).not.toContain('const casos = defineCollection');
   });
 

@@ -16,7 +16,7 @@
     "check:demo": "node scripts/check-demo.mjs",
     "check:url-shape": "node scripts/check-url-shape.mjs",
     "check:budget": "node scripts/check-budget.mjs",
-    "postbuild": "node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs && node scripts/check-anclas.mjs",
+    "postbuild": "node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs && node scripts/check-anclas.mjs && node scripts/check-productos.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

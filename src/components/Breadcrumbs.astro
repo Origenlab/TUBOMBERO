@@ -150,8 +150,8 @@ const PUNTOS = [
   .breadcrumb-bar { background: var(--c-surface, var(--color-gray-50, var(--c-surface))); border-bottom: 1px solid var(--c-border, var(--border, var(--c-border))); }
   .breadcrumb { max-width: var(--container-max, 1400px); margin-inline: auto; padding: var(--sp-3, .75rem) var(--container-px, 1.5rem); }
   .breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1, .25rem); list-style: none; margin: 0; padding: 0; }
-  .breadcrumb__item { display: inline-flex; align-items: center; gap: var(--sp-1, .25rem); }
-  .breadcrumb__link { display: inline-flex; align-items: center; font-size: var(--text-xs, .8125rem); color: var(--text-muted, var(--c-muted, var(--c-muted))); text-decoration: none; }
+  .breadcrumb__item { min-width: 0; max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: var(--sp-1, .25rem); }
+  .breadcrumb__link { min-width: 0; display: inline-flex; align-items: center; font-size: var(--text-xs, .8125rem); color: var(--text-muted, var(--c-muted, var(--c-muted))); text-decoration: none; }
   .breadcrumb__link:hover { color: var(--color-red, var(--c-primary, var(--c-primary))); text-decoration: underline; }
   .breadcrumb__current { display: inline-flex; align-items: center; font-size: var(--text-xs, .8125rem); color: var(--c-ink, var(--color-gray-900, var(--c-ink-2))); font-weight: var(--weight-medium, 500); }
   .breadcrumb__sepwrap { display: inline-flex; align-items: center; gap: var(--sp-1, .25rem); }
