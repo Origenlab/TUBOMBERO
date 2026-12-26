@@ -14,12 +14,32 @@ const { message = ('default' in WA_MESSAGES ? 'default' : Object.keys(WA_MESSAGE
 const href = waUrl(WA_MESSAGES[message])
 ---
 
-{href && (<a href={href} class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" title={label}>
+{href && (<aside aria-label="Atención por WhatsApp"><a href={href} class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" title={label}>
   <Icon name="whatsapp" size={26} />
   <span class="wa-float__label">{label}</span>
-</a>)}
+</a></aside>)}
 
+<script is:inline>
+  (() => {
+    const button = document.querySelector('.wa-float')
+    if (!button) return
+    const targets = document.querySelectorAll('main a, main button, main input, main select, main textarea, main summary, main label, #cotizar, footer')
+    const controls = Array.from(targets)
+    const collides = (a, b) => b.width && b.height && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+    function update() {
+      const box = button.getBoundingClientRect()
+      button.classList.toggle('is-hidden', controls.some(el => collides(box, el.getBoundingClientRect())))
+    }
+    update()
+    document.fonts.ready.then(update)
+    addEventListener('load', update)
+    document.addEventListener('toggle', update, true)
+    addEventListener('scroll', update, {passive:true})
+    addEventListener('resize', update)
+  })()
+</script>
 <style>
+  .wa-float.is-hidden { visibility: hidden; pointer-events: none; }
   .wa-float {
     position: fixed;
     bottom: var(--sp-6, 1.5rem);
@@ -50,5 +70,5 @@ const href = waUrl(WA_MESSAGES[message])
       right: max(1rem, env(safe-area-inset-right));
     }
   }
-  body.menu-open .wa-float { display: none; }
+  :global(body.menu-open) .wa-float { display: none; }
 </style>

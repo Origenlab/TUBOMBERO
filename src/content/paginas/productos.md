@@ -66,6 +66,7 @@ sections:
           - { label: Equipo de protección para brigadas, href: /productos/equipo-para-bomberos-y-brigadas }
           - { label: Herramientas para bomberos, href: /productos/herramientas-para-bomberos }
           - { label: Equipo de rescate para brigadas, href: /productos/rescate-y-accesorios }
+          - { label: Torreta manual vehicular Rosenbauer RM8M, href: /productos/sistemas-contra-incendio/boquillas-y-monitores/rosenbauer-rm8m }
   - type: prose
     id: seleccion
     eyebrow: Selección por riesgo
@@ -104,6 +105,6 @@ sections:
 | Oficinas, comercios y escuelas | [Extintores contra incendio](/productos/extintores-y-emergencia), [detección y alarma](/productos/deteccion-y-alarma), [señalamientos de protección civil](/productos/senalizacion-y-evacuacion) | Rutas de evacuación señalizadas, extintores accesibles y cobertura de detección de humo |
 | Cocinas industriales y restaurantes | Extintores de agente húmedo para aceites y grasas, [detección y alarma](/productos/deteccion-y-alarma) | Que el agente extintor sea adecuado para fuegos de aceite de cocina |
 | Cuartos eléctricos y centros de datos | Extintores de agentes limpios o CO₂, detección temprana de humo | Que el agente no dañe el equipo eléctrico o electrónico protegido |
-| Almacenes de líquidos inflamables | Extintores de espuma AFFF, [red contra incendios](/productos/sistemas-contra-incendio) | Compatibilidad del agente con el líquido almacenado y suministro de agua |
-| Naves industriales y bodegas | [Red contra incendios](/productos/sistemas-contra-incendio), [gabinetes e hidrantes](/productos/gabinetes-e-hidrantes), detección y alarma | Cobertura de mangueras por nivel, presión disponible y accesos para bomberos |
-| Brigadas internas y cuerpos de bomberos | [Equipo de protección para brigadas](/productos/equipo-para-bomberos-y-brigadas), [herramientas para bomberos](/productos/herramientas-para-bomberos), [equipo de rescate](/productos/rescate-y-accesorios) | Tallas, normas de fabricación del equipo y capacitación de quienes lo usarán |
+| Almacenes de líquidos inflamables | Extintores de espuma AFFF, [red contra incendios](/productos/sistemas-contra-incendio), [boquilla autoeductora National Foam Gladiator Mid-Range](/productos/sistemas-contra-incendio/boquillas-y-monitores/national-foam-gladiator-mid-range) | Compatibilidad del agente con el líquido almacenado y suministro de agua |
+| Naves industriales y bodegas | [Red contra incendios](/productos/sistemas-contra-incendio), [gabinetes e hidrantes](/productos/gabinetes-e-hidrantes), detección y alarma, [boquillas y monitores para brigadas](/productos/sistemas-contra-incendio/boquillas-y-monitores) | Cobertura de mangueras por nivel, presión disponible y accesos para bomberos |
+| Brigadas internas y cuerpos de bomberos | [Equipo de protección para brigadas](/productos/equipo-para-bomberos-y-brigadas), [herramientas para bomberos](/productos/herramientas-para-bomberos), [equipo de rescate](/productos/rescate-y-accesorios), [pitones de mano Rosenbauer SELECT FLOW](/productos/sistemas-contra-incendio/boquillas-y-monitores/rosenbauer-select-flow) | Tallas, normas de fabricación del equipo y capacitación de quienes lo usarán |

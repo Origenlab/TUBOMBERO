@@ -1,0 +1,165 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { img } from '@lib/images';
+import PageLayout from '@layouts/PageLayout.astro';
+import { tamanosVisor, vistaPrincipal } from '@lib/vistas-producto';
+import { CONTACT, waUrl, telUrl } from '@config/site';
+import TablaPartes from '@components/TablaPartes.astro';
+import SectionMenu from '@components/SectionMenu.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import ProseTable from '@components/ProseTable.astro';
+import FAQWithContact from '@components/FAQWithContact.astro';
+import VisorProducto from '@components/VisorProducto.astro';
+import { familia, padres } from '@lib/familia-productos';
+
+interface Props { producto: CollectionEntry<'productos'> }
+
+export async function getStaticPaths() {
+  const productos = await getCollection('productos');
+  return productos.map(producto => ({
+    params: { familia: familia.slug, slug: producto.id },
+    props: { producto },
+  }));
+}
+const { producto } = Astro.props;
+const p = producto.data;
+const { Content } = await render(producto);
+const entradaFamilia = await getEntry('paginas', familia.href.slice(1));
+if (!entradaFamilia) throw new Error(`Falta la entrada de ${familia.href}`);
+const relacionados = await Promise.all(p.relacionados.map(async slug => {
+  const relacionado = await getEntry('productos', slug);
+  if (!relacionado || slug === producto.id) throw new Error(`Relacionado inválido en ${producto.id}: ${slug}`);
+  return relacionado;
+}));
+const menu = [
+  { label: 'Requisitos de la empresa', href: '#requisitos' },
+  { label: 'Primera práctica de la brigada', href: '#practica' },
+  { label: p.numerosParte.length ? 'Números de parte' : 'Configuración', href: '#numeros-de-parte' },
+  { label: 'Preguntas frecuentes', href: '#preguntas-frecuentes' },
+];
+const principal = await vistaPrincipal(p.imagenes[0].src);
+---
+<PageLayout title={p.title} description={p.description} canonical={`${familia.href}/${producto.id}`}
+  breadcrumbs={[...padres, { label: entradaFamilia.data.breadcrumb, href: familia.href }, { label: p.nombre }]}
+  schemaData={{ faqs: p.faq }}>
+  <link slot="head" rel="preload" as="image" type="image/avif" href={principal.src} imagesrcset={principal.srcSet.attribute} imagesizes={tamanosVisor} fetchpriority="high" />
+  <header class="portada"><div class="container presentacion">
+    <div class="titulo"><span>{p.marca}</span><h1>{p.h1}</h1></div>
+    <div class="vistas"><VisorProducto imagenes={p.imagenes} /></div>
+    <div class="resumen">
+      <p>{p.resumen}</p>
+      <div class="acciones"><a href={waUrl(`Quiero cotizar ${p.nombre}.`)}>Cotizar {p.modelo} por WhatsApp</a>
+        <a href={telUrl()}>Llamar al {CONTACT.phone}</a></div>
+      <dl class="datos">{p.datosClave.map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl>
+    </div>
+  </div></header>
+  <SectionMenu items={menu} cta={{ label: `Cotización de ${p.modelo}`, href: '#cotizar' }} />
+  <article class="container ficha" aria-label={p.nombre}>
+    <div class="editorial"><Content /></div>
+
+    <section aria-labelledby="requisitos">
+      <SectionHeading id="requisitos" title="Lo que tu empresa necesita antes de pedirlo" />
+      <dl class="requisitos">{p.requisitos.map(r => <div><dt>{r.tema}</dt><dd>
+        <p>{r.dato}<small>Dato del equipo: <cite>{r.fuente}</cite></small></p>
+        <p><strong>Cómo comprobarlo (orientación de Tu Bombero)</strong> {r.comoComprobarlo}</p>
+      </dd></div>)}</dl>
+    </section>
+    <section aria-labelledby="practica">
+      <SectionHeading id="practica" title="Primera práctica de la brigada" />
+      <p role="note">Los datos del equipo salen del documento que se cita en cada paso. El orden y la dinámica del ejercicio son orientación de Tu Bombero; no son un curso ni sustituyen la capacitación de la brigada.</p>
+      <ol class="practica">{p.practica.map(item => <li><strong>{item.paso}</strong><p>{item.detalle}</p><small>Dato del equipo: <cite>{item.fuente}</cite></small></li>)}</ol>
+    </section>
+    <section class="especificaciones">
+      <SectionHeading id="especificaciones" title="Especificaciones del equipo" />
+      <ProseTable labelId="especificaciones"><table>
+        <thead><tr><th scope="col">Especificación</th><th scope="col">Valor</th></tr></thead>
+        <tbody>{p.especificaciones.map(e => <tr><th scope="row">{e.campo}</th><td>{e.valor}</td></tr>)}</tbody>
+      </table></ProseTable>
+    </section>
+    <section aria-labelledby="numeros-de-parte">
+      <SectionHeading id="numeros-de-parte" title={p.numerosParte.length ? 'Números de parte' : 'Configuración para cotizar'} />
+      {p.numerosParte.length ? <TablaPartes filas={p.numerosParte.slice(0, 7)} /> :
+        <p>La hoja técnica del fabricante no publica claves de pedido. Indica la versión estándar o autoeductora y la brida (DN50 o 2½″ AG) en la <a href="#cotizar">cotización de {p.modelo}</a>.</p>}
+      {p.numerosParte.length > 7 && <details><summary>Mostrar las {p.numerosParte.length - 7} claves restantes ({p.numerosParte.length} en total)</summary>
+        <TablaPartes filas={p.numerosParte.slice(7)} /></details>}
+    </section>
+    <section class="documentos" aria-labelledby="documentos"><SectionHeading id="documentos" title="Documentos de referencia" />
+      <ul>{p.documentos.map(doc => <li>{doc}</li>)}</ul>
+    </section>
+    {relacionados.length > 0 && <nav class="relacionados" aria-label="Productos relacionados">
+      <SectionHeading title="Productos relacionados" />
+      <ul>{relacionados.map(r => <li>
+        <figure>
+          <Picture src={img(r.data.imagenes[0].src)} alt={r.data.imagenes[0].alt}
+            widths={[400, 640]} width={640} height={480} formats={['avif', 'webp']} fallbackFormat="avif"
+            sizes="(min-width: 768px) 32vw, 92vw" loading="lazy" />
+          <figcaption>Imagen ilustrativa</figcaption>
+        </figure>
+        <span>{r.data.marca}</span>
+        <a href={`${familia.href}/${r.id}`}>{r.data.nombre}</a>
+      </li>)}</ul>
+    </nav>}
+  </article>
+  <FAQWithContact id="preguntas-frecuentes" items={p.faq} producto={p.nombre} modelos={p.opcionesFormulario} />
+</PageLayout>
+<style>
+  :global(#main-content p) { width:100%; max-width:none; }
+  .portada { color: white; background: radial-gradient(ellipse at top left,#522124,transparent 55%),linear-gradient(155deg,#080808,#242424); padding-block: clamp(1.75rem,5vw,4rem); }
+  .presentacion { display:grid; gap:clamp(1rem,3vw,2.5rem); align-items:center; }
+  .presentacion h1 { color:inherit; line-height:1.13; font-size:clamp(1.75rem,4vw,2.75rem); margin:.5rem 0 0; }
+  .resumen p { color:inherit; }
+  .acciones { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0; }
+  .acciones a, summary { padding:12px 16px; border-radius:8px; border:1px solid currentColor; font-weight:600; }
+  .acciones a { color:white; } .acciones a:first-child { background:var(--c-primary); border-color:var(--c-primary); }
+  .datos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .datos div { padding:.65rem; background:#ffffff12; border:1px solid #ffffff38; border-radius:8px; }
+  .vistas { width:100%; max-width:688px; justify-self:center; }
+  .ficha section { padding-block:1rem; }
+  .requisitos > div, .practica li { padding:1rem; border:1px solid var(--c-border); border-radius:10px; background:var(--c-surface); }
+  .requisitos, .practica { display:grid; gap:12px; }
+  .practica { padding-left:1.5rem; }
+  small { display:block; margin-block:.4rem; }
+  [role=note] { padding:1rem; border-inline-start:4px solid var(--c-primary); background:#fdefef; }
+  summary { cursor:pointer; margin-block:1rem; }
+  .editorial :global(h2:not(:first-child)) { margin-top:1.5rem; }
+  .editorial :global(p), .ficha p { max-width:none; width:100%; }
+  @media (min-width:768px) { .practica { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:2.5rem; } .practica li:last-child:nth-child(odd) { grid-column:1/-1; } }
+  @media (min-width:1024px) {
+    .presentacion { grid-template-columns:1.05fr .95fr; grid-template-areas:"titulo vistas" "resumen vistas"; }
+    .titulo { grid-area:titulo; align-self:end; } .resumen { grid-area:resumen; align-self:start; } .vistas { grid-area:vistas; }
+    .requisitos > div { display:grid; grid-template-columns:1fr 4fr; gap:1rem; }
+    .requisitos dd { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; }
+  }
+  .ficha { display: grid; gap: var(--sp-8); padding-block: var(--sp-8); overflow-wrap: anywhere; }
+  .ficha > * { min-width: 0; }
+  dt { font-weight: var(--weight-semibold); }
+  dd { margin-inline-start: 0; }
+  .ficha :global(a) { color:var(--c-primary-dark); text-decoration:underline; text-underline-offset:.15em; }
+  .acciones a { text-decoration:none; }
+  .acciones a:hover, .acciones a:focus-visible { text-decoration:underline; text-underline-offset:.2em; }
+  .acciones a:focus-visible { outline:2px solid white; outline-offset:3px; }
+  .documentos :global(.sech) { margin-bottom:var(--sp-3); }
+  .documentos ul { margin:0; padding-inline-start:1.5rem; }
+  .documentos li + li { margin-top:.4rem; }
+  .documentos li::marker { color:var(--c-primary-dark); }
+  .relacionados ul { display:grid; list-style:none; margin:0; padding:0; gap:1rem; }
+  .relacionados li { display:grid; align-content:start; gap:.5rem; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
+  .relacionados figure { margin:0; }
+  .relacionados :global(img) { display:block; width:100%; height:auto; border-radius:8px; }
+  .relacionados figcaption { font-size:.8125rem; color:var(--c-muted); }
+  .relacionados a { font-weight:var(--weight-semibold); }
+  @media (min-width:768px) {
+    .relacionados ul { grid-template-columns:repeat(auto-fit,minmax(min(100%,max(14rem,30%)),1fr)); }
+  }
+  @media (min-width:1024px) {
+    .requisitos dd p, .requisitos small:last-child { margin-block-end:0; }
+    .requisitos dd p { margin-block-start:0; }
+  }
+  @media (max-width:767px) {
+    .especificaciones table { display:block; min-width:0; border:0; }
+    .especificaciones thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    .especificaciones tbody, .especificaciones tr, .especificaciones tbody th, .especificaciones td { display:block; }
+    .especificaciones tr + tr { margin-top:.75rem; }
+  }
+</style>

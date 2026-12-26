@@ -111,3 +111,5 @@ sections:
 | Mantenimiento | Pruebas y servicio periódico de cada equipo | Inspección de puertas, sellos y recubrimientos tras cada remodelación |
 | Objetivo principal | Apagar o controlar el incendio | Proteger rutas de evacuación y estructura |
 | Dato de diseño clave | Tipo de fuego y área a cubrir | Resistencia al fuego en minutos y [carga de fuego](/guias/carga-de-fuego) |
+
+Dentro de la protección activa también cuentan los equipos que opera la brigada, como la [boquilla Akron Mercury 4446](/productos/sistemas-contra-incendio/boquillas-y-monitores/akron-mercury-4446) para monitor.

@@ -1,0 +1,81 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { img } from '@lib/images';
+import SectionHeading from '@components/SectionHeading.astro';
+import { familia } from '@lib/familia-productos';
+
+interface Props { productos: CollectionEntry<'productos'>[] }
+const { productos } = Astro.props;
+const caudales = [
+  ['mano', 'Hasta 400 l/min'],
+  ['medio', 'De 250 a 500 GPM'],
+  ['alto', 'De 750 a 1250 GPM'],
+] as const;
+const espumas = [
+  ['accesorio', 'Con accesorio aparte'],
+  ['autoeductora', 'Autoeductora en la boquilla'],
+] as const;
+const filtrosCaudal = caudales.map(([id, label]) => ({
+  id, label, coincide: (p: CollectionEntry<'productos'>) => p.data.selector.caudal.includes(id),
+}));
+const filtrosEspuma = espumas.map(([id, label]) => ({
+  id, label, coincide: (p: CollectionEntry<'productos'>) => p.data.selector.espuma.includes(id),
+}));
+const grupos = [
+  { nombre: 'caudal', label: 'Caudal que quieres manejar', filtros: filtrosCaudal },
+  { nombre: 'espuma', label: 'Espuma', filtros: filtrosEspuma },
+];
+const filtros = [...filtrosCaudal, ...filtrosEspuma];
+const reglas = filtros.map(f => `#selector:has(#${f.id}:checked) li:not(.${f.id}) { display:none }`);
+for (const caudal of [undefined, ...filtrosCaudal]) {
+  for (const medio of [undefined, ...filtrosEspuma]) {
+    if (productos.some(p => (!caudal || caudal.coincide(p)) && (!medio || medio.coincide(p)))) continue;
+    reglas.push(`#selector:has(#${caudal?.id ?? 'caudal-todos'}:checked):has(#${medio?.id ?? 'espuma-todos'}:checked) .sin-resultados { display:block }`);
+  }
+}
+---
+<section id="selector" class="container" aria-labelledby="titulo-selector">
+  <SectionHeading id="titulo-selector" title="¿Con qué cuenta tu empresa?" />
+  <p>El grupo indica el caudal que publica el fabricante; la presión y el caudal reales se miden en la instalación.</p>
+  <div class="controles">
+    {grupos.map(g => <fieldset>
+      <legend>{g.label}</legend>
+      <label><input type="radio" id={`${g.nombre}-todos`} name={g.nombre} checked /> Cualquiera</label>
+      {g.filtros.map(f => <label><input type="radio" name={g.nombre} id={f.id} /> {f.label}</label>)}
+    </fieldset>)}
+  </div>
+  <ul aria-label="Productos que coinciden">
+    {productos.map(p => <li class:list={filtros.filter(f => f.coincide(p)).map(f => f.id)}>
+      <figure><Picture src={img(p.data.imagenes[0].src)} alt={p.data.imagenes[0].alt} widths={[400,640]} width={640} height={480}
+        formats={['avif','webp']} fallbackFormat="avif" sizes="(min-width:1024px) 30vw, (min-width:768px) 46vw, 92vw" loading="lazy" />
+        <figcaption>Imagen ilustrativa</figcaption></figure>
+      <span>{p.data.marca}</span><h3>{p.data.nombre}</h3>
+      <p>{p.data.resumen}</p>
+      <dl>{p.data.datosClave.slice(0,3).map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl>
+      <a href={`${familia.href}/${p.id}`}>{p.data.nombre}</a>
+    </li>)}
+  </ul>
+  <p class="sin-resultados">Ninguna ficha coincide con esta selección.</p>
+</section>
+<style is:inline set:html={reglas.join('\n')} />
+<style>
+  #selector { padding-block:clamp(2rem,4vw,4rem); }
+  ul { list-style:none; display:grid; gap:1.25rem; padding:0; margin-block:1.5rem; }
+  li { min-width:0; display:flex; flex-direction:column; align-items:flex-start; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
+  figure { width:100%; margin:0 0 1rem; } figure :global(img) { width:100%; height:auto; border-radius:8px; }
+  figcaption { font-size:.75rem; color:var(--c-muted); }
+  li span { font-weight:700; color:var(--c-primary-dark); } li p { width:100%; max-width:none; }
+  li a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; padding:.6rem 1rem; margin-top:auto; border-radius:8px; background:var(--c-primary); color:white; }
+  li a:hover, li a:focus-visible { background:var(--c-primary-dark); text-decoration:underline; }
+  li a:focus-visible { outline:2px solid var(--c-primary-dark); outline-offset:3px; }
+  dl { margin:1rem 0; } dt { font-weight:700; } dd { margin:0 0 .5rem; }
+  @media(min-width:768px) { ul, .controles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(min-width:1024px) { ul { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .controles, .sin-resultados { display: none; }
+  @supports selector(:has(*)) { .controles { display: grid; gap: var(--sp-3); } }
+  fieldset { min-width:0; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
+  label { display: inline-block; padding:.6rem .85rem; margin:.25rem; min-height:44px; border-radius:999px; border:1px solid var(--c-border); }
+  label:has(:checked) { background:var(--c-primary); color:white; }
+  label:has(:focus-visible) { outline:2px solid var(--c-primary); outline-offset:2px; }
+</style>

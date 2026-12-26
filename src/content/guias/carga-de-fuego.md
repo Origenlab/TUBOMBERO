@@ -54,7 +54,7 @@ Los valores exactos dependen de la composición y la humedad de cada producto. P
 | Polietileno y polipropileno | 43 a 46 MJ/kg |
 | Gasolina y diésel | 43 a 46 MJ/kg |
 
-La tabla muestra por qué un almacén con **plásticos o líquidos inflamables** puede tener una carga de fuego mucho mayor que otro con la misma cantidad de papel.
+La tabla muestra por qué un almacén con **plásticos o líquidos inflamables** puede tener una carga de fuego mucho mayor que otro con la misma cantidad de papel. Cuando hay varias áreas con líquidos inflamables, una [boquilla de tres caudales National Foam Gladiator Tri-Flow](/productos/sistemas-contra-incendio/boquillas-y-monitores/national-foam-gladiator-tri-flow) permite cambiar de caudal sin cambiar de equipo.
 
 ## Ejemplo de cálculo
 
@@ -75,7 +75,7 @@ En edificios industriales, establecimientos comerciales y oficinas, el análisis
 
 - **Ubicar las áreas críticas** del inmueble y priorizarlas en la inspección.
 - **Separar los materiales** con más energía en sectores de incendio delimitados con [materiales resistentes al fuego](/guias/materiales-resistentes-al-fuego) y puertas cortafuego.
-- **Dimensionar los medios de extinción**: extintores, red contra incendios y sistemas automáticos.
+- **Dimensionar los medios de extinción**: extintores, red contra incendios y sistemas automáticos. En patios y almacenes con toma de 2½″, un [monitor portátil Akron Brass Mercury 3444](/productos/sistemas-contra-incendio/boquillas-y-monitores/akron-mercury-quick-attack-le) amplía el alcance de la brigada si la red sostiene su caudal.
 - **Proteger la estructura** de acero con [pintura intumescente](/guias/pintura-intumescente) donde la carga de fuego lo justifique.
 - **Controlar el almacenamiento** de líquidos inflamables en gabinetes de seguridad.
 - **Documentar el inventario** de materiales combustibles para la evaluación de riesgos.
