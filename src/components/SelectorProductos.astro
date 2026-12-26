@@ -49,7 +49,7 @@ for (const caudal of [undefined, ...filtrosCaudal]) {
     {productos.map(p => <li class:list={filtros.filter(f => f.coincide(p)).map(f => f.id)}>
       <figure><Picture src={img(p.data.imagenes[0].src)} alt={p.data.imagenes[0].alt} widths={[400,640]} width={640} height={480}
         formats={['avif','webp']} fallbackFormat="avif" sizes="(min-width:1024px) 30vw, (min-width:768px) 46vw, 92vw" loading="lazy" />
-        <figcaption>Imagen ilustrativa</figcaption></figure>
+        </figure>
       <span>{p.data.marca}</span><h3>{p.data.nombre}</h3>
       <p>{p.data.resumen}</p>
       <dl>{p.data.datosClave.slice(0,3).map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl>

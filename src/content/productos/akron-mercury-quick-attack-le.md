@@ -9,13 +9,10 @@ resumen: Un monitor de piso que una brigada puede cargar hasta el patio y abrir 
 imagenes:
 - src: productos/akron-mercury-quick-attack-le.avif
   alt: Monitor portátil Akron Mercury Quick Attack LE con FlowGuard y boquilla 4446, ambos opcionales
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/akron-mercury-quick-attack-le-2.avif
   alt: Válvula y mango del monitor portátil Akron Style 3444
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/akron-mercury-quick-attack-le-3.avif
   alt: Monitor portátil Akron en reposo dentro de una nave industrial
-  pie: Imagen ilustrativa, no es fotografía del producto
 datosClave:
 - campo: Caudal
   valor: Hasta 500 GPM (1900 LPM)

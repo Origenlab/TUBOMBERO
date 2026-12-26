@@ -9,13 +9,10 @@ resumen: Tres pitones para la línea de mano, con caudal que se elige en un anil
 imagenes:
 - src: productos/rosenbauer-select-flow.avif
   alt: Pitón de mano Rosenbauer SELECT FLOW
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/rosenbauer-select-flow-2.avif
   alt: Anillo de caudal del pitón Rosenbauer SELECT FLOW
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/rosenbauer-select-flow-3.avif
   alt: Pitón Rosenbauer SELECT FLOW en reposo dentro de una nave industrial
-  pie: Imagen ilustrativa, no es fotografía del producto
 datosClave:
 - campo: Modelos
   valor: RB 99 EN, RB 100D EN y RB 101 EN

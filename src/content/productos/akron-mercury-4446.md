@@ -9,13 +9,10 @@ resumen: Tres caudales en el mismo anillo, sin cerrar el agua. Le conviene a la 
 imagenes:
 - src: productos/akron-mercury-4446.avif
   alt: Boquilla seleccionable Akron Mercury Style 4446
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/akron-mercury-4446-2.avif
   alt: Anillo de caudal de la boquilla Akron Style 4446
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/akron-mercury-4446-3.avif
   alt: Boquilla Akron Style 4446 en reposo sobre un banco de una nave industrial
-  pie: Imagen ilustrativa, no es fotografía del producto
 datosClave:
 - campo: Caudales
   valor: 250, 375 y 500 GPM

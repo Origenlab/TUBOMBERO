@@ -8,7 +8,6 @@ import { decodeHTML } from 'entities';
 const dist = process.argv[2] ?? 'dist';
 const familia = 'productos/sistemas-contra-incendio/boquillas-y-monitores';
 const origen = 'https://tubombero.com';
-const pie = 'Imagen ilustrativa, no es fotografía del producto';
 
 function textoCrudo(nodo) {
   if (nodo?.type === TEXT_NODE) return nodo.value;
@@ -31,7 +30,7 @@ function revisar(archivo) {
     const seccion = uno(doc, `section[aria-labelledby="${id}"]`);
     assert(seccion && texto(uno(seccion, `h2#${id}`)) === titulo && texto(uno(seccion, fila)), `Falta contenido de ${id}`);
   }
-  assert.deepEqual(todos(doc, 'fieldset figure').map(figura => texto(uno(figura, 'figcaption'))), [pie, pie, pie], 'Pies de imagen ilustrativa');
+  assert.equal(todos(doc, 'fieldset figure').length, 3, 'Tres vistas del producto');
   const visibles = todos(doc, 'details.faq__item').map(item => [texto(uno(item, 'summary')), texto(uno(item, 'div p'))]);
   assert(visibles.length, 'FAQ visible vacía');
   let faqPages = 0;

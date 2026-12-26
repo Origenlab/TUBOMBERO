@@ -9,13 +9,10 @@ resumen: Una torreta que se dirige a mano desde la unidad de emergencia. Interes
 imagenes:
 - src: productos/rosenbauer-rm8m.avif
   alt: Torreta manual Rosenbauer RM8M
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/rosenbauer-rm8m-2.avif
   alt: Mango y bloqueos de la torreta manual Rosenbauer RM8M
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/rosenbauer-rm8m-3.avif
   alt: Torreta Rosenbauer RM8M en reposo dentro de una nave industrial
-  pie: Imagen ilustrativa, no es fotografía del producto
 datosClave:
 - campo: Caudal de agua
   valor: 1,900 l/min a 10 bar

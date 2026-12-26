@@ -156,7 +156,7 @@ const productos = defineCollection({
     h1: texto,
     resumen: texto,
     imagenes: z.array(z.object({
-      src: texto, alt: texto, pie: z.literal('Imagen ilustrativa, no es fotografía del producto'),
+      src: texto, alt: texto,
     }).strict()).length(3),
     datosClave: z.array(campoValor).min(1),
     requisitos: z.array(z.object({

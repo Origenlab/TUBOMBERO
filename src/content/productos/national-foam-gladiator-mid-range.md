@@ -9,13 +9,10 @@ resumen: Toma el concentrado directamente del recipiente y lo mezcla en la propi
 imagenes:
 - src: productos/national-foam-gladiator-mid-range.avif
   alt: Boquilla de espuma National Foam Gladiator Mid-Range
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/national-foam-gladiator-mid-range-2.avif
   alt: Toma de espuma de la boquilla National Foam Gladiator Mid-Range
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/national-foam-gladiator-mid-range-3.avif
   alt: Boquilla Gladiator Mid-Range en reposo dentro de una nave industrial
-  pie: Imagen ilustrativa, no es fotografía del producto
 datosClave:
 - campo: Caudal por modelo
   valor: 500, 750, 1000 o 1250 GPM

@@ -9,13 +9,10 @@ resumen: Una sola boquilla con 500, 750 y 1000 GPM y una válvula para dosificar
 imagenes:
 - src: productos/national-foam-gladiator-tri-flow.avif
   alt: Boquilla de espuma National Foam Gladiator Tri-Flow
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/national-foam-gladiator-tri-flow-2.avif
   alt: Boca de descarga de la boquilla National Foam Gladiator Tri-Flow
-  pie: Imagen ilustrativa, no es fotografía del producto
 - src: productos/national-foam-gladiator-tri-flow-3.avif
   alt: Boquilla Gladiator Tri-Flow en reposo dentro de una nave industrial
-  pie: Imagen ilustrativa, no es fotografía del producto
 datosClave:
 - campo: Caudales a 100 psi
   valor: 500, 750 y 1000 GPM

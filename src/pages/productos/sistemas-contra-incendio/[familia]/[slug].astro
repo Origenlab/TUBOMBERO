@@ -94,7 +94,7 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
           <Picture src={img(r.data.imagenes[0].src)} alt={r.data.imagenes[0].alt}
             widths={[400, 640]} width={640} height={480} formats={['avif', 'webp']} fallbackFormat="avif"
             sizes="(min-width: 768px) 32vw, 92vw" loading="lazy" />
-          <figcaption>Imagen ilustrativa</figcaption>
+          
         </figure>
         <span>{r.data.marca}</span>
         <a href={`${familia.href}/${r.id}`}>{r.data.nombre}</a>
