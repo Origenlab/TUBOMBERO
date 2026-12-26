@@ -3,7 +3,7 @@ marca: National Foam
 modelo: Gladiator Mid-Range
 nombre: Boquilla National Foam Gladiator Mid-Range
 title: Boquilla National Foam Gladiator Mid-Range para brigadas
-description: 'Boquilla autoeductora National Foam Gladiator Mid-Range: 500 a 1250 GPM a 100 PSI, entrada 2½″ o 3½″ NH y tubo de 12 ft. Requisitos y uso de brigada.'
+description: 'Boquilla autoeductora National Foam Gladiator Mid-Range: 500 a 1250 GPM a 100 psi, entrada 2½″ o 3½″ NH y tubo de 12 ft. Requisitos y uso de brigada.'
 h1: Boquilla autoeductora National Foam Gladiator Mid-Range para brigadas
 resumen: Toma el concentrado directamente del recipiente y lo mezcla en la propia boquilla. Es para la empresa que almacena líquidos inflamables y ya sabe qué caudal puede sostener, porque cada modelo trabaja con uno solo.
 imagenes:
@@ -20,20 +20,20 @@ datosClave:
 - campo: Caudal por modelo
   valor: 500, 750, 1000 o 1250 GPM
 - campo: Presión nominal
-  valor: 100 PSI (6.9 bar)
+  valor: 100 psi (6.9 bar)
 - campo: Entrada de agua
   valor: 2½″ NH; 3½″ NH opcional
 - campo: Peso con tubo
   valor: 23 lbs (10.5 kg)
 requisitos:
 - tema: Agua
-  dato: 'Hay cuatro modelos a 100 PSI: 500, 750, 1000 y 1250 GPM.'
+  dato: 'Hay cuatro modelos a 100 psi: 500, 750, 1000 y 1250 GPM.'
   fuente: National Foam, hoja NDD170, revisión P, p. 1
   comoComprobarlo: Elige primero el caudal que la red sostiene y después el modelo. Una bomba que alimenta también rociadores no tiene todo su caudal libre para el monitor.
 - tema: Presión
-  dato: Trabaja entre 75 y 125 PSI, con 100 PSI como valor nominal.
+  dato: Trabaja entre 75 y 125 psi, con 100 psi como valor nominal.
   fuente: National Foam, hoja NDD170, revisión P, p. 1
-  comoComprobarlo: Pide una lectura en el punto donde irá el monitor. A 75 PSI, el modelo de 500 GPM entrega 433 GPM, así que también baja el alcance.
+  comoComprobarlo: Pide una lectura en el punto donde irá el monitor. A 75 psi, el modelo de 500 GPM entrega 433 GPM, así que también baja el alcance.
 - tema: Conexión
   dato: Agua por 2½″ NH giratoria, con opción de 3½″ NH en 1000 y 1250 GPM. Espuma por 1¼″ Cam-Lock.
   fuente: National Foam, hoja NDD170, revisión P, p. 1
@@ -64,9 +64,9 @@ practica:
   fuente: National Foam, hoja NDD170, revisión P, pp. 1 y 4
 especificaciones:
 - campo: Presión de entrada
-  valor: Mínima 75 PSI (5.2 bar); nominal 100 PSI (6.9 bar); máxima 125 PSI (8.6 bar)
-- campo: Caudales a 100 PSI
-  valor: 500 GPM (1893 lpm); 750 GPM (2839 lpm); 1000 GPM (3785 lpm); 1250 GPM (4730 lpm)
+  valor: Mínima 75 psi (5.2 bar); nominal 100 psi (6.9 bar); máxima 125 psi (8.6 bar)
+- campo: Caudales a 100 psi
+  valor: 500 GPM (1893 LPM); 750 GPM (2839 LPM); 1000 GPM (3785 LPM); 1250 GPM (4730 LPM)
 - campo: Succión a 500 GPM
   valor: ½, 1, 3 o 6 %
 - campo: Succión a 750 y 1000 GPM
@@ -85,7 +85,7 @@ especificaciones:
   valor: Aluminio con recubrimiento duro
 - campo: Herrajes y anillo de patrón
   valor: Acero inoxidable
-- campo: Alcance calculado a 100 PSI y 30°
+- campo: Alcance calculado a 100 psi y 30°
   valor: 150 ft a 500 GPM; 180 ft a 750 GPM; 200 ft a 1000 GPM; 220 ft a 1250 GPM
 numerosParte:
 - numero: 1251-2517-7
@@ -174,7 +174,7 @@ selector:
   - autoeductora
 comparativa:
   caudal: 500, 750, 1000 o 1250 GPM, según el modelo
-  presion: 75 a 125 PSI
+  presion: 75 a 125 psi
   entrada: 2½″ NH; 3½″ NH opcional
   peso: 23 lbs (10.5 kg) con tubo
   documento: Hoja NDD170

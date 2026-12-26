@@ -3,9 +3,9 @@ marca: National Foam
 modelo: Gladiator Tri-Flow
 nombre: Boquilla National Foam Gladiator Tri-Flow
 title: Boquilla National Foam Gladiator Tri-Flow para brigadas
-description: 'Boquilla autoeductora National Foam Gladiator Tri-Flow: 500, 750 y 1000 gpm a 100 psi en un cuerpo con válvula VPV. Requisitos y práctica de brigada.'
+description: 'Boquilla autoeductora National Foam Gladiator Tri-Flow: 500, 750 y 1000 GPM a 100 psi en un cuerpo con válvula VPV. Requisitos y práctica de brigada.'
 h1: Boquilla autoeductora National Foam Gladiator Tri-Flow para brigadas
-resumen: Una sola boquilla con 500, 750 y 1000 gpm y una válvula para dosificar la espuma. Tiene sentido cuando la empresa protege áreas con demandas distintas y no quiere una boquilla para cada una.
+resumen: Una sola boquilla con 500, 750 y 1000 GPM y una válvula para dosificar la espuma. Tiene sentido cuando la empresa protege áreas con demandas distintas y no quiere una boquilla para cada una.
 imagenes:
 - src: productos/national-foam-gladiator-tri-flow.avif
   alt: Boquilla de espuma National Foam Gladiator Tri-Flow
@@ -18,7 +18,7 @@ imagenes:
   pie: Imagen ilustrativa, no es fotografía del producto
 datosClave:
 - campo: Caudales a 100 psi
-  valor: 500, 750 y 1000 gpm
+  valor: 500, 750 y 1000 GPM
 - campo: Dosificación
   valor: ½ y 3 %, o 1 y 3 %
 - campo: Entrada de agua
@@ -27,9 +27,9 @@ datosClave:
   valor: 23 lb (10.4 kg)
 requisitos:
 - tema: Agua
-  dato: Ofrece 500, 750 y 1000 gpm a 100 psi en la misma boquilla.
+  dato: Ofrece 500, 750 y 1000 GPM a 100 psi en la misma boquilla.
   fuente: National Foam, hoja NDD175, revisión K, p. 1
-  comoComprobarlo: Haz la prueba de flujo con el caudal mayor que pienses usar. Que la boquilla llegue a 1000 gpm no significa que la red también.
+  comoComprobarlo: Haz la prueba de flujo con el caudal mayor que pienses usar. Que la boquilla llegue a 1000 GPM no significa que la red también.
 - tema: Presión
   dato: La entrada mínima es de 75 psi, la nominal de 100 psi y la máxima de 125 psi.
   fuente: National Foam, hoja NDD175, revisión K, p. 1
@@ -51,10 +51,10 @@ practica:
   detalle: La punta del deflector elige el caudal, la perilla regula el aire, la camisa cambia el patrón y la válvula dosifica la espuma. Cada integrante los señala sin ayuda.
   fuente: National Foam, hoja NDD175, revisión K, pp. 1 y 2
 - paso: Cambiar de caudal en seco
-  detalle: Se presiona y se gira la punta del deflector hasta pasar por 500, 750 y 1000 gpm.
+  detalle: Se presiona y se gira la punta del deflector hasta pasar por 500, 750 y 1000 GPM.
   fuente: National Foam, hoja NDD175, revisión K, p. 1
 - paso: Probar con agua sola
-  detalle: La hoja permite operarla sin el tubo de succión. Se comienza con 500 gpm y quien capacita decide si se sube.
+  detalle: La hoja permite operarla sin el tubo de succión. Se comienza con 500 GPM y quien capacita decide si se sube.
   fuente: National Foam, hoja NDD175, revisión K, p. 1
 - paso: Pasar de chorro a espuma aspirada
   detalle: La perilla cambia de un modo a otro con la boquilla en flujo. La brigada observa la diferencia entre alcance y expansión.
@@ -64,9 +64,9 @@ practica:
   fuente: National Foam, hoja NDD175, revisión K, p. 1
 especificaciones:
 - campo: Caudales a 100 psi
-  valor: 500 gpm (1893 lpm); 750 gpm (2839 lpm); 1000 gpm (3785 lpm)
+  valor: 500 GPM (1893 LPM); 750 GPM (2839 LPM); 1000 GPM (3785 LPM)
 - campo: Presión de entrada
-  valor: 75 / 100 / 125 PSI (5.2 / 6.9 / 8.6 bar)
+  valor: 75 / 100 / 125 psi (5.2 / 6.9 / 8.6 bar)
 - campo: Válvula de proporción variable
   valor: ½ y 3 %, o 1 y 3 %
 - campo: Entrada de agua
@@ -82,7 +82,7 @@ especificaciones:
 - campo: Herrajes y anillo de patrón
   valor: Acero inoxidable
 - campo: Alcance calculado a 100 psi y 30°
-  valor: 150 ft a 500 gpm; 180 ft a 750 gpm; 200 ft a 1000 gpm
+  valor: 150 ft a 500 GPM; 180 ft a 750 GPM; 200 ft a 1000 GPM
 numerosParte:
 - numero: 1251-2532-0
   descripcion: 2½″ NH giratoria, válvula ½ y 3 %
@@ -100,7 +100,7 @@ documentos:
 - National Foam, hoja NDD175 Gladiator Tri-Flow, revisión K
 - National Foam, documento de calidad
 faq:
-- question: ¿Vale la pena si solo usaremos 500 gpm?
+- question: ¿Vale la pena si solo usaremos 500 GPM?
   answer: Si el caudal nunca va a cambiar, la Mid-Range de 500 GPM resuelve lo mismo con menos mandos que aprender. La Tri-Flow se justifica cuando hay más de un escenario.
 - question: ¿La espuma se puede cambiar de ½ a 3 %?
   answer: Sí, en la versión con válvula de ½ y 3 %. Hay otra con 1 y 3 %. Se elige al pedirla.
@@ -109,7 +109,7 @@ faq:
 - question: ¿Los alcances de la hoja son una garantía?
   answer: No. El fabricante los presenta como cálculos, con margen de error y sujetos al clima.
 - question: ¿Cuánta espuma debe tener la empresa?
-  answer: Multiplica el caudal por el porcentaje y por los minutos de tu plan. A 750 gpm y 3 % son 22.5 galones por minuto.
+  answer: Multiplica el caudal por el porcentaje y por los minutos de tu plan. A 750 GPM y 3 % son 22.5 galones por minuto.
 relacionados:
 - national-foam-gladiator-mid-range
 - akron-mercury-4446
@@ -127,7 +127,7 @@ selector:
   espuma:
   - autoeductora
 comparativa:
-  caudal: 500, 750 y 1000 gpm en la misma boquilla
+  caudal: 500, 750 y 1000 GPM en la misma boquilla
   presion: 75 a 125 psi
   entrada: 2½″ o 3½″ NH
   peso: 23 lb (10.4 kg) con tubo
@@ -140,7 +140,7 @@ Cada mando de la Tri-Flow resuelve una decisión, y alguien tiene que tomarla co
 
 Un letrero corto basta: nombre del área, caudal, porcentaje y ubicación del concentrado. El dato lo define el estudio de riesgo, no la persona que llega primero.
 
-## Qué cambia al pasar de 500 a 1000 gpm
+## Qué cambia al pasar de 500 a 1000 GPM
 
 El concentrado se consume al doble. A 3 %, la boquilla pasa de 15 a 30 galones por minuto. El alcance calculado a 30° sube de 150 a 200 ft. Es decir, el doble de agua y de espuma para llegar 50 ft más lejos; por eso conviene acercar el monitor, si el riesgo lo permite, antes de subir el caudal.
 
