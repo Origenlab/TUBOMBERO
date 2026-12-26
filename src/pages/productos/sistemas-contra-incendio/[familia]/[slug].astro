@@ -1,5 +1,7 @@
 ---
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { img } from '@lib/images';
 import PageLayout from '@layouts/PageLayout.astro';
 import { tamanosVisor, vistaPrincipal } from '@lib/vistas-producto';
 import { CONTACT, waUrl, telUrl } from '@config/site';
@@ -68,7 +70,7 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
       <p role="note">Los datos del equipo salen del documento que se cita en cada paso. El orden y la dinámica del ejercicio son orientación de Tu Bombero; no son un curso ni sustituyen la capacitación de la brigada.</p>
       <ol class="practica">{p.practica.map(item => <li><strong>{item.paso}</strong><p>{item.detalle}</p><small>Dato del equipo: <cite>{item.fuente}</cite></small></li>)}</ol>
     </section>
-    <section>
+    <section class="especificaciones">
       <SectionHeading id="especificaciones" title="Especificaciones del equipo" />
       <ProseTable labelId="especificaciones"><table>
         <thead><tr><th scope="col">Especificación</th><th scope="col">Valor</th></tr></thead>
@@ -82,12 +84,21 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
       {p.numerosParte.length > 7 && <details><summary>Mostrar las {p.numerosParte.length - 7} claves restantes ({p.numerosParte.length} en total)</summary>
         <TablaPartes filas={p.numerosParte.slice(7)} /></details>}
     </section>
-    <section aria-labelledby="documentos"><SectionHeading id="documentos" title="Documentos de referencia" />
+    <section class="documentos" aria-labelledby="documentos"><SectionHeading id="documentos" title="Documentos de referencia" />
       <ul>{p.documentos.map(doc => <li>{doc}</li>)}</ul>
     </section>
-    {relacionados.length > 0 && <nav aria-label="Productos relacionados">
+    {relacionados.length > 0 && <nav class="relacionados" aria-label="Productos relacionados">
       <SectionHeading title="Productos relacionados" />
-      <ul>{relacionados.map(r => <li><a href={`${familia.href}/${r.id}`}>{r.data.nombre}</a></li>)}</ul>
+      <ul>{relacionados.map(r => <li>
+        <figure>
+          <Picture src={img(r.data.imagenes[0].src)} alt={r.data.imagenes[0].alt}
+            widths={[400, 640]} width={640} height={480} formats={['avif', 'webp']} fallbackFormat="avif"
+            sizes="(min-width: 768px) 32vw, 92vw" loading="lazy" />
+          <figcaption>Imagen ilustrativa</figcaption>
+        </figure>
+        <span>{r.data.marca}</span>
+        <a href={`${familia.href}/${r.id}`}>{r.data.nombre}</a>
+      </li>)}</ul>
     </nav>}
   </article>
   <FAQWithContact id="preguntas-frecuentes" items={p.faq} producto={p.nombre} modelos={p.opcionesFormulario} />
@@ -124,4 +135,31 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
   .ficha > * { min-width: 0; }
   dt { font-weight: var(--weight-semibold); }
   dd { margin-inline-start: 0; }
+  .ficha :global(a) { color:var(--c-primary-dark); text-decoration:underline; text-underline-offset:.15em; }
+  .acciones a { text-decoration:none; }
+  .acciones a:hover, .acciones a:focus-visible { text-decoration:underline; text-underline-offset:.2em; }
+  .acciones a:focus-visible { outline:2px solid white; outline-offset:3px; }
+  .documentos :global(.sech) { margin-bottom:var(--sp-3); }
+  .documentos ul { margin:0; padding-inline-start:1.5rem; }
+  .documentos li + li { margin-top:.4rem; }
+  .documentos li::marker { color:var(--c-primary-dark); }
+  .relacionados ul { display:grid; list-style:none; margin:0; padding:0; gap:1rem; }
+  .relacionados li { display:grid; align-content:start; gap:.5rem; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
+  .relacionados figure { margin:0; }
+  .relacionados :global(img) { display:block; width:100%; height:auto; border-radius:8px; }
+  .relacionados figcaption { font-size:.8125rem; color:var(--c-muted); }
+  .relacionados a { font-weight:var(--weight-semibold); }
+  @media (min-width:768px) {
+    .relacionados ul { grid-template-columns:repeat(auto-fit,minmax(min(100%,max(14rem,30%)),1fr)); }
+  }
+  @media (min-width:1024px) {
+    .requisitos dd p, .requisitos small:last-child { margin-block-end:0; }
+    .requisitos dd p { margin-block-start:0; }
+  }
+  @media (max-width:767px) {
+    .especificaciones table { display:block; min-width:0; border:0; }
+    .especificaciones thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    .especificaciones tbody, .especificaciones tr, .especificaciones tbody th, .especificaciones td { display:block; }
+    .especificaciones tr + tr { margin-top:.75rem; }
+  }
 </style>

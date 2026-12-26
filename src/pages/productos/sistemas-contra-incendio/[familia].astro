@@ -43,7 +43,7 @@ const { seoTitle, title, breadcrumb, description, hero, menu, sections } = entra
   {sections.map(s => s.type === 'faq' ? <FAQWithContact id={s.id} eyebrow={s.eyebrow} title={s.title} titleAccent={s.accent}
     desc={s.desc} body={s.body} items={s.items} /> : s.type === 'prose' && <section id={s.id} class="container bloque">
     <SectionHeading layout="duo" eyebrow={s.eyebrow} title={s.title} titleAccent={s.accent} desc={s.desc} body={s.body} />
-    <ProseTable ariaLabel={s.title}><Content /></ProseTable>
+    <div class="respuestas"><ProseTable ariaLabel={s.title}><Content /></ProseTable></div>
   </section>)}
 </PageLayout>
 
@@ -60,4 +60,17 @@ const { seoTitle, title, breadcrumb, description, hero, menu, sections } = entra
     .comparativa td::before { content:attr(data-label); font-weight:600; }
   }
   .comparativa th[scope="row"] a { color: inherit; }
+  .bloque :global(p a), .respuestas :global(a) { color:var(--c-primary-dark); text-decoration:underline; text-underline-offset:.15em; }
+  @media (max-width:767px) {
+    .respuestas :global(table) { display:block; min-width:0; border:0; }
+    .respuestas :global(thead) { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    .respuestas :global(tbody), .respuestas :global(tr), .respuestas :global(td) { display:block; }
+    .respuestas :global(tr) { border:1px solid var(--c-border); border-radius:8px; }
+    .respuestas :global(tr + tr) { margin-top:.75rem; }
+    .respuestas :global(td) { border:0; padding:.65rem 1rem; }
+    .respuestas :global(td::before) { display:block; font-weight:var(--weight-semibold); color:var(--c-primary-dark); }
+    .respuestas :global(td:nth-child(1)::before) { content:"Dato por reunir" / ""; }
+    .respuestas :global(td:nth-child(2)::before) { content:"Quién suele tenerlo" / ""; }
+    .respuestas :global(td:nth-child(3)::before) { content:"Qué define" / ""; }
+  }
 </style>
