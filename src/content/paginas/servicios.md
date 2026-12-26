@@ -65,6 +65,7 @@ sections:
         links:
           - { label: Equipo de protección para brigadas, href: /productos/equipo-para-bomberos-y-brigadas }
           - { label: Señalamientos de protección civil, href: /productos/senalizacion-y-evacuacion }
+          - { label: Pitones de mano Rosenbauer SELECT FLOW, href: /productos/sistemas-contra-incendio/boquillas-y-monitores/rosenbauer-select-flow }
   - type: prose
     id: alcance
     eyebrow: Alcance y normativa
@@ -110,4 +111,6 @@ sections:
 | Venta y asesoría técnica | Selección del equipo y del tipo de sistema según el riesgo, el tipo de fuego y el agente extintor adecuado | Tipo de inmueble, superficie, materiales que se manejan y equipo existente | NOM-002-STPS-2010 |
 | Instalación de sistemas | Integración de [detección y alarma](/productos/deteccion-y-alarma), [red contra incendios](/productos/sistemas-contra-incendio), [gabinetes e hidrantes](/productos/gabinetes-e-hidrantes) y señalización | Planos o croquis del inmueble y especificación del proyecto, si existe | NOM-002-STPS-2010 · NFPA 72 (detección y alarma) · NFPA 13 (rociadores) |
 | Mantenimiento | Mantenimiento preventivo y correctivo de [extintores](/productos/extintores-y-emergencia), mangueras, válvulas y gabinetes | Inventario del equipo instalado, fechas del último servicio y registros previos | NOM-154-SCFI-2005 (extintores) · NFPA 25 (sistemas a base de agua) |
-| Capacitación | Preparación de brigadas para usar el equipo, evacuar y actuar en caso de emergencia | Número de participantes, turnos y [equipo de protección disponible](/productos/equipo-para-bomberos-y-brigadas) | NOM-002-STPS-2010 |
+| Capacitación | Preparación de brigadas para usar el equipo, evacuar y actuar en caso de emergencia | Número de participantes, turnos y [equipo de protección disponible](/productos/equipo-para-bomberos-y-brigadas) y [boquillas y monitores para brigadas de empresa](/productos/sistemas-contra-incendio/boquillas-y-monitores) | NOM-002-STPS-2010 |
+
+La asesoría también sirve para equipos con varias configuraciones, como la [boquilla de espuma Gladiator Tri-Flow](/productos/sistemas-contra-incendio/boquillas-y-monitores/national-foam-gladiator-tri-flow), que se pide según la entrada de agua y el porcentaje de espuma.

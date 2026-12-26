@@ -5,7 +5,7 @@ import Hero from '@components/Hero.astro';
 import SectionMenu from '@components/SectionMenu.astro';
 import ProseTable from '@components/ProseTable.astro';
 import SectionHeading from '@components/SectionHeading.astro';
-import PageSections from '@components/PageSections.astro';
+import FAQWithContact from '@components/FAQWithContact.astro';
 import SelectorProductos from '@components/SelectorProductos.astro';
 import { familia, padres } from '@lib/familia-productos';
 
@@ -27,22 +27,37 @@ const { seoTitle, title, breadcrumb, description, hero, menu, sections } = entra
   <Hero badge={hero.badge} title={hero.title} accent={hero.accent} after={hero.after} descRight={hero.paragraphs} ctas={hero.ctas} />
   <SectionMenu items={menu.items} cta={menu.cta} />
   <SelectorProductos productos={productos} />
-  <section class="container">
+  <section class="container bloque">
     <SectionHeading id="comparativa" title="Comparativa de boquillas y monitores" />
     <ProseTable labelId="comparativa">
       <table class="comparativa">
         <thead><tr>{['Equipo', 'Caudal', 'Presión', 'Entrada', 'Peso', 'Documento'].map(t => <th scope="col">{t}</th>)}</tr></thead>
         <tbody>{productos.map(({ id, data: { nombre, comparativa } }) => <tr>
           <th scope="row"><a href={`${familia.href}/${id}`}>{nombre}</a></th>
-          <td>{comparativa.caudal}</td><td>{comparativa.presion}</td><td>{comparativa.entrada}</td>
-          <td>{comparativa.peso}</td><td>{comparativa.documento}</td>
+          <td data-label="Caudal">{comparativa.caudal}</td><td data-label="Presión">{comparativa.presion}</td><td data-label="Entrada">{comparativa.entrada}</td>
+          <td data-label="Peso">{comparativa.peso}</td><td data-label="Documento">{comparativa.documento}</td>
         </tr>)}</tbody>
       </table>
     </ProseTable>
   </section>
-  {sections.length > 0 && <PageSections sections={sections} Content={Content} />}
+  {sections.map(s => s.type === 'faq' ? <FAQWithContact id={s.id} eyebrow={s.eyebrow} title={s.title} titleAccent={s.accent}
+    desc={s.desc} body={s.body} items={s.items} /> : s.type === 'prose' && <section id={s.id} class="container bloque">
+    <SectionHeading layout="duo" eyebrow={s.eyebrow} title={s.title} titleAccent={s.accent} desc={s.desc} body={s.body} />
+    <ProseTable ariaLabel={s.title}><Content /></ProseTable>
+  </section>)}
 </PageLayout>
 
 <style>
+  :global(#main-content p) { width:100%; max-width:none; }
+  .bloque { padding-block:clamp(2rem,5vw,4rem); }
+  @media(max-width:767px) {
+    .bloque .comparativa { display:block; width:100%; min-width:0; border:0; }
+    .comparativa thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .comparativa tbody, .comparativa tr { display:block; }
+    .comparativa tr { margin-block:.75rem; border:1px solid var(--c-border); border-radius:8px; overflow:hidden; }
+    .comparativa tbody th { display:block; }
+    .comparativa td { display:grid; grid-template-columns:6rem minmax(0,1fr); border:0; gap:8px; padding:.65rem; }
+    .comparativa td::before { content:attr(data-label); font-weight:600; }
+  }
   .comparativa th[scope="row"] a { color: inherit; }
 </style>

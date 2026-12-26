@@ -54,7 +54,7 @@ describe('contrato de migración a Astro 7', () => {
   it('hace obligatorio el presupuesto de rendimiento después del build', () => {
     const packageJson = JSON.parse(read('package.json'));
 
-    expect(packageJson.scripts.postbuild).toBe('node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs');
+    expect(packageJson.scripts.postbuild).toBe('node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs && node scripts/check-anclas.mjs && node scripts/check-productos.mjs');
   });
 
   it('describe con precisión la analítica y la transferencia a WhatsApp', () => {
@@ -128,6 +128,6 @@ describe('contrato de migración a Astro 7', () => {
     expect(layout).not.toContain("import { Font } from 'astro:assets'");
     expect(layout).not.toContain('<Font cssVariable="--font-body" />');
     expect(config).not.toContain('fontProviders.fontsource()');
-    expect(tokens).toContain("--font-body: 'Inter Variable', system-ui");
+    expect(tokens).toContain("--font-body: 'Inter Variable', 'Inter Fallback', system-ui");
   });
 });

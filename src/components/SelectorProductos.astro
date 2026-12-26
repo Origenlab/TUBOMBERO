@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { img } from '@lib/images';
 import SectionHeading from '@components/SectionHeading.astro';
 import { familia } from '@lib/familia-productos';
 
@@ -45,16 +47,33 @@ for (const caudal of [undefined, ...filtrosCaudal]) {
   </div>
   <ul aria-label="Productos que coinciden">
     {productos.map(p => <li class:list={filtros.filter(f => f.coincide(p)).map(f => f.id)}>
-      <a href={`${familia.href}/${p.id}`}>{p.data.nombre}</a>
+      <figure><Picture src={img(p.data.imagenes[0].src)} alt={p.data.imagenes[0].alt} widths={[400,640]} width={640} height={480}
+        formats={['avif','webp']} fallbackFormat="avif" sizes="(min-width:1024px) 30vw, (min-width:768px) 46vw, 92vw" loading="lazy" />
+        <figcaption>Imagen ilustrativa</figcaption></figure>
+      <span>{p.data.marca}</span><h3>{p.data.nombre}</h3>
       <p>{p.data.resumen}</p>
+      <dl>{p.data.datosClave.slice(0,3).map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl>
+      <a href={`${familia.href}/${p.id}`}>{p.data.nombre}</a>
     </li>)}
   </ul>
   <p class="sin-resultados">Ninguna ficha coincide con esta selección.</p>
 </section>
 <style is:inline set:html={reglas.join('\n')} />
 <style>
+  #selector { padding-block:clamp(2rem,4vw,4rem); }
+  ul { list-style:none; display:grid; gap:1.25rem; padding:0; margin-block:1.5rem; }
+  li { min-width:0; display:flex; flex-direction:column; align-items:flex-start; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
+  figure { width:100%; margin:0 0 1rem; } figure :global(img) { width:100%; height:auto; border-radius:8px; }
+  figcaption { font-size:.75rem; color:var(--c-muted); }
+  li span { font-weight:700; color:var(--c-primary-dark); } li p { width:100%; max-width:none; }
+  li a { display:inline-flex; align-items:center; min-height:44px; padding:.6rem 1rem; margin-top:auto; border-radius:8px; background:var(--c-primary); color:white; }
+  dl { margin:1rem 0; } dt { font-weight:700; } dd { margin:0 0 .5rem; }
+  @media(min-width:768px) { ul, .controles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(min-width:1024px) { ul { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   .controles, .sin-resultados { display: none; }
   @supports selector(:has(*)) { .controles { display: grid; gap: var(--sp-3); } }
-  fieldset { min-width: 0; }
-  label { display: inline-block; padding: .6rem; }
+  fieldset { min-width:0; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
+  label { display: inline-block; padding:.6rem .85rem; margin:.25rem; min-height:44px; border-radius:999px; border:1px solid var(--c-border); }
+  label:has(:checked) { background:var(--c-primary); color:white; }
+  label:has(:focus-visible) { outline:2px solid var(--c-primary); outline-offset:2px; }
 </style>

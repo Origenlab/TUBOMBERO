@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { tamanosVisor } from '@lib/vistas-producto';
 import { img } from '@lib/images';
 
 interface Props { imagenes: CollectionEntry<'productos'>['data']['imagenes'] }
@@ -13,17 +15,21 @@ const { imagenes } = Astro.props;
   {imagenes.map((vista, i) => {
     const imagen = img(vista.src);
     return <figure id={`vista-${i}`}>
-      <img src={imagen.src} width={imagen.width} height={imagen.height} alt={vista.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+      <Picture src={imagen} width={800} height={600} widths={[480, 800]} sizes={tamanosVisor}
+        formats={['avif', 'webp']} fallbackFormat="avif" quality={60} alt={vista.alt}
+        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined}
+        decoding={i === 0 ? 'sync' : 'async'} />
       <figcaption>{vista.pie}</figcaption>
     </figure>;
   })}
 </fieldset>
 
 <style>
-  .visor { min-inline-size: 0; }
+  .visor { min-inline-size: 0; width: 100%; margin: 0; padding: 12px; border: 1px solid #777; border-radius: 12px; }
   label { display: inline-block; padding: .6rem; }
   figure { margin: 0; }
-  img { display: block; max-width: 100%; height: auto; }
+  figcaption { padding-top: .5rem; font-size: .8rem; }
+  .visor :global(img) { width: 100%; aspect-ratio: 4/3; object-fit: contain; border-radius: 8px; display: block; max-width: 100%; height: auto; }
   @supports selector(:has(*)) {
     .visor:has(label:nth-of-type(1) :checked) figure:not(:nth-of-type(1)),
     .visor:has(label:nth-of-type(2) :checked) figure:not(:nth-of-type(2)),

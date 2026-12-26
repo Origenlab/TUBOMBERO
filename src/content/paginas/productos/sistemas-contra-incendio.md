@@ -81,6 +81,8 @@ sections:
 | Componente | Qué revisar | Por qué importa |
 |---|---|---|
 | Mangueras | Diámetro, longitud del tramo y presión de trabajo | Deben alcanzar el área a proteger y resistir la presión de la red |
-| Boquillas y chiflones | Tipo de chorro (directo o niebla) y caudal | Definen el alcance y la forma de ataque al fuego |
+| [Boquillas y monitores contra incendio](/productos/sistemas-contra-incendio/boquillas-y-monitores), chiflones | Tipo de chorro (directo o niebla) y caudal | Definen el alcance y la forma de ataque al fuego |
 | Válvulas | Diámetro, tipo de rosca y material | Controlan el flujo y deben acoplar con la manguera |
 | Conexiones y adaptadores | Tipo de rosca y compatibilidad entre equipos | Permiten unir mangueras, tomas y equipos de distintos estándares |
+
+La presión disponible decide qué boquilla se puede usar. La [boquilla seleccionable Akron Brass Mercury 4446](/productos/sistemas-contra-incendio/boquillas-y-monitores/akron-mercury-4446), por ejemplo, se pide ajustada a 80, 87 o 100 psi.

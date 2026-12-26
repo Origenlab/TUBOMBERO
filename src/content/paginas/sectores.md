@@ -83,6 +83,7 @@ sections:
         links:
           - { label: Red contra incendios, href: /productos/sistemas-contra-incendio }
           - { label: Extintores contra incendio, href: /productos/extintores-y-emergencia }
+          - { label: Boquillas y monitores contra incendio, href: /productos/sistemas-contra-incendio/boquillas-y-monitores }
       - slug: construccion-infraestructura
         summary: Soldadura y corte en frentes de obra, combustibles para maquinaria, materiales de construcción almacenados e instalaciones eléctricas provisionales.
         points:
@@ -119,6 +120,7 @@ sections:
         links:
           - { label: Equipo de protección para brigadas, href: /productos/equipo-para-bomberos-y-brigadas }
           - { label: Herramientas para bomberos, href: /productos/herramientas-para-bomberos }
+          - { label: Torreta manual Rosenbauer RM8M, href: /productos/sistemas-contra-incendio/boquillas-y-monitores/rosenbauer-rm8m }
       - slug: almacenes-logistica
         summary: Grandes volúmenes de mercancía y empaque combustible, estibas altas, montacargas y zonas de carga de baterías que pueden generar calor.
         points:
@@ -128,6 +130,7 @@ sections:
         links:
           - { label: Red contra incendios, href: /productos/sistemas-contra-incendio }
           - { label: Gabinetes contra incendio, href: /productos/gabinetes-e-hidrantes }
+          - { label: Monitor portátil Akron Mercury 3444, href: /productos/sistemas-contra-incendio/boquillas-y-monitores/akron-mercury-quick-attack-le }
       - slug: educacion-gobierno
         summary: Escuelas, universidades y oficinas públicas con alta concentración de personas, laboratorios con sustancias peligrosas y archivos de papel.
         points:
@@ -146,6 +149,7 @@ sections:
         links:
           - { label: Extintores contra incendio, href: /productos/extintores-y-emergencia }
           - { label: Equipo de protección para brigadas, href: /productos/equipo-para-bomberos-y-brigadas }
+          - { label: Boquilla de espuma Gladiator Mid-Range, href: /productos/sistemas-contra-incendio/boquillas-y-monitores/national-foam-gladiator-mid-range }
   - type: faq
     id: preguntas-frecuentes
     eyebrow: Preguntas frecuentes
