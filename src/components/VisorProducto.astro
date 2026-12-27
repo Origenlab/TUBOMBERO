@@ -19,7 +19,6 @@ const { imagenes } = Astro.props;
         formats={['avif', 'webp']} fallbackFormat="avif" quality={60} alt={vista.alt}
         loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined}
         decoding={i === 0 ? 'sync' : 'async'} />
-      <figcaption>{vista.pie}</figcaption>
     </figure>;
   })}
 </fieldset>
@@ -28,7 +27,6 @@ const { imagenes } = Astro.props;
   .visor { min-inline-size: 0; width: 100%; margin: 0; padding: 12px; border: 1px solid #777; border-radius: 12px; }
   label { display: inline-block; padding: .6rem; }
   figure { margin: 0; }
-  figcaption { padding-top: .5rem; font-size: .8rem; }
   .visor :global(img) { width: 100%; aspect-ratio: 4/3; object-fit: contain; border-radius: 8px; display: block; max-width: 100%; height: auto; }
   @supports selector(:has(*)) {
     .visor:has(label:nth-of-type(1) :checked) figure:not(:nth-of-type(1)),
