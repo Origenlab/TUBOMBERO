@@ -289,11 +289,15 @@ export type DirectoryStation = {
   phoneLabel?: string;
   cta: string;
   source: { label: string; url: string; published: string };
-  image: { src: string; alt: string };
+  image: { src: string; srcset?: string; alt: string };
 };
 
+const stationPhotoUrl = (width: number) =>
+  `https://images.unsplash.com/photo-1732738164482-b698f25bd19c?fit=crop&fm=avif&q=50&w=${width}`;
+
 const referenceFireStationImage = {
-  src: 'https://images.unsplash.com/photo-1732738164482-b698f25bd19c?auto=format&fit=crop&fm=jpg&q=80&w=1200',
+  src: stationPhotoUrl(1200),
+  srcset: [320, 480, 720, 960, 1200].map(width => `${stationPhotoUrl(width)} ${width}w`).join(', '),
   alt: 'Camión de bomberos frente a una estación',
 } as const;
 

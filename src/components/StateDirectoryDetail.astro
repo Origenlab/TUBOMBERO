@@ -61,7 +61,14 @@ const description = stateDirectoryMetaDescription(state.label);
             {stations.map((station) => (
               <article class="state-detail-station-card">
                 <figure class="state-detail-station-card__media">
-                  <img src={station.image.src} alt={station.image.alt} width="1200" height="800" loading="lazy" decoding="async" />
+                  <img
+                    src={station.image.src}
+                    srcset={station.image.srcset}
+                    sizes="auto, (min-width: 1180px) 25vw, (min-width: 840px) 33vw, (min-width: 760px) 50vw, 100vw"
+                    alt={station.image.alt}
+                    width="1200" height="800"
+                    loading="lazy" decoding="async"
+                  />
                   <figcaption>Imagen de referencia; no corresponde necesariamente con la estación descrita.</figcaption>
                 </figure>
                 <div class="state-detail-station-card__body">

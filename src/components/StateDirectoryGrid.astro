@@ -10,17 +10,20 @@ interface Props {
 const { states } = Astro.props;
 
 const directoryPhotos = [
-  { id: '1600624697183-00566baf12e6', sourceUrl: 'https://unsplash.com/es/fotos/camion-de-bomberos-rojo-y-blanco-estacionado-cerca-del-edificio-durante-el-dia-LM3ISKU4Dk8', alt: 'Camión de bomberos rojo y blanco estacionado junto a un edificio', position: 'center' },
-  { id: '1576707995936-a6cffe26ef7b', sourceUrl: 'https://unsplash.com/es/fotos/bomberos-rociando-agua-sobre-el-fuego-newCTAG6kPE', alt: 'Bomberos con equipo de protección usando una manguera durante una intervención', position: 'center' },
-  { id: '1660323671848-928629deddca', sourceUrl: 'https://unsplash.com/es/fotos/un-camion-de-bomberos-en-la-calle-egergv8fSG8', alt: 'Camión de bomberos rojo en una calle', position: 'center' },
+  { id: '1600624697183-00566baf12e6', avif: true, sourceUrl: 'https://unsplash.com/es/fotos/camion-de-bomberos-rojo-y-blanco-estacionado-cerca-del-edificio-durante-el-dia-LM3ISKU4Dk8', alt: 'Camión de bomberos rojo y blanco estacionado junto a un edificio', position: 'center' },
+  { id: '1576707995936-a6cffe26ef7b', avif: true, sourceUrl: 'https://unsplash.com/es/fotos/bomberos-rociando-agua-sobre-el-fuego-newCTAG6kPE', alt: 'Bomberos con equipo de protección usando una manguera durante una intervención', position: 'center' },
+  { id: '1660323671848-928629deddca', avif: true, sourceUrl: 'https://unsplash.com/es/fotos/un-camion-de-bomberos-en-la-calle-egergv8fSG8', alt: 'Camión de bomberos rojo en una calle', position: 'center' },
   { id: '1575867094974-9e16b6f55360', sourceUrl: 'https://unsplash.com/es/fotos/bomberos-cerca-del-incendio-j6oWhh7l4Ig', alt: 'Bomberos con equipo de protección cerca de una zona de incendio', position: 'center' },
   { id: '1610586618549-a05378824c91', sourceUrl: 'https://unsplash.com/es/fotos/camion-de-bomberos-rojo-y-blanco-en-la-carretera-durante-la-noche-FmycYDIbzFs', alt: 'Camión de bomberos rojo y blanco durante una operación nocturna', position: 'center' },
-  { id: '1636248552051-d13fe1330f51', sourceUrl: 'https://unsplash.com/es/fotos/un-camion-de-bomberos-conduciendo-por-una-calle-junto-a-edificios-altos-O9A_0qmav50', alt: 'Camión de bomberos circulando entre edificios', position: 'center' },
-  { id: '1552244935-439697eea0bd', sourceUrl: 'https://unsplash.com/es/fotos/camion-de-bomberos-rojo-5yGxeS9IWJ8', alt: 'Detalle de un camión de bomberos rojo', position: 'center' },
-  { id: '1622783089891-ddf18baab338', sourceUrl: 'https://unsplash.com/es/fotos/un-camion-de-bomberos-rojo-estacionado-al-costado-de-la-carretera-Y2ZJ5XqRB1s', alt: 'Camión de bomberos rojo estacionado al costado de una carretera', position: 'center' },
+  { id: '1636248552051-d13fe1330f51', avif: true, sourceUrl: 'https://unsplash.com/es/fotos/un-camion-de-bomberos-conduciendo-por-una-calle-junto-a-edificios-altos-O9A_0qmav50', alt: 'Camión de bomberos circulando entre edificios', position: 'center' },
+  { id: '1552244935-439697eea0bd', avif: true, sourceUrl: 'https://unsplash.com/es/fotos/camion-de-bomberos-rojo-5yGxeS9IWJ8', alt: 'Detalle de un camión de bomberos rojo', position: 'center' },
+  { id: '1622783089891-ddf18baab338', avif: true, sourceUrl: 'https://unsplash.com/es/fotos/un-camion-de-bomberos-rojo-estacionado-al-costado-de-la-carretera-Y2ZJ5XqRB1s', alt: 'Camión de bomberos rojo estacionado al costado de una carretera', position: 'center' },
 ] as const;
 
-const unsplashUrl = (id: string, width: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=82`;
+const avifIds = new Set<string>(directoryPhotos.filter(photo => 'avif' in photo).map(photo => photo.id));
+const unsplashUrl = (id: string, width: number) => avifIds.has(id)
+  ? `https://images.unsplash.com/photo-${id}?fit=crop&fm=avif&q=50&w=${width}`
+  : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=82`;
 const unsplashSrcset = (id: string) => [480, 720, 960, 1400].map((width) => `${unsplashUrl(id, width)} ${width}w`).join(', ');
 const guides = await getGuides();
 ---
