@@ -295,7 +295,7 @@ describe('contrato de homologación TUBOMBERO', () => {
     expect(detail).toContain('stationsForDirectoryState(state.slug)');
     expect(detail).toContain('state-detail-station-card');
     expect(detail).toContain('Fuente institucional');
-    expect(detail).toContain('Imagen de referencia; no corresponde necesariamente con la estación descrita.');
+    expect(detail).not.toContain('Imagen de referencia');
     expect(detail).toContain('@media (min-width: 840px) {\n    .state-detail-stations__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }');
     expect(detail).not.toContain('No se publican estaciones, teléfonos, horarios ni direcciones');
   });
