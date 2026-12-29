@@ -1,3 +1,4 @@
+import { stripTags } from './faq-texto';
 /* ============================================================================
  * src/lib/seo.ts — Librería SEO canónica (Vault Maestro · EJEMPLOS)
  * ----------------------------------------------------------------------------
@@ -679,9 +680,7 @@ export function productSchema(p: ProductData) {
           url,
           price: p.price,
           priceCurrency: 'MXN',
-          priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
-          availability: `https://schema.org/${p.availability ?? 'InStock'}`,
-          itemCondition: 'https://schema.org/NewCondition',
+          ...(p.availability ? { availability: `https://schema.org/${p.availability}` } : {}),
           seller: { '@id': SELLER_ID },
           areaServed: 'MX',
         }
@@ -807,7 +806,7 @@ export function articleSchema(a: ArticleData) {
 export type TechArticleData = {
   headline: string;
   description?: string;
-  datePublished: string;       // ISO 8601 (yyyy-mm-dd o full)
+  datePublished?: string;      // ISO 8601 (yyyy-mm-dd o full)
   dateModified?: string;
   author?: string;
   image?: string;
@@ -853,7 +852,7 @@ export function faqSchema(items: FaqItem[]) {
     mainEntity: items.map((f) => ({
       '@type': 'Question',
       name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      acceptedAnswer: { '@type': 'Answer', text: stripTags(f.answer) },
     })),
   };
 }
@@ -1039,6 +1038,10 @@ export function reviewSchema(input: { items: Review[]; aggregate?: AggregateRati
  * clave, no en cada hoja. Aquí lo incluimos siempre por simplicidad; recórtalo
  * en buildSchema() si el sitio supera ~1.000 URLs.
  */
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+}
+
 const CTX = 'https://schema.org';
 
 export type PageType = 'home' | 'page' | 'category' | 'product' | 'service' | 'article' | 'directory' | 'faq' | 'techArticle';

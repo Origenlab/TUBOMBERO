@@ -1,0 +1,36 @@
+---
+import CategoryFeature from '@components/CategoryFeature.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import { CATEGORIES, CATEGORY_FEATURES } from '@config/site';
+---
+<section class="section">
+  <div class="container">
+    <SectionHeading title="Familias de equipo contra incendios a fondo" align="left" />
+    <div class="familias">
+      {CATEGORY_FEATURES.map((feature) => {
+        const category = CATEGORIES.find((item) => item.slug === feature.slug)!;
+        const [imgMain, imgA, imgB] = feature.images;
+        return (
+          <CategoryFeature
+            eyebrow={category.tag}
+            title={feature.title}
+            titleAccent={feature.titleAccent}
+            description={feature.description}
+            features={[...feature.points]}
+            imgMain={imgMain}
+            imgA={imgA}
+            imgB={imgB}
+            ctaLabel={category.cta}
+            ctaHref={`/productos/${category.slug}`}
+            compact
+          />
+        );
+      })}
+
+    </div>
+  </div>
+</section>
+<style>
+  .familias { display: grid; gap: var(--sp-5); align-items: start; }
+  @media (min-width: 800px) { .familias { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+</style>

@@ -51,8 +51,8 @@ for (const caudal of [undefined, ...filtrosCaudal]) {
         formats={['avif','webp']} fallbackFormat="avif" sizes="(min-width:1024px) 30vw, (min-width:768px) 46vw, 92vw" loading="lazy" />
         </figure>
       <span>{p.data.marca}</span><h3>{p.data.nombre}</h3>
-      <p>{p.data.resumen}</p>
-      <dl>{p.data.datosClave.slice(0,3).map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl>
+      <details><summary>Datos de {p.data.modelo}</summary><p>{p.data.resumen}</p>
+      <dl>{p.data.datosClave.slice(0,3).map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl></details>
       <a href={`${familia.href}/${p.id}`}>{p.data.nombre}</a>
     </li>)}
   </ul>
@@ -60,11 +60,11 @@ for (const caudal of [undefined, ...filtrosCaudal]) {
 </section>
 <style is:inline set:html={reglas.join('\n')} />
 <style>
-  #selector { padding-block:clamp(2rem,4vw,4rem); }
+  #selector { padding-block:var(--space-fluid-32-64); }
   ul { list-style:none; display:grid; gap:1.25rem; padding:0; margin-block:1.5rem; }
   li { min-width:0; display:flex; flex-direction:column; align-items:flex-start; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
   figure { width:100%; margin:0 0 1rem; } figure :global(img) { width:100%; height:auto; border-radius:8px; }
-  figcaption { font-size:.75rem; color:var(--c-muted); }
+  figcaption { font-size:var(--text-xs); color:var(--c-muted); }
   li span { font-weight:700; color:var(--c-primary-dark); } li p { width:100%; max-width:none; }
   li a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; padding:.6rem 1rem; margin-top:auto; border-radius:8px; background:var(--c-primary); color:white; }
   li a:hover, li a:focus-visible { background:var(--c-primary-dark); text-decoration:underline; }
@@ -78,4 +78,12 @@ for (const caudal of [undefined, ...filtrosCaudal]) {
   label { display: inline-block; padding:.6rem .85rem; margin:.25rem; min-height:44px; border-radius:999px; border:1px solid var(--c-border); }
   label:has(:checked) { background:var(--c-primary); color:white; }
   label:has(:focus-visible) { outline:2px solid var(--c-primary); outline-offset:2px; }
+  summary { min-height:44px; padding-block:.6rem; cursor:pointer; }
+  @media(max-width:767px) {
+    ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+    li { padding:.65rem; }
+    li h3 { font-size:1rem; }
+    li a { padding:.5rem; }
+    fieldset { padding:.6rem; }
+  }
 </style>

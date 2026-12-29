@@ -116,6 +116,12 @@ faq:
   answer: Personal de mantenimiento calificado, con el juego de reparación de Akron, o el propio fabricante. Las instrucciones piden no alterar la boquilla.
 - question: ¿Sirve con agua salada?
   answer: El fabricante no lo recomienda. Si tuvo contacto con agua salada o espuma, hay que enjuagarla con agua dulce.
+- question: "¿Qué referencia identifica el tubo de espuma de la 4446?"
+  answer: "El tubo de espuma aparece en la lista de partes con el número 36210003."
+- question: "¿Cuál es el peso que publica la ficha de la boquilla Mercury?"
+  answer: "La tabla de datos indica 6.2 libras, equivalentes a 2.8 kg."
+- question: "¿Dónde se identifican las refacciones del Style 4446?"
+  answer: "La sección de documentos cita la lista de partes del Style 4446, hoja 127146."
 relacionados:
 - akron-mercury-quick-attack-le
 - national-foam-gladiator-tri-flow

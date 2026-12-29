@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import { Picture } from 'astro:assets';
+import Hero from '@components/Hero.astro';
+import SectionMenu from '@components/SectionMenu.astro';
+import BlogSidebar from '@components/BlogSidebar.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import { img } from '@lib/images';
+import { CATEGORIES } from '@config/site';
+
+interface Props {
+  guide: CollectionEntry<'guias'>;
+  headings: MarkdownHeading[];
+  related: CollectionEntry<'guias'>[];
+}
+const { guide, headings, related } = Astro.props;
+const { title, excerpt, description, keyword, category, image, imageAlt } = guide.data;
+const familia = CATEGORIES.find(c => c.slug === category);
+const commerce = familia ? { href: `/productos/${familia.slug}`, label: familia.cta } : { href: '/productos', label: 'Catálogo de material contra incendios' };
+const minutes = Math.max(1, Math.ceil((guide.body ?? '').split(/\s+/).filter(Boolean).length / 200));
+const sections = headings.filter(h => h.depth === 2);
+const reading = sections.slice(0, 3).map(h => h.text.toLocaleLowerCase('es-MX')).join('; ');
+const descRight = [
+  sections.length ? `La lectura aborda estos temas: ${reading}.` : excerpt,
+  `${minutes} min de lectura. Al final encontrarás las preguntas sobre ${keyword} y las opciones del catálogo para preparar tu cotización.`,
+];
+const words = title.split(' ');
+const accent = words.length > 1 ? words.pop() : undefined;
+const indice = sections.length >= 2;
+const secciones = [
+  { label: `Lectura sobre ${keyword}`, href: '#lectura' },
+  { label: `Preguntas sobre ${keyword}`, href: '#preguntas-frecuentes' },
+  { label: 'Guías relacionadas', href: '#guias-relacionadas' },
+];
+---
+<Hero badge="Guía técnica" title={words.join(' ')} accent={accent} subtitle={description} descRight={descRight}
+  ctas={[...(indice ? [{text: 'Índice de la guía', href: '#indice'}] : []), {text: commerce.label, href: commerce.href}]} />
+<SectionMenu items={secciones} cta={{ label: 'Cotización de equipo contra incendios', href: '/contacto' }} />
+<section class="section">
+  <div class="container articulo">
+    <article class="prosa" id="lectura" aria-label={title}>
+      {image && <Picture src={img(image)} alt={imageAlt ?? title} width={1200} height={675} widths={[640,1200]} sizes="(min-width: 900px) 64vw, 94vw" formats={['avif','webp']} fallbackFormat="avif" />}
+      {indice && <nav id="indice" aria-label="Contenido de la guía">
+        <h2>Índice de la guía</h2>
+        <ul>{sections.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>}
+      <slot />
+    </article>
+    <BlogSidebar resumen={excerpt} equipo={commerce} related={related.map(g => ({href: `/guias/${g.id}`, title: g.data.title}))} />
+  </div>
+</section>
+<slot name="preguntas" />
+<slot name="relacionados" />
+<section class="section section--surface cierre-guia">
+  <div class="container">
+    <SectionHeading title={`Equipo para tu proyecto de ${keyword}`} desc="Indica el tipo de instalación y qué familia de equipo necesitas. Puedes incluir el modelo o el número de parte si ya consultaste su ficha." align="left" />
+    <a href={commerce.href}>{commerce.label}</a>
+    <a href="/contacto">Cotización de equipo contra incendios</a>
+  </div>
+</section>
+<style>
+  .articulo { display: grid; align-items: start; gap: var(--sp-6); }
+  #indice a { display: inline-flex; align-items:center; min-height:44px; }
+  .articulo > * { min-width: 0; }
+  .articulo :global(img) { max-width: 100%; height: auto; }
+  .cierre-guia a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 1.5rem; }
+  @media (min-width: 900px) { .articulo { grid-template-columns: minmax(0,1fr) minmax(20rem,24rem); } }
+</style>

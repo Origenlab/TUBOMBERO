@@ -98,6 +98,12 @@ sections:
         answer: Principalmente la NOM-002-STPS-2010, sobre prevención y protección contra incendios en los centros de trabajo; la NOM-003-SEGOB-2011, sobre señales y avisos de protección civil; y la NOM-154-SCFI-2005, sobre el servicio de mantenimiento y recarga de extintores. En temas de diseño e instalación también se citan estándares de la NFPA.
       - question: ¿Cómo solicito una cotización?
         answer: Completa el formulario de cotización con el tipo de instalación, su superficie aproximada, el equipo o servicio que te interesa y el detalle de tu necesidad. Con esos datos se puede preparar una propuesta sin sobredimensionar la compra.
+      - question: "¿Cómo organiza Tu Bombero el catálogo cuando una empresa aún está definiendo qué necesita?"
+        answer: "Agrupa el equipo por la necesidad que resuelve, desde la prevención y la detección hasta el control del fuego y la respuesta."
+      - question: "¿Dónde se explica el equipo según el tipo de instalación?"
+        answer: "Las rutas por sector relacionan el uso del inmueble con los riesgos que se revisan y el equipo correspondiente."
+      - question: "¿Qué papel tienen las guías técnicas en la consulta?"
+        answer: "Complementan el catálogo y los servicios con explicaciones que la empresa puede revisar antes de preparar su solicitud."
 ---
 
 | Criterio | Qué significa | Dónde se aplica |

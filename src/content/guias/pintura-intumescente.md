@@ -18,6 +18,12 @@ faq:
     answer: Existen formulaciones intumescentes para madera, pero en elementos de madera también se usan retardantes al fuego. La elección depende del objetivo, del acabado deseado y de lo que indique la ficha técnica del producto.
   - question: ¿Cada cuánto se revisa un recubrimiento intumescente?
     answer: Conviene inspeccionarlo de forma periódica y después de cualquier trabajo que lo pueda dañar, como perforaciones, golpes o humedad. Si se detectan desprendimientos o zonas sin cubrir, se reparan con el mismo sistema y con el espesor especificado.
+  - question: "¿Qué información sobre los perfiles de acero conviene reunir antes de cotizar?"
+    answer: "Se necesita el tipo y tamaño de los perfiles y el ambiente al que estarán expuestos, por ejemplo, un interior seco o una zona exterior."
+  - question: "¿Para qué se incluye un acabado final en el sistema de pintura?"
+    answer: "El acabado protege el recubrimiento frente a la humedad y el desgaste, por ejemplo en exteriores o zonas de limpieza frecuente."
+  - question: "¿Qué características del acabado existente interesa conocer?"
+    answer: "La guía pide anotar el acabado deseado y verificar la compatibilidad del sistema con el primario existente."
 ---
 
 ## Qué es la pintura intumescente

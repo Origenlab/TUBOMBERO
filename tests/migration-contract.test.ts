@@ -46,7 +46,7 @@ describe('contrato de migración a Astro 7', () => {
     const faq = read('src/components/FAQAccordion.astro');
     const header = read('src/components/Header.astro');
 
-    expect(faq).toContain('<p>{item.answer}</p>');
+    expect(faq).toContain('<p>{stripTags(item.answer)}</p>');
     expect(faq).not.toContain('<p set:html={item.answer} />');
     expect(header).toContain("aria-current={currentState(item.href)}");
   });
@@ -54,7 +54,7 @@ describe('contrato de migración a Astro 7', () => {
   it('hace obligatorio el presupuesto de rendimiento después del build', () => {
     const packageJson = JSON.parse(read('package.json'));
 
-    expect(packageJson.scripts.postbuild).toBe('node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs && node scripts/check-anclas.mjs && node scripts/check-productos.mjs');
+    expect(packageJson.scripts.postbuild).toContain('node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs && node scripts/check-anclas.mjs && node scripts/check-productos.mjs');
   });
 
   it('describe con precisión la analítica y la transferencia a WhatsApp', () => {
@@ -87,7 +87,8 @@ describe('contrato de migración a Astro 7', () => {
 
     expect(categoryCard).not.toContain('const ChipTag');
     expect(pageLayout).toContain('<style is:inline set:html={GUIDE_CSS} />');
-    expect(contact).toContain('<script is:inline define:vars={{ waNumber }}>');
+    expect(contact).not.toMatch(/<script[^>]*(?:is:inline|define:vars)/);
+    expect(contact).toContain('<script>');
   });
 
   it('declara las colecciones de guías, páginas y fichas de producto', () => {

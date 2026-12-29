@@ -76,6 +76,12 @@ sections:
         answer: "Depende del tipo de respuesta. Si la brigada solo realiza el primer ataque y evacua, puede no requerirlo; si debe entrar a áreas con humo, necesita equipo de respiración y capacitación para usarlo."
       - question: "¿Qué necesito para cotizar equipo para una brigada?"
         answer: "El número de integrantes, sus tallas, el tipo de respuesta que realizan y el equipo con el que ya cuentan."
+      - question: "¿Qué revisar al escoger el casco de la brigada?"
+        answer: "Revisa el ajuste, el visor y la compatibilidad con los accesorios que utilizará cada integrante."
+      - question: "¿Qué datos de guantes y botas compara la tabla?"
+        answer: "La tabla reúne tres criterios para estas piezas: talla, protección térmica y agarre."
+      - question: "¿Qué conviene registrar sobre el traje que ya tiene la brigada?"
+        answer: "Anota la talla, el estándar de fabricación que indica la prenda y el estado de las capas para identificar qué necesita cada integrante."
 ---
 
 | Pieza | Qué revisar | Por qué importa |

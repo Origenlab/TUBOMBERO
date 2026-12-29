@@ -104,6 +104,10 @@ sections:
         answer: En México, la NOM-154-SCFI-2005 establece los requisitos del servicio de mantenimiento y recarga de extintores, mientras que la NOM-002-STPS-2010 obliga a los centros de trabajo a mantener sus equipos contra incendio en condiciones de funcionamiento.
       - question: ¿Qué información necesito para cotizar un servicio contra incendios?
         answer: Ayuda indicar el tipo de inmueble y su superficie, el servicio que buscas, el equipo o sistema instalado y su antigüedad, los materiales inflamables que se manejan y la fecha en que necesitas el servicio. Con esos datos se puede definir un alcance claro desde la primera propuesta.
+      - question: "¿Qué preparar para solicitar mantenimiento del equipo instalado?"
+        answer: "Reúne el inventario de extintores, mangueras, válvulas y gabinetes que entrarán en la revisión, junto con las fechas del último servicio."
+      - question: "¿Qué información ayuda a organizar la capacitación de una brigada?"
+        answer: "Indica el número de participantes, los turnos en que trabajan y el equipo de protección con el que cuentan."
 ---
 
 | Servicio | Qué se atiende | Qué conviene preparar | Referencia normativa |

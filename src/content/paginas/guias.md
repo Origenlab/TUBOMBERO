@@ -101,6 +101,12 @@ sections:
         answer: Depende de su uso, su tamaño, su carga de fuego y las personas que lo ocupan. La mayoría necesita una combinación de extintores, detección y alarma, señalización y rutas de evacuación, y en edificios de mayor riesgo se suman red contra incendios, sistemas automáticos y compartimentación con protección pasiva.
       - question: ¿Cada cuánto se revisan los sistemas de protección contra incendios?
         answer: Cada sistema tiene su periodicidad según la normativa aplicable y las indicaciones del fabricante. Lo recomendable es llevar un programa de inspección y mantenimiento que incluya también la protección pasiva, como puertas cortafuego y sellos, que suele olvidarse.
+      - question: "¿Dónde se explica el papel de las puertas en la protección pasiva?"
+        answer: "La guía de puertas cortafuego describe sus elementos y su función para separar sectores de un inmueble."
+      - question: "¿Qué lectura trata el recubrimiento de vigas y columnas?"
+        answer: "La guía de pintura intumescente está dedicada al recubrimiento que protege la estructura de acero frente al calor."
+      - question: "¿Qué guía ayuda a interpretar el inventario de materiales combustibles?"
+        answer: "La de carga de fuego explica cómo relacionar ese inventario con la superficie del área analizada."
 ---
 
 | Característica | Protección activa | Protección pasiva |

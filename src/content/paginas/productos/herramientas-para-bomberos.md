@@ -76,6 +76,12 @@ sections:
         answer: "Además de hachas, se usan herramientas de corte manuales o motorizadas para metal, madera y otros materiales, según las estructuras y el tipo de rescate."
       - question: "¿Qué necesito para cotizar herramientas?"
         answer: "El tipo de respuesta que realiza la brigada, las herramientas que ya tiene, la cantidad de juegos y cualquier preferencia de material o longitud."
+      - question: "¿Qué medidas se comparan en una barra Halligan?"
+        answer: "La ficha propone comparar la longitud, el peso y el material de la barra."
+      - question: "¿Qué datos del hacha conviene incluir en una solicitud?"
+        answer: "Especifica el tipo de cabeza y el mango de la herramienta que requiere la brigada."
+      - question: "¿Qué diferencia dos pértigas al preparar el pedido?"
+        answer: "La longitud de la pértiga y el tipo de punta son los dos datos que la tabla pide revisar."
 ---
 
 | Herramienta | Uso principal | Qué revisar |

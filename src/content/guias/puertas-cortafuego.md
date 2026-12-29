@@ -18,6 +18,12 @@ faq:
     answer: La puerta cortafuego divide sectores de incendio y resiste el fuego; la puerta de emergencia está pensada para la salida rápida de las personas, normalmente con barra antipánico. Una misma puerta puede cumplir ambas funciones si está fabricada y certificada para ello.
   - question: ¿Cada cuánto se revisa una puerta cortafuego?
     answer: Se recomienda revisarla de forma periódica y registrar el resultado. Estándares como la NFPA 80 piden inspecciones al menos una vez al año, además de corregir de inmediato cualquier falla en el cierre, las bisagras o los sellos.
+  - question: "¿Qué medidas hay que reunir para cotizar una puerta cortafuego?"
+    answer: "Mide el vano y registra el sentido de apertura hacia la ruta de evacuación. Anota también el tipo de muro y las condiciones del marco."
+  - question: "¿Qué componente devuelve la hoja a su posición después del paso?"
+    answer: "El cierrapuertas hace que la hoja regrese a su posición después de usar la puerta."
+  - question: "¿Qué diferencia una puerta de dos hojas en un pasillo amplio?"
+    answer: "Ofrece mayor paso libre y lleva un coordinador de cierre para las hojas."
 ---
 
 ## Qué es una puerta cortafuego

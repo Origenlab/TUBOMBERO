@@ -140,6 +140,12 @@ faq:
   answer: Rosenbauer declara la EN 15182-2 para pitones O-stream. Es una norma europea; si tu empresa exige otra, coméntalo antes de cotizar.
 - question: ¿Cuántos debo pedir?
   answer: Uno por línea que la brigada pueda operar a la vez, más los que tu programa de mantenimiento pida como repuesto.
+- question: "¿Qué referencia de adaptador de espuma corresponde a los RB 99 EN y RB 100D EN?"
+  answer: "La lista de partes identifica el adaptador de baja expansión de esos dos pitones con el número 279236."
+- question: "¿Qué acople identifica el número 279577 del RB 101 EN?"
+  answer: "La ficha vincula esa referencia del RB 101 EN al acople Storz 65."
+- question: "¿Qué documento reúne las características de los pitones SELECT FLOW?"
+  answer: "La hoja técnica citada es la VI2215 de SELECT FLOW, edición 2025-05."
 relacionados:
 - akron-mercury-quick-attack-le
 - rosenbauer-rm8m

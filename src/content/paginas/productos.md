@@ -98,6 +98,10 @@ sections:
         answer: Ayuda indicar el tipo de instalación, su superficie aproximada, los materiales o combustibles que se manejan, el equipo con el que ya cuentas y la fecha en que lo necesitas. Con esa información se puede proponer el equipo adecuado sin sobredimensionar la compra.
       - question: ¿Por qué algunas categorías todavía no muestran fichas técnicas?
         answer: Las fichas técnicas se publican solo cuando el inventario, las especificaciones y las certificaciones de cada producto están confirmados. Mientras tanto, cada categoría presenta sus subcategorías principales y puedes solicitar información puntual mediante el formulario de cotización.
+      - question: "¿Cómo encuentro equipo si todavía no tengo un modelo en mente?"
+        answer: "El catálogo se organiza por necesidad. Puedes empezar por una familia como detección y alarma, gabinetes e hidrantes o equipo para bomberos y brigadas."
+      - question: "¿En qué familia se encuentran las señales para marcar una salida?"
+        answer: "La familia de señalización y evacuación reúne las señales de rutas, salidas y puntos de reunión."
 ---
 
 | Tipo de instalación | Familias de equipo a revisar | Qué verificar antes de cotizar |

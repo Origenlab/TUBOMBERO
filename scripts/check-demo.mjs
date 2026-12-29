@@ -31,6 +31,9 @@ function files(t, acc = []) {
 }
 
 const hits = [];
+if (!/^\s*modoDemo:\s*false,/m.test(fs.readFileSync('src/config/site.ts', 'utf8'))) {
+  hits.push({ f: 'src/config/site.ts', n: 1, label: 'modo demo', text: 'El sitio requiere modoDemo: false' });
+}
 for (const t of TARGETS)
   for (const f of files(t)) {
     fs.readFileSync(f, 'utf8').split('\n').forEach((ln, i) => {

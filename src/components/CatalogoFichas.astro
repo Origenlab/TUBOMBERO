@@ -1,0 +1,19 @@
+---
+import SectionHeading from '@components/SectionHeading.astro';
+import CategoryCard from '@components/CategoryCard.astro';
+import { CATEGORIES } from '@config/site';
+---
+<section id="catalogo" class="section section--surface">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Catálogo"
+        title="Equipo contra incendios organizado por necesidad"
+        desc="Ocho familias de equipo y sistemas de protección contra incendios para ubicar en pocos clics lo que tu instalación requiere; las fichas técnicas se publican conforme se confirma el inventario."
+        layout="duo"
+        body={["Elegir equipo contra incendio empieza por entender qué riesgo se quiere cubrir.", "Por eso el catálogo de Tu Bombero se ordena por necesidad y no por marca: extintores y equipo de respuesta inicial, sistemas contra incendio, gabinetes e hidrantes, detección y alarma, equipo de protección para bomberos, herramientas de entrada forzada, rescate y señalización de evacuación."]}
+      />
+      <div class="reticula category-grid">
+        {CATEGORIES.map((category) => <CategoryCard label={category.label} href={`/productos/${category.slug}`} image={category.image} imageAlt={category.imageAlt} imagePosition={category.imagePosition} badge={category.tag} blurb={category.description} subcategories={category.subcategories} ctaLabel={category.cta} />)}
+      </div>
+    </div>
+  </section>

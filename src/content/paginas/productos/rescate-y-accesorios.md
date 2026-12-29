@@ -76,6 +76,12 @@ sections:
         answer: "El contenido depende del tamaño del centro de trabajo y de sus riesgos. Debe revisarse con regularidad para reponer material usado o caducado."
       - question: "¿Qué necesito para cotizar equipo de rescate?"
         answer: "Los escenarios de rescate posibles, el número de integrantes de la brigada, el equipo con el que ya cuentan y su nivel de capacitación."
+      - question: "¿Qué conviene comparar en una bolsa para el equipo de rescate?"
+        answer: "Revisa la capacidad y cómo se organiza el contenido para transportar el equipo de la brigada."
+      - question: "¿Qué datos de una camilla importan si el traslado incluye escaleras?"
+        answer: "Compara el tipo, la capacidad y la facilidad de traslado por escaleras o espacios reducidos."
+      - question: "¿Qué revisar en el inventario de cuerdas y arneses?"
+        answer: "Registra el estándar de fabricación, la longitud y el estado de las piezas que ya utiliza la brigada."
 ---
 
 | Elemento | Qué revisar | Escenario típico |

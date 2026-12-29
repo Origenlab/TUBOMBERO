@@ -59,7 +59,7 @@ const { id, title, description, href, icon, image, imageAlt, badge, ctaLabel = t
   .scard__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.18) 100%); }
   .scard__badge { position: absolute; top: var(--sp-3, .75rem); left: var(--sp-3, .75rem); font-size: var(--text-xs, .6875rem); font-weight: var(--weight-bold, 700); letter-spacing: .04em; text-transform: uppercase; color: var(--c-white); background: var(--color-red, var(--c-primary, var(--c-primary))); padding: .25rem .55rem; border-radius: var(--radius-sm, .25rem); }
   .scard__badge--inline { position: static; display: inline-block; align-self: flex-start; margin-bottom: var(--sp-3, .75rem); }
-  .scard__icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: var(--sp-5, 1.25rem) var(--sp-5, 1.25rem) 0; border-radius: var(--radius-lg, .75rem); background: color-mix(in srgb, var(--c-primary) 12%, var(--c-white)); color: var(--color-red, var(--c-primary)); }
+  .scard__icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: var(--sp-5, 1.25rem) var(--sp-5, 1.25rem) 0; border-radius: var(--radius-lg, .75rem); background: color-mix(in oklab, var(--c-primary) 12%, var(--c-white)); color: var(--color-red, var(--c-primary)); }
   .scard__body { display: flex; flex-direction: column; flex-grow: 1; padding: var(--sp-5, 1.25rem); }
   .scard__title { font-size: var(--text-lg, 1.125rem); font-weight: var(--weight-semibold, 600); line-height: var(--leading-snug, 1.35); color: var(--c-ink, var(--color-gray-900, var(--c-ink-2))); margin: 0 0 var(--sp-2, .5rem); }
   .scard__desc { font-size: var(--text-sm, .9375rem); color: var(--text-muted, var(--c-muted, var(--c-muted))); line-height: var(--leading-normal, 1.5); margin: 0 0 auto; }
@@ -70,4 +70,6 @@ const { id, title, description, href, icon, image, imageAlt, badge, ctaLabel = t
   .scard__cta--wa:hover { background: var(--c-wa); }
   .scard__cta:focus-visible { outline: 2px solid var(--color-red, var(--c-primary, var(--c-primary))); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .scard__cta { transition: none; } }
+  .scard__cta { min-height:44px; }
+  @media (max-width:767px) { .scard__body { padding:.7rem; } .scard__title { font-size:1rem; } }
 </style>

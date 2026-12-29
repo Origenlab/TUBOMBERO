@@ -3,7 +3,7 @@ import CategoryCard from '@components/CategoryCard.astro'
 import CategoryFeature from '@components/CategoryFeature.astro'
 import ArticleCard from '@components/ArticleCard.astro'
 import FAQWithContact from '@components/FAQWithContact.astro'
-import ProseTable from '@components/ProseTable.astro'
+import Prosa from '@components/Prosa.astro'
 import SectionHeading from '@components/SectionHeading.astro'
 import StageGrid from '@components/StageGrid.astro'
 import ServiceCard from '@components/ServiceCard.astro'
@@ -51,7 +51,7 @@ const featureOf = (slug: string) => {
       titleAccent={feature.titleAccent}
       description={feature.description}
       features={[...feature.points]}
-      ctaLabel={`Solicitar cotización de ${category.cta.toLocaleLowerCase('es-MX')}`}
+      ctaLabel={`Cotización de ${category.cta.toLocaleLowerCase('es-MX')}`}
       ctaHref="#cotizar"
       imgMain={imgMain}
       imgA={imgA}
@@ -83,7 +83,7 @@ const featureOf = (slug: string) => {
         body={section.body}
       />
       {section.type === 'categories' && (
-        <div class="grid-4 category-grid">
+        <div class="reticula category-grid">
           {CATEGORIES.map((category) => (
             <CategoryCard
               label={category.label}
@@ -100,7 +100,7 @@ const featureOf = (slug: string) => {
         </div>
       )}
       {section.type === 'services' && (
-        <div class="grid-4">
+        <div class="reticula">
           {SERVICES.map((service) => (
             <ServiceCard
               id={service.id}
@@ -108,21 +108,21 @@ const featureOf = (slug: string) => {
               description={service.desc}
               image={service.image}
               imageAlt={service.imageAlt}
-              ctaLabel={`Solicitar ${service.cta.toLocaleLowerCase('es-MX')}`}
+              ctaLabel={`Cotización de ${service.cta.toLocaleLowerCase('es-MX')}`}
               href="#cotizar"
             />
           ))}
         </div>
       )}
-      {section.type === 'sectors' && <div class="grid-4 sector-grid">{SECTORS.map((sector) => <SectorCard sector={sector} href={`#sector-${sector.slug}`} />)}</div>}
+      {section.type === 'sectors' && <div class="reticula sector-grid">{SECTORS.map((sector) => <SectorCard sector={sector} href={`#sector-${sector.slug}`} />)}</div>}
       {section.type === 'states' && <StateDirectoryGrid states={DIRECTORY_STATES} />}
       {section.type === 'sectorDetails' && <SectorDetails items={section.items} />}
       {section.type === 'stages' && <StageGrid items={section.items} />}
       {section.type === 'prose' && (
-        <ProseTable labelId={`${section.id}-heading`}><Content /></ProseTable>
+        <Prosa contenido={Content} label={section.title} />
       )}
       {section.type === 'guides' && (
-        <div class="grid-4">
+        <div class="reticula">
           {guides.map((guide) => guide && <ArticleCard title={guide.data.title} excerpt={guide.data.excerpt} href={`/guias/${guide.id}`} cta={`Guía de ${guide.data.keyword}`} image={guide.data.image ? img(guide.data.image) : undefined} imageAlt={guide.data.imageAlt} />)}
         </div>
       )}

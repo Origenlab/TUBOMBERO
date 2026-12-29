@@ -98,6 +98,12 @@ faq:
   answer: La hoja técnica no publica uno. Para cotizar se indican la brida, la boquilla y las opciones.
 - question: ¿El alcance de 60 m aplica con espuma?
   answer: Rosenbauer publica esa cifra para agua. Para espuma no da una distancia en la hoja.
+- question: "¿Qué tipo de conexión indica la ficha para montar la RM8M?"
+  answer: "La conexión registrada en los datos clave es una brida DN50 vertical."
+- question: "¿Cuánto pesa la torreta manual RM8M?"
+  answer: "Su ficha indica aproximadamente 12 kg, equivalentes a 26.5 libras."
+- question: "¿Qué documento describe la torreta que aparece en esta ficha?"
+  answer: "La referencia citada es la hoja técnica RM8M KR412, edición 2014-10."
 relacionados:
 - akron-mercury-quick-attack-le
 - rosenbauer-select-flow

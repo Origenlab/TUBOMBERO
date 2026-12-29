@@ -76,6 +76,12 @@ sections:
         answer: "La NOM-002-STPS-2010 pide revisar los equipos contra incendio de forma periódica y registrar los resultados, y la NOM-154-SCFI-2005 regula el servicio de mantenimiento y recarga. La periodicidad concreta se consulta en esas normas y con el fabricante."
       - question: "¿Qué extintor conviene para una cocina?"
         answer: "Para fuegos de aceites y grasas de cocina se usan extintores de agente húmedo, también llamados tipo K. El agua no debe usarse sobre aceite caliente porque puede provocar una proyección de fuego."
+      - question: "¿Qué información sobre un taller ayuda a definir la capacidad del extintor?"
+        answer: "Describe el tamaño del riesgo y qué materiales se manejan en la nave o taller."
+      - question: "¿Qué revisar al inventariar extintores en una oficina?"
+        answer: "La tabla señala la cobertura de cada área y si se puede acceder libremente al equipo."
+      - question: "¿Qué dato distingue una solicitud para un almacén de líquidos inflamables?"
+        answer: "Identifica el líquido almacenado para que se pueda revisar la compatibilidad del agente extintor."
 ---
 
 | Área o riesgo | Agente extintor de referencia | Qué verificar |

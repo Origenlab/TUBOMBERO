@@ -10,25 +10,25 @@ interface Props {
   /** Texto de la etiqueta visible junto al ícono. */
   label?: string
 }
-const { message = ('default' in WA_MESSAGES ? 'default' : Object.keys(WA_MESSAGES)[0]) as keyof typeof WA_MESSAGES, label = '¿Necesitas ayuda?' } = Astro.props
+const { message = ('default' in WA_MESSAGES ? 'default' : Object.keys(WA_MESSAGES)[0]) as keyof typeof WA_MESSAGES, label = 'Ayuda por WhatsApp' } = Astro.props
 const href = waUrl(WA_MESSAGES[message])
 ---
 
-{href && (<aside aria-label="Atención por WhatsApp"><a href={href} class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" title={label}>
+{href && (<aside aria-label="Atención por WhatsApp"><a href={href} class="wa-float" target="_blank" rel="noopener nofollow" aria-label={label} title={label}>
   <Icon name="whatsapp" size={26} />
   <span class="wa-float__label">{label}</span>
 </a></aside>)}
 
-<script is:inline>
+<script>
   (() => {
-    const button = document.querySelector('.wa-float')
+    const button = document.querySelector<HTMLElement>('.wa-float')
     if (!button) return
     const targets = document.querySelectorAll('main a, main button, main input, main select, main textarea, main summary, main label, #cotizar, footer')
     const controls = Array.from(targets)
-    const collides = (a, b) => b.width && b.height && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+    const collides = (a: DOMRect, b: DOMRect) => b.width && b.height && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
     function update() {
-      const box = button.getBoundingClientRect()
-      button.classList.toggle('is-hidden', controls.some(el => collides(box, el.getBoundingClientRect())))
+      const box = button!.getBoundingClientRect()
+      button!.classList.toggle('is-hidden', controls.some(el => collides(box, el.getBoundingClientRect())))
     }
     update()
     document.fonts.ready.then(update)
@@ -70,5 +70,5 @@ const href = waUrl(WA_MESSAGES[message])
       right: max(1rem, env(safe-area-inset-right));
     }
   }
-  :global(body.menu-open) .wa-float { display: none; }
+  :global(body:has(.hdr-burger[aria-expanded="true"])) .wa-float { display: none; }
 </style>

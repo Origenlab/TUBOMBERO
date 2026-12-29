@@ -38,4 +38,5 @@ const { title, excerpt, href, cta, image, imageAlt } = Astro.props;
   .acard:hover, .acard:focus-within { border-color: var(--c-primary); }
   .acard__cta { min-height: 2.75rem; border-top: 1px solid var(--c-border); padding-top: .75rem; }
   .acard__cta svg { flex: 0 0 auto; }
+  @media (max-width:767px) { .acard__body { padding:.7rem; gap:.5rem; } .acard__title { font-size:1rem; } }
 </style>

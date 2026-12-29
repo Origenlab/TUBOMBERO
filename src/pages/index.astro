@@ -1,30 +1,43 @@
 ---
-import CategoryCard from '@components/CategoryCard.astro';
 import ArticleCard from '@components/ArticleCard.astro';
-import CategoryFeature from '@components/CategoryFeature.astro';
 import FAQWithContact from '@components/FAQWithContact.astro';
 import Hero from '@components/Hero.astro';
+import CatalogoFichas from '@components/CatalogoFichas.astro';
+import CatalogoDetalle from '@components/CatalogoDetalle.astro';
+import ServiciosSeccion from '@components/ServiciosSeccion.astro';
+import PorQueElegirnos from '@components/PorQueElegirnos.astro';
+import CoberturaSeccion from '@components/CoberturaSeccion.astro';
+import ContenidoSeo from '@components/ContenidoSeo.astro';
 import ProcessSteps from '@components/ProcessSteps.astro';
 import SectionHeading from '@components/SectionHeading.astro';
 import SectionMenu from '@components/SectionMenu.astro';
-import ServiceCard from '@components/ServiceCard.astro';
-import SectorCard from '@components/SectorCard.astro';
 import PageLayout from '@layouts/PageLayout.astro';
-import { CATEGORIES, CATEGORY_FEATURES, PROCESS, SERVICES, SECTORS } from '@config/site';
+import { NAV, PROCESS } from '@config/site';
 import { getGuides } from '@lib/guides';
 import { img } from '@lib/images';
 
-const menuItems = [
-  { label: 'Catálogo', href: '#catalogo', sub: 'Catálogo por necesidad' },
-  { label: 'Sectores', href: '#sectores', sub: 'Soluciones por sector' },
-  { label: 'Servicios', href: '#servicios', sub: 'Lo que ofrecemos' },
-  { label: 'Guías', href: '#guias', sub: 'Guías técnicas' },
-];
+const anchors: Record<string, { label: string; href: string; sub: string }> = {
+  '/productos': { label: 'Catálogo', href: '#catalogo', sub: 'Catálogo por necesidad' },
+  '/sectores': { label: 'Sectores', href: '#sectores', sub: 'Soluciones por sector' },
+  '/servicios': { label: 'Servicios', href: '#servicios', sub: 'Servicios contra incendios' },
+  '/guias': { label: 'Guías', href: '#guias', sub: 'Guías técnicas' },
+};
+const menuItems = NAV.filter(item => item.href in anchors).map(item => anchors[item.href]);
 const steps = PROCESS.map(([title, desc]) => ({ title, desc }));
 const guides = await getGuides();
+const faqs = [
+      { question: '¿Qué es la protección contra incendios?', answer: 'Es el conjunto de medidas, equipos y sistemas que buscan prevenir un incendio, detectarlo a tiempo, controlarlo y proteger a las personas y los bienes mientras se evacua el inmueble. Incluye la protección activa, la protección pasiva y la preparación de las brigadas.' },
+      { question: '¿Cuáles son los tipos de protección contra incendios?', answer: 'Se agrupan en tres: la protección activa, que actúa sobre el fuego (extintores, hidrantes, rociadores y sistemas de detección y alarma); la protección pasiva, que confina el fuego y el humo mediante materiales y elementos con resistencia al fuego; y la prevención, que incluye señalización, rutas de evacuación, simulacros y capacitación.' },
+      { question: '¿Qué dice la NOM-002-STPS-2010?', answer: 'Es la Norma Oficial Mexicana que establece las condiciones de seguridad para la prevención y protección contra incendios en los centros de trabajo. Pide clasificar el riesgo de incendio, contar con equipos y sistemas acordes con ese riesgo, mantenerlos en condiciones, integrar brigadas y realizar simulacros.' },
+      { question: '¿Qué equipo contra incendios necesita una empresa?', answer: 'Depende del riesgo de incendio, del tamaño del inmueble y de los materiales que se manejan. Como base suelen requerirse extintores adecuados al tipo de fuego, detección y alarma, señalización de rutas y salidas de emergencia y, en instalaciones de mayor riesgo, sistemas fijos como hidrantes o rociadores automáticos.' },
+      { question: '¿Cada cuánto se revisan los sistemas contra incendios?', answer: 'De forma periódica, según lo que indiquen la normativa aplicable y el fabricante de cada equipo. Llevar un registro de revisiones y mantenimientos ayuda a demostrar que el equipo está en condiciones durante las verificaciones de Protección Civil y de la autoridad laboral.' },
+      { question: '¿Qué extintor conviene para cada tipo de fuego?', answer: 'Depende del material que puede arder. El polvo químico seco (PQS) es el más versátil para oficinas, comercios e industria; el agente húmedo o tipo K se usa en cocinas con aceites; el CO2 y los agentes limpios protegen equipo eléctrico y electrónico; y la espuma AFFF se emplea donde hay líquidos inflamables.' },
+      { question: '¿Qué señalización de protección civil necesita un inmueble?', answer: 'La NOM-003-SEGOB-2011 define colores, formas y símbolos de las señales de protección civil. En la práctica se requieren señales de ruta de evacuación, salidas de emergencia, ubicación de extintores y equipo contra incendio, punto de reunión y avisos de precaución, colocadas a la vista y en los puntos de decisión del recorrido.' },
+      { question: '¿Qué servicios acompañan la selección de equipo contra incendios?', answer: 'La portada reúne cuatro líneas de atención: asesoría técnica, instalación, mantenimiento y capacitación de brigadas. La etapa del proyecto ayuda a ubicar el servicio correspondiente.' },
+];
 ---
 
-<PageLayout title="Protección contra incendios: equipo y sistemas en México" description="Equipo y sistemas de protección contra incendios para empresas: extintores, alarmas, detectores de humo, hidrantes, señalización y equipo para brigadas." pageType="home">
+<PageLayout title="Protección contra incendios: equipo y sistemas en México" description="Equipo y sistemas de protección contra incendios para empresas: extintores, alarmas, detectores de humo, hidrantes, señalización y equipo para brigadas." pageType="home" schemaData={{ faqs }}>
   <Hero
     badge="Protección contra incendios"
     title="Protección"
@@ -36,66 +49,23 @@ const guides = await getGuides();
       'La protección contra incendios de un centro de trabajo combina medidas activas —extintores, sistemas de detección y alarma, hidrantes y rociadores— con medidas de protección pasiva y preventiva, como la señalización, las rutas de evacuación y la preparación de las brigadas. En Tu Bombero reunimos ese equipo contra incendios en un solo catálogo, organizado por necesidad, para que cada riesgo de incendio tenga una respuesta clara.',
       'La NOM-002-STPS-2010 establece que los centros de trabajo en México cuenten con equipos y sistemas de protección contra incendios acordes con su nivel de riesgo. Por eso el catálogo está pensado para industria, construcción, comercio, hospitalidad, salud, logística y Protección Civil, con líneas de servicio —asesoría técnica, instalación, mantenimiento y capacitación— que acompañan cada decisión con criterio técnico.',
     ]}
-    ctas={[{ text: 'Solicitar cotización de equipo contra incendios', href: '/contacto' }, { text: 'Catálogo de protección contra incendios', href: '#catalogo', variant: 'outline' }]}
+    ctas={[{ text: 'Cotización de equipo contra incendios', href: '/contacto' }, { text: 'Catálogo de protección contra incendios', href: '#catalogo', variant: 'outline' }]}
   />
 
-  <SectionMenu items={menuItems} cta={{ label: 'Solicitar cotización de protección contra incendios', href: '/contacto', sub: 'Protección contra incendios' }} />
+  <SectionMenu items={menuItems} cta={{ label: 'Cotización de protección contra incendios', href: '/contacto', sub: 'Protección contra incendios' }} />
 
-  <section id="catalogo" class="section section--surface">
-    <div class="container">
-      <SectionHeading
-        eyebrow="Catálogo"
-        title="Equipo contra incendios organizado por necesidad"
-        desc="Ocho familias de equipo y sistemas de protección contra incendios para ubicar en pocos clics lo que tu instalación requiere; las fichas técnicas se publican conforme se confirma el inventario."
-        layout="duo"
-        body={["Elegir equipo contra incendio empieza por entender qué riesgo se quiere cubrir. Por eso el catálogo de Tu Bombero se ordena por necesidad y no por marca: extintores y equipo de respuesta inicial, sistemas contra incendio, gabinetes e hidrantes, detección y alarma, equipo de protección para bomberos, herramientas de entrada forzada, rescate y señalización de evacuación."]}
-      />
-      <div class="grid-4 category-grid">
-        {CATEGORIES.map((category) => <CategoryCard label={category.label} href={`/productos/${category.slug}`} image={category.image} imageAlt={category.imageAlt} imagePosition={category.imagePosition} badge={category.tag} blurb={category.description} subcategories={category.subcategories} ctaLabel={category.cta} />)}
-      </div>
-    </div>
-  </section>
-
-  {CATEGORY_FEATURES.map((feature, index) => {
-    const category = CATEGORIES.find((item) => item.slug === feature.slug)!;
-    const [imgMain, imgA, imgB] = feature.images;
-    return (
-      <CategoryFeature
-        eyebrow={category.tag}
-        title={feature.title}
-        titleAccent={feature.titleAccent}
-        description={feature.description}
-        features={[...feature.points]}
-        imgMain={imgMain}
-        imgA={imgA}
-        imgB={imgB}
-        ctaLabel={category.cta}
-        ctaHref={`/productos/${category.slug}`}
-        surface={index % 2 === 1}
-      />
-    );
-  })}
-
-  <section id="sectores" class="section sectors">
-    <div class="container">
-        <SectionHeading eyebrow="Soluciones por sector" title="Protección contra incendios para cada tipo de instalación" desc="Cada sector tiene riesgos de incendio, normativas y condiciones de operación distintas; estas rutas ayudan a ubicar el equipo y los servicios que corresponden a tu inmueble." layout="duo" body={["Una planta de manufactura, un hospital, un centro comercial y un almacén no enfrentan los mismos riesgos de incendio ni operan en las mismas condiciones. Las rutas por sector ayudan a identificar qué equipo contra incendio y qué servicios son más relevantes para cada tipo de instalación."]} />
-      <div class="grid-4 sector-grid">{SECTORS.map((sector) => <SectorCard sector={sector} href={`/sectores#sector-${sector.slug}`} />)}</div>
-    </div>
-  </section>
-
-  <section id="servicios" class="section">
-    <div class="container">
-      <SectionHeading eyebrow="Servicios" title="Asesoría, instalación y mantenimiento de sistemas contra incendios" desc="Cuatro líneas de servicio que acompañan cada etapa: elegir el equipo, instalarlo, mantenerlo en condiciones y preparar a las personas que lo utilizarán." layout="duo" body={["Comprar equipo contra incendio es solo una parte de la protección de una instalación: el equipo debe elegirse bien, instalarse correctamente, mantenerse en condiciones y ser utilizado por personas preparadas. Las líneas de servicio de Tu Bombero se organizan alrededor de ese ciclo completo."]} />
-      <a class="service-link" href="/servicios">servicios de protección contra incendios</a>
-      <div class="grid-4 service-grid">{SERVICES.map((service) => <ServiceCard title={service.label} description={service.desc} image={service.image} imageAlt={service.imageAlt} href={`/servicios#${service.id}`} ctaLabel={service.cta.toLocaleLowerCase('es-MX')} />)}</div>
-    </div>
-  </section>
-
+  <CatalogoFichas />
+  <CatalogoDetalle />
+  <ServiciosSeccion />
+  <PorQueElegirnos />
+  <ProcessSteps eyebrow="Ruta de atención" title="Cómo cotizar tu equipo" titleAccent="contra incendios en cuatro pasos." desc="Un camino sencillo para ubicar el equipo y servicio que se requiere." steps={steps} body={["Conocer las opciones de equipo contra incendio no debería ser complicado. La ruta de atención de Tu Bombero divide el proceso en cuatro pasos claros para que sepas en todo momento qué sigue y qué datos conviene tener a la mano.", "Primero describes tu instalación o proyecto, después revisas las familias de equipo y los servicios que aplican a tu caso, reúnes los datos de tu proyecto y, finalmente, defines el siguiente paso comercial con una necesidad bien planteada, lo que agiliza la respuesta y evita cotizaciones imprecisas."]} />
+  <CoberturaSeccion />
+  <ContenidoSeo />
 
   <section id="guias" class="section section--surface">
     <div class="container">
-      <SectionHeading eyebrow="Guías técnicas" title="Guías sobre protección contra incendios" desc="Artículos prácticos para resolver dudas frecuentes sobre equipo, normativa y cotización." layout="duo" body={["Una buena cotización empieza con buenas preguntas. Las guías técnicas de Tu Bombero explican cómo identificar una familia de equipo y qué información reunir antes de solicitar precios."]} />
-      <div class="grid-4">
+      <SectionHeading eyebrow="Guías técnicas" title="Guías sobre protección contra incendios" desc="Artículos prácticos para resolver dudas frecuentes sobre equipo, normativa y cotización." layout="duo" body={["Una buena cotización empieza con buenas preguntas.", "Las guías técnicas de Tu Bombero explican cómo identificar una familia de equipo y qué información reunir antes de solicitar precios."]} />
+      <div class="reticula">
         {guides.map((guide) => guide && <ArticleCard title={guide.data.title} excerpt={guide.data.excerpt} href={`/guias/${guide.id}`} cta={`Guía de ${guide.data.keyword}`} image={guide.data.image ? img(guide.data.image) : undefined} imageAlt={guide.data.imageAlt} />)}
       </div>
       <a class="service-link" href="/guias">guías de protección contra incendios</a>
@@ -109,26 +79,11 @@ const guides = await getGuides();
     titleAccent="protección contra incendios."
     desc="Respuestas breves a las dudas más comunes antes de elegir equipo o sistemas contra incendios."
     body={["Antes de cotizar conviene entender qué exige la normativa, qué tipos de protección existen y qué equipo corresponde al riesgo de tu inmueble. Reunimos aquí las respuestas a las preguntas que más se repiten al planear la protección contra incendios de una empresa.", "Estas respuestas son orientativas: la selección final del equipo depende del análisis de riesgo de cada instalación y de la normativa local aplicable. Si tu caso no aparece, usa el formulario de cotización y describe tu necesidad con el mayor detalle posible."]}
-    items={[
-      { question: '¿Qué es la protección contra incendios?', answer: 'Es el conjunto de medidas, equipos y sistemas que buscan prevenir un incendio, detectarlo a tiempo, controlarlo y proteger a las personas y los bienes mientras se evacua el inmueble. Incluye la protección activa, la protección pasiva y la preparación de las brigadas.' },
-      { question: '¿Cuáles son los tipos de protección contra incendios?', answer: 'Se agrupan en tres: la protección activa, que actúa sobre el fuego (extintores, hidrantes, rociadores y sistemas de detección y alarma); la protección pasiva, que confina el fuego y el humo mediante materiales y elementos con resistencia al fuego; y la prevención, que incluye señalización, rutas de evacuación, simulacros y capacitación.' },
-      { question: '¿Qué dice la NOM-002-STPS-2010?', answer: 'Es la Norma Oficial Mexicana que establece las condiciones de seguridad para la prevención y protección contra incendios en los centros de trabajo. Pide clasificar el riesgo de incendio, contar con equipos y sistemas acordes con ese riesgo, mantenerlos en condiciones, integrar brigadas y realizar simulacros.' },
-      { question: '¿Qué equipo contra incendios necesita una empresa?', answer: 'Depende del riesgo de incendio, del tamaño del inmueble y de los materiales que se manejan. Como base suelen requerirse extintores adecuados al tipo de fuego, detección y alarma, señalización de rutas y salidas de emergencia y, en instalaciones de mayor riesgo, sistemas fijos como hidrantes o rociadores automáticos.' },
-      { question: '¿Cada cuánto se revisan los sistemas contra incendios?', answer: 'De forma periódica, según lo que indiquen la normativa aplicable y el fabricante de cada equipo. Llevar un registro de revisiones y mantenimientos ayuda a demostrar que el equipo está en condiciones durante las verificaciones de Protección Civil y de la autoridad laboral.' },
-      { question: '¿Qué extintor conviene para cada tipo de fuego?', answer: 'Depende del material que puede arder. El polvo químico seco (PQS) es el más versátil para oficinas, comercios e industria; el agente húmedo o tipo K se usa en cocinas con aceites; el CO2 y los agentes limpios protegen equipo eléctrico y electrónico; y la espuma AFFF se emplea donde hay líquidos inflamables.' },
-      { question: '¿Qué señalización de protección civil necesita un inmueble?', answer: 'La NOM-003-SEGOB-2011 define colores, formas y símbolos de las señales de protección civil. En la práctica se requieren señales de ruta de evacuación, salidas de emergencia, ubicación de extintores y equipo contra incendio, punto de reunión y avisos de precaución, colocadas a la vista y en los puntos de decisión del recorrido.' },
-    ]}
+    items={faqs}
   />
 
-  <ProcessSteps eyebrow="Ruta de atención" title="Cómo cotizar tu equipo" titleAccent="contra incendios en tres pasos." desc="Un camino sencillo para ubicar el equipo y servicio que se requiere." steps={steps} body={["Conocer las opciones de equipo contra incendio no debería ser complicado. La ruta de atención de Tu Bombero divide el proceso en tres pasos claros para que sepas en todo momento qué sigue y qué datos conviene tener a la mano.", "Primero describes tu instalación o proyecto, después revisas las familias de equipo y los servicios que aplican a tu caso y, finalmente, defines el siguiente paso comercial con una necesidad bien planteada, lo que agiliza la respuesta y evita cotizaciones imprecisas."]} />
+
 
 </PageLayout>
 
-<style>
-  .sectors { background: var(--c-surface); }
-  .sectors { border-block: var(--border); }
-  .sectors__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 7vw, 6rem); }
-  .sector-grid { margin-top: 0; }
-   .service-link { display: inline-flex; margin: 0 0 var(--sp-5); color: var(--c-primary); font-size: var(--text-sm); font-weight: var(--weight-bold); text-decoration: none; }
-  @media (max-width: 900px) { .sectors__grid { grid-template-columns: 1fr; } }
-</style>
+<style>.service-link { display: inline-flex; align-items: center; min-height: 44px; }</style>

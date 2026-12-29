@@ -5,16 +5,16 @@ interface Item { slug: string; summary: string; points: string[]; links: { label
 interface Props { items: Item[] }
 const { items } = Astro.props;
 ---
-<div class="sector-details">
+<div class="reticula sector-details">
   {items.map((item) => {
     const sector = SECTORS.find((entry) => entry.slug === item.slug);
     if (!sector) return null;
-    return <CategoryCard id={`sector-${item.slug}`} label={sector.label} image={sector.image} imageAlt={sector.imageAlt} blurb={item.summary} href="/contacto" ctaLabel="Solicitar cotización del proyecto" linkContent={false}>
-      <p class="points-label">Puntos de atención</p>
+    return <CategoryCard id={`sector-${item.slug}`} label={sector.label} image={sector.image} imageAlt={sector.imageAlt} blurb={item.summary} href="/contacto" ctaLabel="Cotización del proyecto" linkContent={false}>
+      <details><summary class="points-label">Puntos de atención</summary>
       <ul class="points">{item.points.map((point) => <li>{point}</li>)}</ul>
       <ul class="links" aria-label={`Enlaces de ${sector.label}`}>
         {item.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-      </ul>
+      </ul></details>
     </CategoryCard>;
   })}
 </div>
@@ -26,5 +26,6 @@ const { items } = Astro.props;
   .points, .links { margin: 0; padding-left: var(--sp-4); color: var(--c-ink-2); font-size: var(--text-sm); }
   .points li, .links li { margin-bottom: var(--sp-2); }
   .links a { color: var(--c-primary-dark); }
-  @media (max-width: 767px) { .sector-details { grid-template-columns: 1fr; } }
+  summary, .links a { min-height: 44px; padding-block: .65rem; }
+  .links a { display: inline-block; }
 </style>

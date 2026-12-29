@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-demo.mjs && astro check && astro build && node scripts/check-url-shape.mjs",
+    "build": "node scripts/check-demo.mjs && node scripts/escala-fluida.mjs && astro check && astro build && node scripts/check-url-shape.mjs",
     "test": "vitest run",
     "preview": "astro preview",
     "check": "astro check",
@@ -16,17 +16,23 @@
     "check:demo": "node scripts/check-demo.mjs",
     "check:url-shape": "node scripts/check-url-shape.mjs",
     "check:budget": "node scripts/check-budget.mjs",
-    "postbuild": "node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs && node scripts/check-anclas.mjs && node scripts/check-productos.mjs",
+    "postbuild": "node scripts/audit-meta.mjs && node scripts/check-dist-content.mjs && node scripts/check-budget.mjs && node scripts/check-anclas.mjs && node scripts/check-productos.mjs && node scripts/check-seo.mjs && node scripts/check-seo-titulos.mjs && node scripts/check-links.mjs && node scripts/check-faq.mjs && node scripts/check-articulos.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",
     "@astrojs/sitemap": "^3.7.2",
     "@fontsource-variable/inter": "^5.3.0",
-    "astro": "^7.4.13",
+    "astro": "^7.5.4",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

@@ -1,0 +1,23 @@
+---
+import SectorCard from '@components/SectorCard.astro';
+import SectionHeading from '@components/SectionHeading.astro';
+import ServiceCard from '@components/ServiceCard.astro';
+import { SECTORS, SERVICES } from '@config/site';
+---
+<section id="sectores" class="section sectors">
+    <div class="container">
+        <SectionHeading eyebrow="Soluciones por sector" title="Protección contra incendios para cada tipo de instalación" desc="Cada sector tiene riesgos de incendio, normativas y condiciones de operación distintas; estas rutas ayudan a ubicar el equipo y los servicios que corresponden a tu inmueble." layout="duo" body={["Una planta de manufactura, un hospital, un centro comercial y un almacén no enfrentan los mismos riesgos de incendio ni operan en las mismas condiciones.", "Las rutas por sector ayudan a identificar qué equipo contra incendio y qué servicios son más relevantes para cada tipo de instalación."]} />
+      <div class="reticula sector-grid">{SECTORS.map((sector) => <SectorCard sector={sector} href={`/sectores#sector-${sector.slug}`} />)}</div>
+    </div>
+  </section>
+
+  <section id="servicios" class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Servicios" title="Asesoría, instalación y mantenimiento de sistemas contra incendios" desc="Cuatro líneas de servicio que acompañan cada etapa: elegir el equipo, instalarlo, mantenerlo en condiciones y preparar a las personas que lo utilizarán." layout="duo" body={["Comprar equipo contra incendio es solo una parte de la protección de una instalación: el equipo debe elegirse bien, instalarse correctamente, mantenerse en condiciones y ser utilizado por personas preparadas.", "Las líneas de servicio de Tu Bombero se organizan alrededor de ese ciclo completo."]} />
+      <a class="service-link" href="/servicios">servicios de protección contra incendios</a>
+      <div class="reticula service-grid">{SERVICES.map((service) => <ServiceCard title={service.label} description={service.desc} image={service.image} imageAlt={service.imageAlt} href={`/servicios#${service.id}`} ctaLabel={service.cta.toLocaleLowerCase('es-MX')} />)}</div>
+    </div>
+  </section>
+
+
+<style>.service-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--sp-3); }</style>

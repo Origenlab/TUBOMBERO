@@ -179,4 +179,8 @@ sections:
         answer: Activar la alarma, avisar a la brigada y a los servicios de emergencia, usar el extintor solo si el fuego es pequeño y se cuenta con una salida segura, y evacuar por las rutas señalizadas hacia el punto de reunión sin usar elevadores.
       - question: ¿Qué equipo contra incendios necesita mi empresa según su sector?
         answer: Todas las empresas necesitan extintores adecuados al tipo de fuego, detección y alarma y señalización de evacuación. Según el sector se suman red contra incendios e hidrantes, extintores de agente húmedo o espuma, y equipo de protección personal para las brigadas. El equipo final depende del análisis de riesgo del inmueble.
+      - question: "¿Qué distingue la consulta de una planta industrial de la de un almacén?"
+        answer: "Describe la actividad del inmueble y los materiales que se manejan. La página organiza las opciones de equipo por los riesgos y condiciones de operación de cada sector."
+      - question: "¿Qué etapas propone la página para preparar la respuesta de un centro de trabajo?"
+        answer: "El recorrido empieza con la evaluación del riesgo y la reducción de las causas. Después aborda la detección y el combate, y la preparación de quienes responderán."
 ---

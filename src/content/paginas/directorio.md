@@ -33,4 +33,29 @@ sections:
     body:
       - Las 32 fichas comparten la misma estructura para facilitar una consulta ordenada cuando se incorpore información oficial de estaciones, cuerpos de bomberos o áreas de atención.
       - La publicación se realizará por entidad con fuentes institucionales verificables. Hasta entonces, cada tarjeta se identifica claramente como directorio estatal en preparación.
+  - type: faq
+    id: preguntas-frecuentes
+    eyebrow: Directorio nacional
+    title: Preguntas sobre las estaciones de bomberos por estado
+    desc: Cómo encontrar una ficha y distinguir las referencias institucionales del catálogo comercial.
+    body:
+      - El índice reúne las entidades de México. Los enlaces de las tarjetas llevan a los registros estatales publicados.
+      - Las tarjetas que muestran «Directorio en preparación» identifican a las entidades que aún no tienen una página de detalle.
+    items:
+      - question: ¿Cuántas entidades aparecen en el índice nacional de bomberos?
+        answer: El índice reúne las 32 entidades federativas de México.
+      - question: ¿Cómo reconozco qué estados tienen registros de estaciones?
+        answer: La tarjeta de una entidad con registros publicados incluye un enlace a su directorio estatal.
+      - question: ¿Qué significa «Directorio en preparación» en una tarjeta?
+        answer: La entidad forma parte del índice nacional y todavía no cuenta con una página estatal para consultar sus estaciones.
+      - question: ¿Dónde se consulta el listado de estaciones de la Ciudad de México?
+        answer: En la tarjeta de Ciudad de México encontrarás el enlace a su directorio. Puedes llegar a esa tarjeta desde la lista «Navega por estado».
+      - question: ¿La lista incluye registros para Jalisco y Nuevo León?
+        answer: Sí. Cada una de esas entidades tiene una tarjeta con enlace a su propia página de estaciones.
+      - question: ¿Qué criterio se utiliza para incorporar fichas estatales?
+        answer: El directorio pide una fuente institucional verificable para publicar los datos de estaciones, cuerpos de bomberos o áreas de atención.
+      - question: ¿Dónde puedo consultar equipo para una brigada mientras reviso el directorio?
+        answer: El apartado de equipo contra incendio enlaza al catálogo para bomberos y brigadas. Las tarjetas estatales se destinan a la consulta de estaciones.
+      - question: ¿Qué enlace sirve para enviar una consulta sobre el directorio nacional?
+        answer: El enlace de contacto que acompaña al índice lleva a la página de atención de Tu Bombero.
 ---

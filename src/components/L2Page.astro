@@ -25,9 +25,12 @@ const { title, seoTitle, description, noindex, breadcrumb, hero, menu, sections 
   pageType={list ? 'category' : 'page'}
   noindex={noindex}
   breadcrumbs={parent ? [parent, { label: breadcrumb }] : [{ label: breadcrumb }]}
-  schemaData={list ? { list: { name: title, description, path: list.path, items: list.items } } : undefined}
+  schemaData={{
+    faqs: sections.flatMap(section => section.type === 'faq' ? section.items : []),
+    ...(list && { list: { name: title, description, path: list.path, items: list.items } }),
+  }}
 >
-  <Hero badge={hero.badge} title={hero.title} accent={hero.accent} after={hero.after} descRight={hero.paragraphs} ctas={hero.ctas} />
+  <Hero badge={hero.badge} title={hero.title} accent={hero.accent} after={hero.after} subtitle={description} descRight={hero.paragraphs} ctas={hero.ctas} />
   <SectionMenu items={menu.items} cta={menu.cta} />
   <PageSections sections={sections} Content={Content} />
 </PageLayout>

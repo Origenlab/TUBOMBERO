@@ -76,6 +76,12 @@ sections:
         answer: "En lugares visibles y accesibles, cerca de las rutas de evacuación y distribuidos para que las mangueras cubran las áreas a proteger. La ubicación la define el proyecto de la red."
       - question: "¿Qué necesito para cotizar gabinetes?"
         answer: "El tipo de gabinete, si es empotrado o de sobreponer, las medidas del equipo que resguardará, la cantidad y si se instalará en interior o exterior."
+      - question: "¿Qué medidas conviene tomar para un gabinete de manguera?"
+        answer: "Registra las medidas del tramo de manguera y de la válvula. Indica también si el gabinete irá empotrado o sobrepuesto."
+      - question: "¿Qué distingue una solicitud de gabinete para extintor?"
+        answer: "En este caso se necesita la capacidad del extintor y el tipo de puerta del gabinete."
+      - question: "¿Qué información del patio ayuda a ubicar los hidrantes del proyecto?"
+        answer: "La tabla propone revisar las conexiones y la posición de los hidrantes respecto a los accesos del patio de maniobras."
 ---
 
 | Equipo | Qué definir | Dónde suele usarse |

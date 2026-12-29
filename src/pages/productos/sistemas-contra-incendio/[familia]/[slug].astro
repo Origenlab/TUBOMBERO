@@ -8,6 +8,7 @@ import { CONTACT, waUrl, telUrl } from '@config/site';
 import TablaPartes from '@components/TablaPartes.astro';
 import SectionMenu from '@components/SectionMenu.astro';
 import SectionHeading from '@components/SectionHeading.astro';
+import Prosa from '@components/Prosa.astro';
 import ProseTable from '@components/ProseTable.astro';
 import FAQWithContact from '@components/FAQWithContact.astro';
 import VisorProducto from '@components/VisorProducto.astro';
@@ -49,26 +50,33 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
     <div class="vistas"><VisorProducto imagenes={p.imagenes} /></div>
     <div class="resumen">
       <p>{p.resumen}</p>
-      <div class="acciones"><a href={waUrl(`Quiero cotizar ${p.nombre}.`)}>Cotizar {p.modelo} por WhatsApp</a>
-        <a href={telUrl()}>Llamar al {CONTACT.phone}</a></div>
+      <div class="acciones"><a rel="nofollow" href={waUrl(`Quiero cotizar ${p.nombre}.`)}>Cotización de {p.modelo} por WhatsApp</a>
+        <a rel="nofollow" href={telUrl()}>Teléfono {CONTACT.phone}</a></div>
       <dl class="datos">{p.datosClave.map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl>
     </div>
   </div></header>
   <SectionMenu items={menu} cta={{ label: `Cotización de ${p.modelo}`, href: '#cotizar' }} />
   <article class="container ficha" aria-label={p.nombre}>
-    <div class="editorial"><Content /></div>
+    <div class="lectura-ficha"><div class="editorial"><Prosa contenido={Content} label={`Tablas de ${p.modelo}`} /></div>
+      <aside aria-label={`Enlaces para comparar ${p.modelo}`}>
+        <h2>Datos para comparar {p.modelo}</h2>
+        <a href="#especificaciones">Especificaciones de {p.modelo}</a>
+        <a href={`${familia.href}#comparativa`}>Comparativa de boquillas y monitores</a>
+        <a href={`${familia.href}#selector`}>Selector por caudal y espuma</a>
+      </aside>
+    </div>
 
     <section aria-labelledby="requisitos">
       <SectionHeading id="requisitos" title="Lo que tu empresa necesita antes de pedirlo" />
-      <dl class="requisitos">{p.requisitos.map(r => <div><dt>{r.tema}</dt><dd>
+      <details><summary>Requisitos y fuentes de {p.modelo}</summary><dl class="requisitos">{p.requisitos.map(r => <div><dt>{r.tema}</dt><dd>
         <p>{r.dato}<small>Dato del equipo: <cite>{r.fuente}</cite></small></p>
         <p><strong>Cómo comprobarlo (orientación de Tu Bombero)</strong> {r.comoComprobarlo}</p>
-      </dd></div>)}</dl>
+      </dd></div>)}</dl></details>
     </section>
     <section aria-labelledby="practica">
       <SectionHeading id="practica" title="Primera práctica de la brigada" />
       <p role="note">Los datos del equipo salen del documento que se cita en cada paso. El orden y la dinámica del ejercicio son orientación de Tu Bombero; no son un curso ni sustituyen la capacitación de la brigada.</p>
-      <ol class="practica">{p.practica.map(item => <li><strong>{item.paso}</strong><p>{item.detalle}</p><small>Dato del equipo: <cite>{item.fuente}</cite></small></li>)}</ol>
+      <details><summary>Pasos de la primera práctica con {p.modelo}</summary><ol class="practica">{p.practica.map(item => <li><strong>{item.paso}</strong><p>{item.detalle}</p><small>Dato del equipo: <cite>{item.fuente}</cite></small></li>)}</ol></details>
     </section>
     <section class="especificaciones">
       <SectionHeading id="especificaciones" title="Especificaciones del equipo" />
@@ -105,15 +113,15 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
 </PageLayout>
 <style>
   :global(#main-content p) { width:100%; max-width:none; }
-  .portada { color: white; background: radial-gradient(ellipse at top left,#522124,transparent 55%),linear-gradient(155deg,#080808,#242424); padding-block: clamp(1.75rem,5vw,4rem); }
-  .presentacion { display:grid; gap:clamp(1rem,3vw,2.5rem); align-items:center; }
-  .presentacion h1 { color:inherit; line-height:1.13; font-size:clamp(1.75rem,4vw,2.75rem); margin:.5rem 0 0; }
+  .portada { color: var(--c-ink); background: var(--c-surface); padding-block: var(--space-fluid-28-64); }
+  .presentacion { display:grid; gap:var(--space-fluid-16-40); align-items:center; }
+  .presentacion h1 { color:inherit; line-height:1.13; font-size:var(--text-fluid-28-44); margin:.5rem 0 0; }
   .resumen p { color:inherit; }
   .acciones { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0; }
   .acciones a, summary { padding:12px 16px; border-radius:8px; border:1px solid currentColor; font-weight:600; }
-  .acciones a { color:white; } .acciones a:first-child { background:var(--c-primary); border-color:var(--c-primary); }
+  .acciones a { color:var(--c-primary-dark); } .acciones a:first-child { color:white; background:var(--c-primary); border-color:var(--c-primary); }
   .datos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
-  .datos div { padding:.65rem; background:#ffffff12; border:1px solid #ffffff38; border-radius:8px; }
+  .datos div { padding:.65rem; background:var(--c-white); border:1px solid var(--c-border); border-radius:8px; }
   .vistas { width:100%; max-width:688px; justify-self:center; }
   .ficha section { padding-block:1rem; }
   .requisitos > div, .practica li { padding:1rem; border:1px solid var(--c-border); border-radius:10px; background:var(--c-surface); }
@@ -132,13 +140,19 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
     .requisitos dd { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; }
   }
   .ficha { display: grid; gap: var(--sp-8); padding-block: var(--sp-8); overflow-wrap: anywhere; }
+  .lectura-ficha { display:grid; align-items:start; gap:var(--sp-5); }
+  .lectura-ficha > * { min-width:0; }
+  .lectura-ficha aside { padding:var(--sp-4); background:var(--c-surface); border-top:3px solid var(--c-primary); }
+  .lectura-ficha aside h2 { font-size:var(--text-lg); }
+  .lectura-ficha aside a { display:flex; align-items:center; min-height:44px; border-bottom:1px solid var(--c-border); }
+  @media (min-width:900px) { .lectura-ficha { grid-template-columns:minmax(0,1fr) minmax(20rem,24rem); } }
   .ficha > * { min-width: 0; }
   dt { font-weight: var(--weight-semibold); }
   dd { margin-inline-start: 0; }
   .ficha :global(a) { color:var(--c-primary-dark); text-decoration:underline; text-underline-offset:.15em; }
   .acciones a { text-decoration:none; }
   .acciones a:hover, .acciones a:focus-visible { text-decoration:underline; text-underline-offset:.2em; }
-  .acciones a:focus-visible { outline:2px solid white; outline-offset:3px; }
+  .acciones a:focus-visible { outline:2px solid var(--c-primary-dark); outline-offset:3px; }
   .documentos :global(.sech) { margin-bottom:var(--sp-3); }
   .documentos ul { margin:0; padding-inline-start:1.5rem; }
   .documentos li + li { margin-top:.4rem; }
@@ -147,7 +161,7 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
   .relacionados li { display:grid; align-content:start; gap:.5rem; padding:1rem; border:1px solid var(--c-border); border-radius:12px; }
   .relacionados figure { margin:0; }
   .relacionados :global(img) { display:block; width:100%; height:auto; border-radius:8px; }
-  .relacionados figcaption { font-size:.8125rem; color:var(--c-muted); }
+  .relacionados figcaption { font-size:var(--text-xs); color:var(--c-muted); }
   .relacionados a { font-weight:var(--weight-semibold); }
   @media (min-width:768px) {
     .relacionados ul { grid-template-columns:repeat(auto-fit,minmax(min(100%,max(14rem,30%)),1fr)); }
@@ -157,9 +171,9 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
     .requisitos dd p { margin-block-start:0; }
   }
   @media (max-width:767px) {
-    .especificaciones table { display:block; min-width:0; border:0; }
-    .especificaciones thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
-    .especificaciones tbody, .especificaciones tr, .especificaciones tbody th, .especificaciones td { display:block; }
-    .especificaciones tr + tr { margin-top:.75rem; }
+    .relacionados ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ficha { gap:var(--sp-4); }
+    .ficha section { padding-block:.5rem; }
+    .especificaciones table { min-width:18rem; }
   }
 </style>

@@ -1,0 +1,24 @@
+---
+import { DIRECTORY_STATES, publishedDirectoryStatePath } from '@config/site';
+import SectionHeading from './SectionHeading.astro';
+---
+<section class="section">
+  <div class="container cobertura">
+    <SectionHeading title="Cobertura comercial para proyectos en México" desc="La cobertura comercial está prevista para toda la República Mexicana. Incluye el estado y el municipio de tu instalación al solicitar equipo o servicios." align="left" />
+    <div><nav aria-label="Consultas por ubicación">
+      <a href="/contacto">Cotización de equipo por ubicación</a>
+      <a href="/directorio">Directorio de estaciones de bomberos por estado</a>
+    </nav>
+    <details>
+      <summary>Entidades con estaciones de bomberos publicadas</summary>
+      <ul>{DIRECTORY_STATES.map(state => {
+        const path = publishedDirectoryStatePath(state.slug);
+        return path && <li><a href={path}>Bomberos en {state.label}</a></li>;
+      })}</ul>
+    </details></div>
+  </div>
+</section>
+<style>
+  .cobertura { display:grid; gap:var(--sp-4); }
+  @media (min-width: 48rem) { .cobertura { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 2rem; } nav a { display: inline-flex; align-items: center; min-height: 44px; } details { margin-top:.75rem; } summary { min-height:44px; padding-block:.65rem; cursor:pointer; } ul { padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr)); } li a { display:flex; align-items:center; min-height:44px; }</style>

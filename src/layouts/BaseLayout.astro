@@ -24,7 +24,7 @@
 // ============================================================================
 
 import { SITE } from "@config/site";
-import { buildMeta, buildSchema, buildKeywordTitle, buildKeywordDescription, type PageType, type SchemaData } from "@lib/seo";
+import { buildMeta, buildSchema, serializeJsonLd, buildKeywordTitle, buildKeywordDescription, type PageType, type SchemaData } from "@lib/seo";
 import '@fontsource-variable/inter';
 
 // Tokens de diseño (FUENTE ÚNICA, C2). Se importa UNA sola vez aquí — todo el
@@ -32,6 +32,8 @@ import '@fontsource-variable/inter';
 // variables :root a cada página/componente. NO reimportar tokens.css en otro lado.
 import "../styles/tokens.css";
 import "../styles/global.css";
+import "../styles/layout.css";
+import "../styles/typography.css";
 // Overrides responsive de LAYOUT — ÚLTIMO en el cascade global (vence a los
 // estilos scoped de cada componente con !important quirúrgico). Breakpoints
 // canónicos 1024/768/640/480/380. Ver src/styles/mobile.css.
@@ -102,7 +104,13 @@ const meta = buildMeta({
 });
 
 // JSON-LD por tipo de página (firma posicional: pageType, schemaData).
-const jsonLd = buildSchema(pageType, schemaData);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': buildSchema(pageType, schemaData).flatMap((node) => {
+    const { '@context': context, '@graph': graph, ...entity } = node as Record<string, unknown>;
+    return Array.isArray(graph) ? graph : [entity];
+  }),
+};
 ---
 
 <!doctype html>
@@ -168,9 +176,7 @@ const jsonLd = buildSchema(pageType, schemaData);
     {/* ── JSON-LD: un <script> por nodo del grafo, generado por buildSchema ──
        is:inline obligatorio: JSON-LD es DATA, no JS — saltar el bundler
        de Astro evita el hint astro(4000) y mantiene el script tal cual. */}
-    {jsonLd.map((node) => (
-      <script type="application/ld+json" is:inline set:html={JSON.stringify(node)} />
-    ))}
+    <script type="application/ld+json" is:inline set:html={serializeJsonLd(jsonLd)} />
   </head>
 
   <body>

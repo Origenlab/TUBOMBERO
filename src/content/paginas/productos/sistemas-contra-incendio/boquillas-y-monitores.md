@@ -55,6 +55,12 @@ sections:
         answer: No de forma directa. Akron publica mediciones a 32°, National Foam publica cálculos y Rosenbauer da valores máximos. Cada cifra sirve para conocer su equipo.
       - question: ¿La empresa debe capacitar a la brigada en cada equipo?
         answer: Sí, conviene hacerlo antes de ponerlo en servicio. Las secuencias de práctica de las fichas ayudan a preparar esa sesión, pero no la sustituyen.
+      - question: "¿Qué datos del cople necesita mantenimiento para identificar la entrada?"
+        answer: "La tabla pide el tipo de rosca y el diámetro de la toma. Una foto del cople sirve como referencia."
+      - question: "¿Quién suele conocer los turnos disponibles para operar el equipo?"
+        answer: "Recursos humanos o el jefe de brigada pueden precisar cuántos brigadistas hay en cada turno."
+      - question: "¿Qué información de la unidad de emergencia conviene reunir para evaluar una torreta?"
+        answer: "Consulta con logística o seguridad patrimonial si la empresa tiene una unidad propia con bomba y tanque."
 ---
 
 | Dato por reunir | Quién suele tenerlo | Qué define |

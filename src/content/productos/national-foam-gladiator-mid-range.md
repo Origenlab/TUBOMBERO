@@ -153,6 +153,12 @@ faq:
   answer: La portada de la hoja lo menciona, pero la lista de pedido solo incluye 3 % para ese caudal. Hay que confirmarlo con el fabricante antes de cerrar la compra.
 - question: ¿Qué pasa si mi red ya entrega agua con espuma?
   answer: La boquilla puede trabajar sin el tubo de succión. También hay configuraciones que se piden sin él.
+- question: "¿Qué modelo Mid-Range corresponde a 500 GPM sin tubo y con entrada de 3½ pulgadas?"
+  answer: "En la lista de partes figura 1251-2505-2 para esa combinación, con entrada de rosca NH."
+- question: "¿Cuánto pesa la Gladiator Mid-Range con su tubo?"
+  answer: "El peso publicado con el tubo es de 23 libras (10.5 kg)."
+- question: "¿Cuáles son los caudales nominales que distinguen las versiones Mid-Range?"
+  answer: "La ficha reúne modelos de 500, 750, 1000 y 1250 GPM. Cada uno corresponde a un caudal fijo."
 relacionados:
 - national-foam-gladiator-tri-flow
 - akron-mercury-4446

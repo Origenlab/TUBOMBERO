@@ -3,6 +3,7 @@ import { getCollection, getEntry, render, type CollectionEntry } from 'astro:con
 import PageLayout from '@layouts/PageLayout.astro';
 import Hero from '@components/Hero.astro';
 import SectionMenu from '@components/SectionMenu.astro';
+import Prosa from '@components/Prosa.astro';
 import ProseTable from '@components/ProseTable.astro';
 import SectionHeading from '@components/SectionHeading.astro';
 import FAQWithContact from '@components/FAQWithContact.astro';
@@ -24,7 +25,7 @@ const { seoTitle, title, breadcrumb, description, hero, menu, sections } = entra
 <PageLayout title={seoTitle} description={description} canonical={familia.href}
   breadcrumbs={[...padres, { label: breadcrumb }]} pageType="category"
   schemaData={{ faqs: sections.flatMap(s => s.type === 'faq' ? s.items : []), list: { name: title, description, path: familia.href, items: productos.map(p => ({ name: p.data.nombre, path: `${familia.href}/${p.id}` })) } }}>
-  <Hero badge={hero.badge} title={hero.title} accent={hero.accent} after={hero.after} descRight={hero.paragraphs} ctas={hero.ctas} />
+  <Hero badge={hero.badge} title={hero.title} accent={hero.accent} after={hero.after} subtitle={description} descRight={hero.paragraphs} ctas={hero.ctas} />
   <SectionMenu items={menu.items} cta={menu.cta} />
   <SelectorProductos productos={productos} />
   <section class="container bloque">
@@ -43,34 +44,13 @@ const { seoTitle, title, breadcrumb, description, hero, menu, sections } = entra
   {sections.map(s => s.type === 'faq' ? <FAQWithContact id={s.id} eyebrow={s.eyebrow} title={s.title} titleAccent={s.accent}
     desc={s.desc} body={s.body} items={s.items} /> : s.type === 'prose' && <section id={s.id} class="container bloque">
     <SectionHeading layout="duo" eyebrow={s.eyebrow} title={s.title} titleAccent={s.accent} desc={s.desc} body={s.body} />
-    <div class="respuestas"><ProseTable ariaLabel={s.title}><Content /></ProseTable></div>
+    <div class="respuestas"><Prosa contenido={Content} label={s.title} /></div>
   </section>)}
 </PageLayout>
 
 <style>
   :global(#main-content p) { width:100%; max-width:none; }
-  .bloque { padding-block:clamp(2rem,5vw,4rem); }
-  @media(max-width:767px) {
-    .bloque .comparativa { display:block; width:100%; min-width:0; border:0; }
-    .comparativa thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-    .comparativa tbody, .comparativa tr { display:block; }
-    .comparativa tr { margin-block:.75rem; border:1px solid var(--c-border); border-radius:8px; overflow:hidden; }
-    .comparativa tbody th { display:block; }
-    .comparativa td { display:grid; grid-template-columns:6rem minmax(0,1fr); border:0; gap:8px; padding:.65rem; }
-    .comparativa td::before { content:attr(data-label); font-weight:600; }
-  }
+  .bloque { padding-block:var(--space-fluid-32-64); }
   .comparativa th[scope="row"] a { color: inherit; }
   .bloque :global(p a), .respuestas :global(a) { color:var(--c-primary-dark); text-decoration:underline; text-underline-offset:.15em; }
-  @media (max-width:767px) {
-    .respuestas :global(table) { display:block; min-width:0; border:0; }
-    .respuestas :global(thead) { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
-    .respuestas :global(tbody), .respuestas :global(tr), .respuestas :global(td) { display:block; }
-    .respuestas :global(tr) { border:1px solid var(--c-border); border-radius:8px; }
-    .respuestas :global(tr + tr) { margin-top:.75rem; }
-    .respuestas :global(td) { border:0; padding:.65rem 1rem; }
-    .respuestas :global(td::before) { display:block; font-weight:var(--weight-semibold); color:var(--c-primary-dark); }
-    .respuestas :global(td:nth-child(1)::before) { content:"Dato por reunir"; }
-    .respuestas :global(td:nth-child(2)::before) { content:"Quién suele tenerlo"; }
-    .respuestas :global(td:nth-child(3)::before) { content:"Qué define"; }
-  }
 </style>

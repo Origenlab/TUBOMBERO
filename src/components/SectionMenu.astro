@@ -1,39 +1,7 @@
 ---
 import Icon from '@components/Icon.astro'
 
-// ============================================================================
-// SectionMenu.astro — Menú de secciones bajo el hero ("section nav bar").
-// ----------------------------------------------------------------------------
-// QUÉ ES Y POR QUÉ VA AQUÍ
-// Barra de navegación horizontal que se coloca JUSTO debajo del hero y muestra,
-// de un vistazo, las secciones más importantes del sitio como botones grandes
-// que copan el 100% del ancho. Patrón tomado de sitios de catálogo profesionales
-// (p. ej. meseci.com.mx): el hero presenta y, sin volver al Header, el visitante
-// elige a dónde ir. Sube el CTR a las secciones clave y acorta el camino a la
-// conversión.
-//
-// REEMPLAZA a la antigua "franja de garantías" (los badges ⚡/📝/📈/💬/✔). En vez
-// de presumir cualidades del sistema, damos NAVEGACIÓN útil: más profesional y
-// más orientado a negocio.
-//
-// REGLA CANÓNICA: «el hero presenta, la franja convierte». El último botón NO es
-// una sección: es el CTA de conversión (WhatsApp), visualmente destacado.
-//
-// DATA-DRIVEN (SSoT): en la home, los `items` se construyen desde NAV (site.ts),
-// la MISMA fuente que alimenta el Header. Si agregas o quitas una sección en NAV,
-// esta barra se actualiza sola. El `cta` se arma con waUrl(WA_MESSAGES.cotizar)
-// (regla D4: nunca un enlace wa.me escrito a mano).
-//
-// PROPS (swappables, con valores DEMO para que el componente renderice solo):
-//   items?     → MenuItem[]  botones de sección { label, href, sub?, icon? }.
-//   cta?       → MenuCta      botón de conversión { label, href, sub?, external? }.
-//   ariaLabel? → etiqueta accesible del <nav> (default: "Secciones del sitio").
-//
-// ACCESIBLE: <nav aria-label>, cada botón es un <a> con foco visible; los íconos
-// son aria-hidden. ESTILO: tokens de src/styles/tokens.css (fuente única de
-// diseño). Mobile-first: los botones se apilan en móvil y copan el ancho en
-// escritorio (flex:1, alturas iguales).
-// ============================================================================
+import { NAV, contactAnchor } from '@config/site';
 export type MenuItem = { label: string; href: string; sub?: string; icon?: string };
 export type MenuCta = { label: string; href: string; sub?: string; external?: boolean };
 
@@ -43,14 +11,10 @@ interface Props {
   ariaLabel?: string;
 }
 
+const defaultItems: MenuItem[] = NAV.filter(item => item.href !== '/contacto');
 const {
-  items = [
-    { label: "Productos", href: "/productos", sub: "Catálogo del sitio" },
-    { label: "Servicios", href: "/servicios", sub: "Lo que ofreces" },
-    { label: "Cobertura", href: "/cobertura", sub: "Zonas que atiendes" },
-    { label: "Blog", href: "/blog", sub: "Guías y artículos" },
-  ],
-  cta = { label: "Solicitar cotización por WhatsApp", href: "#", sub: "Atención por WhatsApp", external: true },
+  items = defaultItems,
+  cta = { label: 'Cotización de equipo contra incendios', href: '/contacto' },
   ariaLabel = "Secciones del sitio",
 } = Astro.props;
 ---
@@ -64,7 +28,7 @@ const {
           <a class="secbtn" href={it.href}>
             <span class="secbtn__top">
               {it.icon && <span class="secbtn__icon" aria-hidden="true">{it.icon}</span>}
-              <span class="secbtn__label">{it.label}</span>
+              <span class="secbtn__label">{contactAnchor(it.label)}</span>
             </span>
             {it.sub && <span class="secbtn__sub">{it.sub}</span>}
           </a>
@@ -77,13 +41,13 @@ const {
           <a
             class="secbtn secbtn--cta"
             href={cta.href}
-            {...(cta.external ? { target: "_blank", rel: "noopener" } : {})}
+            {...(cta.external ? { target: "_blank", rel: "noopener nofollow" } : {})}
           >
             <span class="secbtn__top">
-              <span class:list={['secbtn__icon', !cta.external && 'secbtn__icon--message']} aria-hidden="true">
-                <Icon name="whatsapp" size={18} />
+              <span class="secbtn__icon" aria-hidden="true">
+                <Icon name={cta.external ? "whatsapp" : "arrow-right"} size={18} />
               </span>
-              <span class="secbtn__label">{cta.label}</span>
+              <span class="secbtn__label">{contactAnchor(cta.label)}</span>
             </span>
             {cta.sub && <span class="secbtn__sub">{cta.sub}</span>}
           </a>
@@ -109,21 +73,24 @@ const {
   /* Mobile-first: apilados, cada botón ocupa el 100% del ancho. */
   .secmenu__bar {
     list-style: none; margin: 0; padding: 0;
-    display: flex; flex-direction: column;
+    display: grid; grid-template-columns: 1fr 1fr;
   }
   .secmenu__cell {
     display: flex;
     border-bottom: 1px solid var(--c-border);
   }
+  .secmenu__cell:nth-child(odd) { border-inline-end: 1px solid var(--c-border); }
+  .secmenu__cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .secmenu__cell:last-child { border-bottom: none; }
 
   /* Botón: llena su celda, contenido centrado. Sin borde ni redondeo propios
      (la barra es continua); los divisores los ponen las celdas. */
   .secbtn {
+    min-width: 0;
     flex: 1;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 2px; text-align: center;
-    padding: var(--sp-4);
+    padding: .6rem; min-height: 44px;
     background: var(--c-white);
     text-decoration: none;
     transition: background var(--transition), color var(--transition);
@@ -131,10 +98,8 @@ const {
   .secbtn:hover { background: var(--c-surface); }
   .secbtn:focus-visible { outline: 2px solid var(--c-primary); outline-offset: -2px; }
 
-  .secbtn__top { display: flex; align-items: center; gap: var(--sp-2); }
+  .secbtn__top { min-width: 0; display: flex; align-items: center; gap: var(--sp-2); }
   .secbtn__icon { display: inline-flex; color: var(--c-primary); flex: none; }
-  .secbtn__icon--message svg { display: none; }
-  .secbtn__icon--message::before { content: '✉'; font-size: 1.1rem; line-height: 1; }
   .secbtn__label {
     font-family: var(--font-heading);
     font-weight: var(--weight-semibold);
@@ -144,7 +109,7 @@ const {
   }
   .secbtn:hover .secbtn__label { color: var(--c-primary-dark); }
   .secbtn__sub {
-    font-size: var(--text-xs);
+    font-size: .875rem;
     color: var(--c-muted);
     line-height: var(--leading-snug);
   }
@@ -160,7 +125,7 @@ const {
   /* ≥768px: UNA sola fila; las celdas se reparten el 100% del ancho por igual
      (flex:1 1 0 → cada una el mismo %) y se separan con divisores verticales. */
   @media (min-width: 768px) {
-    .secmenu__bar { flex-direction: row; }
+    .secmenu__bar { display: flex; }
     .secmenu__cell {
       flex: 1 1 0; min-width: 0;
       border-bottom: none;

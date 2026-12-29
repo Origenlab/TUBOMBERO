@@ -2,8 +2,10 @@ import type { ImageMetadata } from 'astro';
 import { img } from '../lib/images';
 
 export const SITE = {
+  modoDemo: false,
   name: 'Tu Bombero',
   brand: 'Tu Bombero',
+  topbarClaim: 'Protección contra incendios',
   tagline: 'Equipos y soluciones contra incendio',
   domain: 'tubombero.com',
   url: 'https://tubombero.com',
@@ -15,7 +17,7 @@ export const SITE = {
   trailingSlash: 'never' as const,
   searchUrl: undefined as string | undefined,
   allowSelfReviews: false,
-  themeColor: 'rgb(196 30 58)',
+  themeColor: '#141414',
   seo: {
     title: 'Protección contra incendios: equipo y sistemas en México',
     description: 'Equipo y sistemas de protección contra incendios para empresas: extintores, alarmas, detectores de humo, hidrantes, señalización y equipo para brigadas.',
@@ -2089,6 +2091,13 @@ const contextualPageCtas = [
   { path: '/productos', label: 'Cotizar material contra incendios' },
 ] as const;
 
+export function contactAnchor(label: string): string {
+  return label.replace(/^Solicitar cotización/i, 'Cotización')
+    .replace(/^Cotizar /i, 'Cotización de ')
+    .replace(/^Consultar directorio/i, 'Consultas sobre el directorio')
+    .replace(/^Contactar sobre/i, 'Contacto sobre');
+}
+
 export function contextualCta(pathname: string): string {
   const path = pathname.replace(/\/+$/, '') || '/';
   const category = CATEGORIES.find(({ slug }) => path === `/productos/${slug}` || path === `/productos/categoria/${slug}`);
@@ -2100,6 +2109,7 @@ export function contextualCta(pathname: string): string {
 export const PROCESS = [
   ['Comparte tu necesidad', 'Describe el tipo de instalación, equipo o proyecto que necesitas atender.'],
   ['Revisa las opciones', 'Ubica la categoría, solución o servicio que corresponde a tu caso.'],
+  ['Reúne los datos del proyecto', 'Indica el lugar de instalación y, si ya elegiste un equipo, el modelo o número de parte.'],
   ['Solicita orientación', 'Define el siguiente paso comercial una vez que los canales de contacto estén habilitados.'],
 ] as const;
 
@@ -2117,7 +2127,8 @@ export type NavItem = {
 };
 
 export const NAV: readonly NavItem[] = [
-  { label: 'Productos', href: '/productos', allLabel: 'Catálogo de equipo contra incendios' },
+  { label: 'Productos', href: '/productos', allLabel: 'Catálogo de equipo contra incendios', panel: 'mega',
+    items: PRODUCT_CATEGORIES.map(cat => ({ label: cat.cta, href: `/productos/${cat.slug}` })) },
   { label: 'Servicios', href: '/servicios', allLabel: 'Servicios de protección contra incendios' },
   { label: 'Sectores', href: '/sectores' },
   { label: 'Directorio', href: '/directorio' },
@@ -2143,8 +2154,8 @@ export const WA_MESSAGES = {
   contacto: 'Hola, quiero orientación sobre mi necesidad.',
 } as const;
 
-export function waUrl(message: string = WA_MESSAGES.default): string | undefined {
-  return CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}` : undefined;
+export function waUrl(message: string = WA_MESSAGES.default, number = CONTACT.whatsapp): string | undefined {
+  return number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : undefined;
 }
 
 export function telUrl(): string | undefined {
@@ -2303,3 +2314,12 @@ export const CATEGORY_FEATURES: readonly CategoryFeatureData[] = [
     ],
   },
 ];
+
+export const CONTENIDO_PORTADA = {
+  title: 'Protección contra incendios en tu instalación',
+  temas: [
+    { href: '/guias/carga-de-fuego', nombre: 'Carga de fuego', texto: 'Para preparar el análisis de una instalación, la guía explica cómo reunir el inventario de materiales combustibles y relacionarlo con la superficie que ocupan.' },
+    { href: '/productos/sistemas-contra-incendio', nombre: 'Sistemas contra incendio', texto: 'La familia de sistemas reúne las líneas de red contra incendios. Sus fichas de boquillas y monitores permiten comparar caudal, presión y conexiones.' },
+    { href: '/productos/senalizacion-y-evacuacion', nombre: 'Señalización y evacuación', texto: 'La señalización ayuda a identificar rutas, salidas y puntos de reunión. Esta familia agrupa los elementos del catálogo por su función en el recorrido.' },
+  ],
+} as const;

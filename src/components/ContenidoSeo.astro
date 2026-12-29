@@ -1,0 +1,13 @@
+---
+import { CONTENIDO_PORTADA } from '@config/site';
+import SectionHeading from './SectionHeading.astro';
+---
+<section class="section">
+  <div class="container">
+    <SectionHeading title={CONTENIDO_PORTADA.title} align="left" />
+    <div class="reticula">
+      {CONTENIDO_PORTADA.temas.map(tema => <article><h3><a href={tema.href}>{tema.nombre}</a></h3><p>{tema.texto}</p></article>)}
+    </div>
+    <p>Para preparar una consulta, reúne el inventario de materiales, los datos del equipo instalado y las rutas de evacuación que necesitas señalizar.</p>
+  </div>
+</section>

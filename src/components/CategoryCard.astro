@@ -107,14 +107,14 @@ const sortedSubs = [...subcategories].sort((a, b) => a.localeCompare(b, 'es-MX',
     {blurb && <p class="ccard__desc">{blurb}</p>}
 
     {sortedSubs.length > 0 && (
-      <div class="ccard__subs-wrap">
-        <p class="ccard__subs-label">Incluye</p>
+      <details class="ccard__subs-wrap">
+        <summary class="ccard__subs-label">Incluye</summary>
         <ul class="ccard__subs" aria-label={`Subcategorías de ${label}`}>
           {sortedSubs.map((subcategory) => (
             <li class="ccard__sub">{subcategory}</li>
           ))}
         </ul>
-      </div>
+      </details>
     )}
 
     <slot />
@@ -173,19 +173,18 @@ const sortedSubs = [...subcategories].sort((a, b) => a.localeCompare(b, 'es-MX',
   .ccard__desc {
     margin: 0; font-size: var(--text-sm); color: var(--c-ink-2);
     line-height: var(--leading-normal);
-    min-height: calc(4em * var(--leading-normal));
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+
   }
 
   /* Subcategorías — lista ordenada 2×2, filas de igual altura */
   .ccard__subs-wrap {
     border-top: 1px solid var(--c-border);
     padding-top: var(--sp-3);
-    display: grid; gap: var(--sp-2);
+
   }
   .ccard__subs-label {
     margin: 0;
-    font-size: .6875rem; font-weight: var(--weight-bold);
+    font-size: .875rem; font-weight: var(--weight-bold);
     letter-spacing: .08em; text-transform: uppercase;
     color: var(--c-muted);
   }
@@ -228,4 +227,16 @@ const sortedSubs = [...subcategories].sort((a, b) => a.localeCompare(b, 'es-MX',
   /* CTA inactivo para tarjetas 'próximo' (no enlaza). */
 
   @media (max-width: 768px) { .ccard__sub { min-height: 40px; display: inline-flex; align-items: center; } }
+  .ccard__subs-label { padding-block: .65rem; min-height: 44px; cursor: pointer; }
+  .ccard__title a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 767px) {
+    .ccard__media { aspect-ratio: 16/9; }
+    .ccard__body { padding: .65rem; gap: .45rem; }
+    .ccard__title { min-height: 0; gap: .35rem; font-size: 1rem; }
+    .ccard__desc { font-size: .875rem; }
+    .ccard__badge { inset: auto .25rem .25rem; font-size: .875rem; line-height: 1.1; text-transform: none; }
+    .ccard__subs { grid-template-columns: 1fr; }
+    .ccard__cta { padding: .5rem; }
+    .ccard__cta svg { flex: 0 0 auto; }
+  }
 </style>

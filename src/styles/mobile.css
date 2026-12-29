@@ -21,7 +21,7 @@
 @media (max-width: 768px) {
   img, picture, video, canvas, svg { max-width: 100%; height: auto; }
   h1, h2, h3, h4, p, li, a, span { overflow-wrap: anywhere; }
-  pre, table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  pre { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   p, li, h1, h2, h3, h4, dd, dt, blockquote, figcaption,
   .meta-line__v, .serp__url, .serp__title {
     overflow-wrap: break-word; word-break: break-word;
@@ -41,23 +41,10 @@
   }
 }
 
-/* ── 3) RITMO VERTICAL DE SECCIÓN ───────────────────────────────────────────
-   .section/.band usan --sp-8 directo; se compactan en pantallas chicas para un
-   ritmo más mobile sin tocar el desktop. */
-@media (max-width: 480px) {
-  .section { padding-block: 2.5rem; }
-}
-@media (max-width: 380px) {
-  .section { padding-block: 2.1rem; }
-}
-
-/* ── 4) HERO · TIPOGRAFÍA FLUIDA + APILADO ──────────────────────────────────
-   El título usaba --text-4xl FIJO (36px). Se vuelve fluido en % de viewport y
-   se unifica el apilado/CTAs en los breakpoints canónicos. */
 /* ── 5) ÁREAS TÁCTILES ≥44px (Apple HIG / WCAG) ─────────────────────────────
    Nav móvil, enlaces de footer, topbar y botones reciben altura tappable. */
 @media (max-width: 1024px) {
   a, button, [role="button"], summary, label {
-    -webkit-tap-highlight-color: rgba(var(--c-primary-rgb), .15);
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--c-primary) 15%, transparent);
   }
 }

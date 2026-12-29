@@ -76,6 +76,12 @@ sections:
         answer: "Son luces intermitentes que acompañan a la sirena para avisar también a personas con discapacidad auditiva o en áreas ruidosas."
       - question: "¿Qué necesito para cotizar un sistema de detección?"
         answer: "Las áreas a cubrir y su uso, la altura de los plafones, la superficie aproximada y si existe un sistema previo. Un plano o croquis del inmueble facilita la propuesta."
+      - question: "¿Qué datos del techo de una nave interesan al cotizar detectores?"
+        answer: "Incluye la altura del recinto, la distancia entre la estiba y el techo y las condiciones de ventilación."
+      - question: "¿Por qué se pregunta si ya hay un sistema de detección?"
+        answer: "El equipo existente forma parte de la información para preparar la propuesta, junto con el uso y la superficie de las áreas a cubrir."
+      - question: "¿Qué dispositivos aparecen en la tabla para las rutas de evacuación?"
+        answer: "La tabla incluye estaciones manuales, sirenas y estrobos. Los criterios que se revisan son la visibilidad y el alcance del aviso."
 ---
 
 | Área | Detector de referencia | Qué considerar |

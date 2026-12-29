@@ -76,6 +76,12 @@ sections:
         answer: "Debe revisarse de forma periódica según la normativa aplicable y el programa de mantenimiento del inmueble. Estándares como la NFPA 25 establecen inspecciones y pruebas para sistemas a base de agua."
       - question: "¿Qué necesito para cotizar componentes de la red?"
         answer: "El diámetro de la manguera y de las conexiones, el tipo de rosca, la presión de trabajo y la cantidad de gabinetes o tomas a equipar. Una foto de las conexiones existentes también ayuda."
+      - question: "¿Qué datos de una manguera hay que comparar con la red existente?"
+        answer: "Los datos de referencia son el diámetro, la longitud del tramo y la presión de trabajo."
+      - question: "¿Qué debo anotar de las válvulas antes de pedir una cotización?"
+        answer: "Anota el diámetro, el tipo de rosca y el material de la válvula que se acoplará a la manguera."
+      - question: "¿Para qué sirve una foto del cople en una solicitud de adaptadores?"
+        answer: "Ayuda a identificar la rosca existente y a revisar la compatibilidad entre mangueras, tomas y equipos."
 ---
 
 | Componente | Qué revisar | Por qué importa |

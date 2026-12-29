@@ -1,0 +1,26 @@
+---
+interface Props {
+  resumen: string;
+  equipo: { label: string; href: string };
+  related: { href: string; title: string }[];
+}
+const { resumen, equipo, related } = Astro.props;
+---
+<aside class="guia-lateral" aria-label="Índice y enlaces de la guía">
+  <h2>En esta guía</h2>
+  <p>{resumen}</p>
+  <nav aria-label="Equipo relacionado">
+    <h2>Equipo contra incendios</h2>
+    <a href={equipo.href}>{equipo.label}</a>
+  </nav>
+  <nav aria-label="Lecturas relacionadas">
+    <h2>Lecturas relacionadas</h2>
+    <ul>{related.map(g => <li><a href={g.href}>{g.title}</a></li>)}</ul>
+  </nav>
+</aside>
+<style>
+  .guia-lateral { padding: var(--sp-4); background: var(--c-surface); border-top: 3px solid var(--c-primary); }
+  .guia-lateral h2 { font-size: var(--text-lg); margin: 0; }
+  .guia-lateral ul { list-style: none; padding: 0; margin: .5rem 0; }
+  .guia-lateral a { display: flex; align-items: center; min-height: 44px; padding-block: .4rem; border-bottom: 1px solid var(--c-border); }
+</style>

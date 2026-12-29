@@ -20,7 +20,7 @@ export default defineConfig({
   scopedStyleStrategy: 'class',
   compressHTML: true,
   build: { format: 'file', inlineStylesheets: 'never' },
-  prefetch: { defaultStrategy: 'hover' },
+  vite: { build: { assetsInlineLimit: (file) => file.endsWith('.js') ? false : undefined } },
   redirects: Object.fromEntries(categorySlugs.map((slug) => [`/productos/categoria/${slug}`, `/productos/${slug}`])),
   integrations: [sitemap({
     filter: (page) => !categorySlugs.some((slug) => page.endsWith(`/productos/${slug}`)) && !/\/(cookies|privacidad|terminos)$/.test(page),

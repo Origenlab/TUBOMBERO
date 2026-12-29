@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CONTACT, contextualCta, DIRECTORY_STATES, KEYWORDS, NAV, publishedDirectoryStatePath, SITE, stateDirectoryMetaDescription, TAXONOMY } from '../src/config/site';
+import { CONTACT, contactAnchor, contextualCta, DIRECTORY_STATES, KEYWORDS, NAV, publishedDirectoryStatePath, SITE, stateDirectoryMetaDescription, TAXONOMY } from '../src/config/site';
 import { GUIDE_ORDER } from '../src/lib/guides';
 
 const root = resolve(import.meta.dirname, '..');
@@ -17,7 +17,7 @@ describe('contrato de homologación TUBOMBERO', () => {
 
     expect(read('.node-version').trim()).toBe('22.23.4');
     expect(packageJson.engines.node).toBe('>=22.23.4');
-    expect(packageJson.dependencies.astro).toBe('^7.4.13');
+    expect(packageJson.dependencies.astro).toBe('^7.5.4');
     expect(packageJson.devDependencies.vitest).toBe('^4.1.12');
     expect(read('src/content.config.ts')).toContain("import { z } from 'astro/zod';");
     expect(read('src/content.config.ts')).not.toContain("defineCollection, z } from 'astro:content'");
@@ -80,7 +80,7 @@ describe('contrato de homologación TUBOMBERO', () => {
 
   it('mantiene el contrato sin Tailwind y conserva los ids de la portada', () => {
     expect(read('package.json')).not.toMatch(/tailwind/i);
-    const home = read('src/pages/index.astro');
+    const home = ['src/pages/index.astro','src/components/CatalogoFichas.astro','src/components/ServiciosSeccion.astro'].map(read).join('\n');
     for (const id of ['catalogo', 'sectores', 'servicios', 'guias']) {
       expect(home).toContain(`id="${id}"`);
     }
@@ -90,10 +90,10 @@ describe('contrato de homologación TUBOMBERO', () => {
 
   it('mantiene la rejilla canónica de cuatro columnas en los catálogos', () => {
     const categoryCard = read('src/components/CategoryCard.astro');
-    expect(read('src/styles/global.css')).toMatch(/\.grid-4[\s\S]*repeat\(4, minmax\(0, 1fr\)\)/);
-    expect(read('src/pages/index.astro')).toContain('class="grid-4 category-grid"');
-    expect(read('src/components/PageSections.astro')).toContain('class="grid-4 category-grid"');
-    expect(read('src/components/PageSections.astro')).toContain('class="grid-4"');
+    expect(read('src/styles/layout.css')).toMatch(/\.reticula[\s\S]*repeat\(4, minmax\(0, 1fr\)\)/);
+    expect(read('src/components/CatalogoFichas.astro')).toContain('class="reticula category-grid"');
+    expect(read('src/components/PageSections.astro')).toContain('class="reticula category-grid"');
+    expect(read('src/components/PageSections.astro')).toContain('class="reticula"');
     expect(categoryCard).toContain('loading="lazy"');
     expect(categoryCard).not.toContain('fetchpriority');
   });
@@ -144,11 +144,11 @@ describe('contrato de homologación TUBOMBERO', () => {
     expect(l2).toContain('getEntry(\'paginas\', slug)');
     expect(l2).toContain('render(page)');
     expect(l2).toContain('<PageSections sections={sections} Content={Content} />');
-    expect(read('src/components/StageGrid.astro')).toContain('class="grid-4 stage-grid"');
+    expect(read('src/components/StageGrid.astro')).toContain('class="reticula stage-grid"');
     expect(read('src/components/ProseTable.astro')).toContain('role="region"');
     expect(read('src/components/PageSections.astro')).toContain('FAQWithContact');
-    expect(read('src/components/StageGrid.astro')).toContain('<ol class="grid-4 stage-grid"');
-    expect(read('src/components/ProcessSteps.astro')).toContain('<ol class="process-grid"');
+    expect(read('src/components/StageGrid.astro')).toContain('<ol class="reticula stage-grid"');
+    expect(read('src/components/ProcessSteps.astro')).toContain('<ol class="reticula process-grid"');
     expect(read('src/components/StageGrid.astro')).not.toContain('Paso ${index + 1}');
     expect(read('src/components/StageGrid.astro')).not.toContain('mediaFor');
   });
@@ -221,9 +221,11 @@ describe('contrato de homologación TUBOMBERO', () => {
     expect(contextualCta('/servicios')).toBe('Cotizar servicios contra incendios');
     expect(read('src/components/Header.astro')).toContain('const headerCtaLabel = contextualCta(currentPath)');
     expect(read('src/components/Footer.astro')).toContain('const footerCtaLabel = contextualCta(Astro.url.pathname)');
-    expect(read('src/pages/index.astro')).toContain("label: 'Solicitar cotización de protección contra incendios'");
+    expect(read('src/pages/index.astro')).toContain("label: 'Cotización de protección contra incendios'");
     expect(read('src/components/FAQWithContact.astro')).toContain('Solicitar cotización de equipo contra incendios por WhatsApp');
-    expect(read('src/content/paginas/directorio.md')).toContain('Explorar estaciones de bomberos por estado');
+    expect(read('src/content/paginas/directorio.md')).toContain('text: Estaciones de bomberos por estado, href: "#estados"');
+    expect(contactAnchor(contextualCta('/servicios'))).toBe('Cotización de servicios contra incendios');
+    expect(contactAnchor(contextualCta('/directorio'))).toBe('Consultas sobre el directorio de bomberos');
   });
 
   it('organiza widgets de interlinking en el sidebar derecho del directorio', () => {
@@ -252,7 +254,7 @@ describe('contrato de homologación TUBOMBERO', () => {
     expect(read(detail)).toContain('accent={`en ${state.label}`}');
     expect(read(detail)).toContain('registros institucionales documentados');
     expect(read(detail)).toContain('Las fichas se ampliarán solo cuando exista una fuente pública verificable');
-    expect(read(detail)).toContain('Ver registros documentados de bomberos');
+    expect(read(detail)).toContain('href="#estaciones-documentadas">registros documentados de bomberos</a>');
     expect(read(detail)).toContain('DIRECTORY_STATES.filter((item) => item.slug !== state.slug)');
     expect(publishedDirectoryStatePath('aguascalientes')).toBe('/directorio/aguascalientes');
   });
@@ -312,7 +314,7 @@ describe('contrato de homologación TUBOMBERO', () => {
     expect(site).toContain('Estación de Bomberos No. 6 — Ciudad Morelos');
     expect(site).toContain('https://www.mexicali.gob.mx/transparencia/administracion/licitaciones/2025/pdf/CONTRATOFUMIGACION781404.pdf');
     expect(detail).toContain('stationsForDirectoryState(state.slug)');
-    expect(detail).toContain('Registros institucionales de bomberos en {state.label}.');
+    expect(detail).toContain('Registros institucionales de bomberos en ${state.label}.');
     expect(publishedDirectoryStatePath('baja-california')).toBe('/directorio/baja-california');
   });
 

@@ -1,0 +1,9 @@
+---
+import type { RenderResult } from 'astro:content';
+import ImagenProsa from './ImagenProsa.astro';
+import ProseTable from './ProseTable.astro';
+
+interface Props { contenido: RenderResult['Content']; label: string }
+const { contenido: Contenido, label } = Astro.props;
+---
+<div class="prosa"><ProseTable ariaLabel={label}><Contenido components={{ img: ImagenProsa }} /></ProseTable></div>

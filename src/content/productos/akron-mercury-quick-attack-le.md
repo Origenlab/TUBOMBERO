@@ -128,6 +128,12 @@ faq:
   answer: El folleto comercial cita NFPA 1964 y el certificado de conformidad del Style 3444 cita NFPA 1960:2024. Son documentos distintos del mismo fabricante; si tu aseguradora o tu corporativo pide una norma, envíales ambos.
 - question: ¿Qué datos mando para cotizarlo?
   answer: La rosca de tu manguera, la presión medida con agua en movimiento, la boquilla que prefieres y si lo quieres con FlowGuard y soporte de almacenamiento.
+- question: "¿Qué número de parte identifica al monitor sin boquilla ni soporte?"
+  answer: "La configuración del monitor solo aparece como 34440001."
+- question: "¿Qué referencia tiene el soporte de almacenamiento del Quick Attack LE?"
+  answer: "El soporte se identifica como accesorio 34440002 en la tabla de números de parte."
+- question: "¿Cuánto pesa el monitor portátil con FlowGuard?"
+  answer: "La ficha distingue 15 libras para el monitor y 19.6 libras con FlowGuard."
 relacionados:
 - akron-mercury-4446
 - rosenbauer-rm8m

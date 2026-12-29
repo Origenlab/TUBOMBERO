@@ -107,6 +107,12 @@ faq:
   answer: No. El fabricante los presenta como cálculos, con margen de error y sujetos al clima.
 - question: ¿Cuánta espuma debe tener la empresa?
   answer: Multiplica el caudal por el porcentaje y por los minutos de tu plan. A 750 GPM y 3 % son 22.5 galones por minuto.
+- question: "¿Qué referencia tiene el tubo de succión de la Tri-Flow por separado?"
+  answer: "El número que figura para el tubo de succión es 1251-2524-0."
+- question: "¿Qué versión de la Tri-Flow se identifica con el número 1251-2535-4?"
+  answer: "Corresponde a la entrada giratoria de 3½ pulgadas NH sin tubo de succión."
+- question: "¿Qué hoja técnica respalda los datos de la Gladiator Tri-Flow?"
+  answer: "La sección de documentos identifica la hoja NDD175 Gladiator Tri-Flow, revisión K."
 relacionados:
 - national-foam-gladiator-mid-range
 - akron-mercury-4446

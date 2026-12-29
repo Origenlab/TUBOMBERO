@@ -18,6 +18,12 @@ faq:
     answer: Se usa para rellenar pasos de instalaciones de mayor tamaño y para proteger elementos estructurales. Al ser un material mineral, no arde y conserva la continuidad de la barrera cortafuego del muro o la losa.
   - question: ¿Cómo se mide la resistencia al fuego de un material?
     answer: Se mide en laboratorio, exponiendo un elemento constructivo completo a una curva de temperatura normalizada y registrando durante cuántos minutos mantiene su capacidad portante, su integridad y su aislamiento térmico.
+  - question: "¿Qué función cumple la lana mineral en un muro?"
+    answer: "La tabla la describe como una fibra aislante y no combustible que se usa como relleno de muros y juntas."
+  - question: "¿Por qué se menciona el yeso al hablar de plafones?"
+    answer: "Al calentarse, el yeso libera agua y retrasa el paso del calor. La guía menciona tableros para uso cortafuego en plafones, muros ligeros y recubrimientos."
+  - question: "¿Qué solución menciona la guía para charolas de cables con cambios frecuentes?"
+    answer: "En su apartado sobre sellos cortafuego menciona almohadillas y bloques para este tipo de paso."
 ---
 
 ## Qué hace que un material resista el fuego

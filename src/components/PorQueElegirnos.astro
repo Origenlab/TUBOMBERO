@@ -1,0 +1,16 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { familia } from '@lib/familia-productos';
+const razones = [
+  { titulo: 'Comparativa de boquillas y monitores', href: familia.href + '#comparativa', texto: 'Consulta presiones, caudales, entradas y pesos lado a lado antes de elegir qué modelo incluir en la solicitud.' },
+  { titulo: 'Equipo por sector', href: '/sectores', texto: 'Identifica la aplicación de cada familia según el uso del inmueble, desde almacenes hasta hospitales.' },
+  { titulo: 'Cotización de equipo contra incendios', href: '/contacto', texto: 'El formulario reúne los datos de la instalación y prepara tu mensaje para que puedas revisarlo en WhatsApp.' },
+];
+---
+<section class="section section--surface">
+  <div class="container">
+    <SectionHeading title="Razones para preparar tu cotización con Tu Bombero" align="left" />
+    <ul class="reticula razones">{razones.map(razon => <li><h3><a href={razon.href}>{razon.titulo}</a></h3><p>{razon.texto}</p></li>)}</ul>
+  </div>
+</section>
+<style>.razones { list-style: none; margin: 0; padding: 0; } .razones li { border-top: 2px solid var(--c-primary); }</style>

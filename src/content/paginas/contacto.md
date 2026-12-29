@@ -89,6 +89,12 @@ sections:
         answer: Sí. En el campo de detalle puedes describir tanto el equipo como el servicio de instalación, mantenimiento o capacitación que necesitas, para recibir una propuesta integral.
       - question: ¿Se guarda la información que envío?
         answer: El formulario no almacena datos en el sitio. Al pulsar el botón se abre WhatsApp con la información que escribiste para que la envíes; el tratamiento de los datos se describe en el aviso de privacidad.
+      - question: "¿Qué datos necesita el formulario si cotizo detección y alarma?"
+        answer: "Describe las áreas a cubrir, la altura de los plafones y el sistema que ya existe, si lo hay."
+      - question: "¿Qué documentos sirven para explicar una solicitud de red contra incendios?"
+        answer: "Un plano o croquis del inmueble ayuda a mostrar los niveles y la fuente de abastecimiento de agua."
+      - question: "¿Qué debo reunir si pido capacitación desde la página de contacto?"
+        answer: "La tabla de solicitudes sugiere anotar el número de participantes, el inventario de equipo y la fecha del último servicio."
 ---
 
 | Tipo de solicitud | Datos que conviene reunir | Dónde revisar antes |

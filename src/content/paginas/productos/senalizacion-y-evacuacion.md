@@ -76,6 +76,12 @@ sections:
         answer: "A lo largo del recorrido hacia las salidas, en cambios de dirección, escaleras y puntos donde las personas deben elegir un camino, de forma que siempre se vea la siguiente señal."
       - question: "¿Qué necesito para cotizar señalización?"
         answer: "El número de niveles, las rutas y salidas, la ubicación del equipo contra incendio y, si existe, un plano o croquis del inmueble."
+      - question: "¿Cómo se distingue la señal de salida de la que indica el recorrido?"
+        answer: "La señal de salida identifica la puerta. Las señales de ruta indican cómo llegar a ella por los pasillos y las escaleras."
+      - question: "¿Qué identifica la señal colocada sobre un extintor o gabinete?"
+        answer: "Indica la ubicación del equipo contra incendio y debe poder verse a distancia."
+      - question: "¿Qué señala el punto de reunión en el plano de evacuación?"
+        answer: "Identifica el lugar exterior de concentración, apartado de las áreas de riesgo."
 ---
 
 | Tipo de señal | Función | Dónde se coloca |

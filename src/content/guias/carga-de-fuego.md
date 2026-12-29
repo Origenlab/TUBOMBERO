@@ -18,6 +18,12 @@ faq:
     answer: No. La carga de fuego mide cuánta energía hay disponible; el riesgo de incendio también depende de la facilidad con que se encienden los materiales, de las fuentes de calor, de la actividad y de las personas presentes. En México, la NOM-002-STPS-2010 establece cómo clasificar el riesgo de incendio de los centros de trabajo.
   - question: ¿Qué se hace si la carga de fuego es alta?
     answer: Se puede reducir el inventario combustible en el área, separar materiales en sectores con muros y puertas cortafuego, reforzar la detección y los medios de extinción y mejorar el orden y la limpieza.
+  - question: "¿En qué unidades se expresa la carga de fuego de un área?"
+    answer: "La guía usa megajoules por metro cuadrado (MJ/m²). El poder calorífico de cada material se expresa en MJ/kg."
+  - question: "¿Qué materiales aparecen en la tabla de poder calorífico?"
+    answer: "Se incluyen papel y cartón, madera seca, textiles de algodón, PVC, polietileno y polipropileno, así como gasolina y diésel."
+  - question: "¿Qué residuos conviene considerar al revisar el inventario combustible?"
+    answer: "Además del material que se usa en el turno, la guía invita a identificar empaques, cartón y residuos acumulados."
 ---
 
 ## Qué es la carga de fuego
