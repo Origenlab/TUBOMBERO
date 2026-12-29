@@ -119,7 +119,7 @@ const GUIDE_CSS = `.hbg,.bcg{background:var(--c-surface);border-bottom:1px solid
       página no pase `breadcrumbs`; en producción solo si hay ruta real. */}
   {(guia || breadcrumbs.length > 0) && <Breadcrumbs items={breadcrumbs} guia={guia} />}
 
-  <main id="main-content">
+  <main id="main-content" class:list={[{ portada: baseProps.pageType === "home" }]}>
     <slot />
     {faqDirectorio && <FAQWithContact data-fwc-modulo id="preguntas-frecuentes" title={faqDirectorio.title}
       desc={faqDirectorio.desc} body={[]} items={[]} adicionales={faqDirectorio.items} />}

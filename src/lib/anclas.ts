@@ -101,3 +101,7 @@ export function motivoAnclaGenerica(texto: string): string | null {
   if ((INICIOS_PROHIBIDOS as readonly string[]).includes(primera)) return `abre con «${primera}»`;
   return null;
 }
+
+export function inicialMayuscula(texto: string): string {
+  return texto.charAt(0).toLocaleUpperCase('es-MX') + texto.slice(1);
+}

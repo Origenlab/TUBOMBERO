@@ -300,7 +300,7 @@ const stationPhotoUrl = (width: number) =>
 const referenceFireStationImage = {
   src: stationPhotoUrl(1200),
   srcset: [320, 480, 720, 960, 1200].map(width => `${stationPhotoUrl(width)} ${width}w`).join(', '),
-  alt: 'Camión de bomberos frente a una estación',
+  alt: 'Camión de bomberos en una estación',
 } as const;
 
 export const AGUASCALIENTES_FIRE_STATIONS: readonly DirectoryStation[] = [

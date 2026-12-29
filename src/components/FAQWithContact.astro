@@ -115,7 +115,7 @@ const waFallback = producto ? waUrl(`${WA_MESSAGES.cotizar} Producto: ${producto
 
             <button type="submit" class="fwc__btn" disabled={!waReady} aria-disabled={!waReady}><Icon name="whatsapp" size={20} />Solicitar cotización de equipo contra incendios por WhatsApp</button>
             {!waReady && <p class="fwc__notice" role="status">Canal de WhatsApp en configuración. Pronto podrás enviar tu solicitud desde aquí.</p>}
-            {waFallback && <p class="fwc__fallback">¿No se abre WhatsApp? Escríbenos directo: <a href={waFallback} target="_blank" rel="noopener external nofollow">wa.me/{CONTACT.whatsapp}</a>{CONTACT.phone && <> · {CONTACT.phone}</>}</p>}
+            {waFallback && <p class="fwc__fallback">¿No se abre WhatsApp? Escríbenos directo: <a href={waFallback} target="_blank" rel="noopener external nofollow">WhatsApp de Tu Bombero</a>{CONTACT.phone && <> · {CONTACT.phone}</>}</p>}
             <p class="fwc__privacy">Al pulsar el botón, los datos del formulario se transfieren a WhatsApp. Tu Bombero no los almacena en este sitio; WhatsApp aplica sus propios términos y política de privacidad.</p>
           </form>
         </div>

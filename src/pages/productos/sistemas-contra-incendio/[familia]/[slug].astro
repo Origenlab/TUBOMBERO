@@ -67,36 +67,44 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
     </div>
 
     <section aria-labelledby="requisitos">
-      <SectionHeading id="requisitos" title="Lo que tu empresa necesita antes de pedirlo" />
-      <details><summary>Requisitos y fuentes de {p.modelo}</summary><dl class="requisitos">{p.requisitos.map(r => <div><dt>{r.tema}</dt><dd>
+      <SectionHeading align="left" id="requisitos" title="Lo que tu empresa necesita antes de pedirlo" />
+      <div class="control-lectura">
+        <input id="mostrar-requisitos" type="checkbox" aria-controls="lista-requisitos" />
+        <label for="mostrar-requisitos">Mostrar requisitos y fuentes de {p.modelo}</label>
+      </div>
+      <dl class="requisitos" id="lista-requisitos">{p.requisitos.map(r => <div><dt>{r.tema}</dt><dd>
         <p>{r.dato}<small>Dato del equipo: <cite>{r.fuente}</cite></small></p>
         <p><strong>Cómo comprobarlo (orientación de Tu Bombero)</strong> {r.comoComprobarlo}</p>
-      </dd></div>)}</dl></details>
+      </dd></div>)}</dl>
     </section>
     <section aria-labelledby="practica">
-      <SectionHeading id="practica" title="Primera práctica de la brigada" />
+      <SectionHeading align="left" id="practica" title="Primera práctica de la brigada" />
       <p role="note">Los datos del equipo salen del documento que se cita en cada paso. El orden y la dinámica del ejercicio son orientación de Tu Bombero; no son un curso ni sustituyen la capacitación de la brigada.</p>
-      <details><summary>Pasos de la primera práctica con {p.modelo}</summary><ol class="practica">{p.practica.map(item => <li><strong>{item.paso}</strong><p>{item.detalle}</p><small>Dato del equipo: <cite>{item.fuente}</cite></small></li>)}</ol></details>
+      <div class="control-lectura">
+        <input id="mostrar-practica" type="checkbox" aria-controls="lista-practica" />
+        <label for="mostrar-practica">Mostrar los pasos de la primera práctica con {p.modelo}</label>
+      </div>
+      <ol class="practica" id="lista-practica">{p.practica.map(item => <li><strong>{item.paso}</strong><p>{item.detalle}</p><small>Dato del equipo: <cite>{item.fuente}</cite></small></li>)}</ol>
     </section>
     <section class="especificaciones">
-      <SectionHeading id="especificaciones" title="Especificaciones del equipo" />
+      <SectionHeading align="left" id="especificaciones" title="Especificaciones del equipo" />
       <ProseTable labelId="especificaciones"><table>
         <thead><tr><th scope="col">Especificación</th><th scope="col">Valor</th></tr></thead>
         <tbody>{p.especificaciones.map(e => <tr><th scope="row">{e.campo}</th><td>{e.valor}</td></tr>)}</tbody>
       </table></ProseTable>
     </section>
     <section aria-labelledby="numeros-de-parte">
-      <SectionHeading id="numeros-de-parte" title={p.numerosParte.length ? 'Números de parte' : 'Configuración para cotizar'} />
+      <SectionHeading align="left" id="numeros-de-parte" title={p.numerosParte.length ? 'Números de parte' : 'Configuración para cotizar'} />
       {p.numerosParte.length ? <TablaPartes filas={p.numerosParte.slice(0, 7)} /> :
-        <p>La hoja técnica del fabricante no publica claves de pedido. Indica la versión estándar o autoeductora y la brida (DN50 o 2½″ AG) en la <a href="#cotizar">cotización de {p.modelo}</a>.</p>}
+        <p>La hoja técnica del fabricante no publica claves de pedido. Indica la versión estándar o autoeductora y la brida (DN50 o 2½″ AG) en la <a href="#cotizar">Cotización de {p.modelo}</a>.</p>}
       {p.numerosParte.length > 7 && <details><summary>Mostrar las {p.numerosParte.length - 7} claves restantes ({p.numerosParte.length} en total)</summary>
         <TablaPartes filas={p.numerosParte.slice(7)} /></details>}
     </section>
-    <section class="documentos" aria-labelledby="documentos"><SectionHeading id="documentos" title="Documentos de referencia" />
+    <section class="documentos" aria-labelledby="documentos"><SectionHeading align="left" id="documentos" title="Documentos de referencia" />
       <ul>{p.documentos.map(doc => <li>{doc}</li>)}</ul>
     </section>
     {relacionados.length > 0 && <nav class="relacionados" aria-label="Productos relacionados">
-      <SectionHeading title="Productos relacionados" />
+      <SectionHeading align="left" title="Productos relacionados" />
       <ul>{relacionados.map(r => <li>
         <figure>
           <Picture src={img(r.data.imagenes[0].src)} alt={r.data.imagenes[0].alt}
@@ -123,10 +131,13 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
   .datos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
   .datos div { padding:.65rem; background:var(--c-white); border:1px solid var(--c-border); border-radius:8px; }
   .vistas { width:100%; max-width:688px; justify-self:center; }
-  .ficha section { padding-block:1rem; }
+  .control-lectura { display: none; }
+  .ficha :global(.sech) { margin-bottom: var(--sp-3); }
+  .ficha :is(dl, ol) { margin-block: 0; }
   .requisitos > div, .practica li { padding:1rem; border:1px solid var(--c-border); border-radius:10px; background:var(--c-surface); }
   .requisitos, .practica { display:grid; gap:12px; }
   .practica { padding-left:1.5rem; }
+  .ficha :is(small, cite) { font-size: max(14px, var(--text-sm)); }
   small { display:block; margin-block:.4rem; }
   [role=note] { padding:1rem; border-inline-start:4px solid var(--c-primary); background:#fdefef; }
   summary { cursor:pointer; margin-block:1rem; }
@@ -139,7 +150,7 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
     .requisitos > div { display:grid; grid-template-columns:1fr 4fr; gap:1rem; }
     .requisitos dd { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; }
   }
-  .ficha { display: grid; gap: var(--sp-8); padding-block: var(--sp-8); overflow-wrap: anywhere; }
+  .ficha { display: grid; gap: var(--sp-5); padding-block: var(--sp-5); overflow-wrap: normal; }
   .lectura-ficha { display:grid; align-items:start; gap:var(--sp-5); }
   .lectura-ficha > * { min-width:0; }
   .lectura-ficha aside { padding:var(--sp-4); background:var(--c-surface); border-top:3px solid var(--c-primary); }
@@ -173,7 +184,15 @@ const principal = await vistaPrincipal(p.imagenes[0].src);
   @media (max-width:767px) {
     .relacionados ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .ficha { gap:var(--sp-4); }
-    .ficha section { padding-block:.5rem; }
-    .especificaciones table { min-width:18rem; }
+    .control-lectura { display: block; }
+    .control-lectura:has(input:not(:checked)) + :is(.requisitos, .practica) { display: none; }
+    .especificaciones thead th:first-child { white-space: nowrap; }
   }
+  /* En celular, la etiqueta se ve y se toca como botón desplegable; la casilla conserva teclado y lector de pantalla. */
+  .control-lectura { position: relative; }
+  .control-lectura input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .control-lectura label { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-block-size: 44px; padding: .65rem 1rem; border: 1px solid var(--c-ink); border-radius: var(--radius-sm); font-weight: 600; }
+  .control-lectura label::after { content: ''; flex: none; inline-size: .5rem; block-size: .5rem; border: solid var(--c-primary-dark); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .control-lectura input:checked + label::after { transform: rotate(225deg); }
+  .control-lectura input:focus-visible + label { outline: 3px solid var(--c-primary-dark); outline-offset: 2px; }
 </style>

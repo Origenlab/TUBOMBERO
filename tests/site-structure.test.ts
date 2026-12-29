@@ -254,7 +254,7 @@ describe('contrato de homologación TUBOMBERO', () => {
     expect(read(detail)).toContain('accent={`en ${state.label}`}');
     expect(read(detail)).toContain('registros institucionales documentados');
     expect(read(detail)).toContain('Las fichas se ampliarán solo cuando exista una fuente pública verificable');
-    expect(read(detail)).toContain('href="#estaciones-documentadas">registros documentados de bomberos</a>');
+    expect(read(detail)).toContain('href="#estaciones-documentadas">Registros documentados de bomberos</a>');
     expect(read(detail)).toContain('DIRECTORY_STATES.filter((item) => item.slug !== state.slug)');
     expect(publishedDirectoryStatePath('aguascalientes')).toBe('/directorio/aguascalientes');
   });
@@ -298,7 +298,8 @@ describe('contrato de homologación TUBOMBERO', () => {
     expect(detail).toContain('state-detail-station-card');
     expect(detail).toContain('Fuente institucional');
     expect(detail).not.toContain('Imagen de referencia');
-    expect(detail).toContain('@media (min-width: 840px) {\n    .state-detail-stations__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }');
+    expect(detail).toContain('.state-detail-stations__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }');
+    expect(detail).not.toMatch(/\.state-detail-stations__grid\s*\{[^}]*repeat\([3-9]/);
     expect(detail).not.toContain('No se publican estaciones, teléfonos, horarios ni direcciones');
   });
 

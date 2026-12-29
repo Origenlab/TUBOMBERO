@@ -6,20 +6,37 @@ const { labelId, ariaLabel } = Astro.props
 const html = await Astro.slots.render('default');
 const parts = html.split(/(<table\b[^>]*>[\s\S]*?<\/table>)/gi);
 ---
-{parts.map(part => /^<table\b/i.test(part)
-  ? <div class="prose-table" role="region" aria-label={ariaLabel} aria-labelledby={ariaLabel ? undefined : labelId} tabindex="0"><Fragment set:html={part} /></div>
-  : <Fragment set:html={part} />)}
+{parts.map(part => {
+  if (!/^<table\b/i.test(part)) return <Fragment set:html={part} />;
+  const encabezado = part.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i)?.[1] ?? '';
+  const columnas = encabezado.match(/<th\b/gi)?.length ?? 0;
+  return (
+    <div class="prose-table-block">
+      {columnas >= 3 && <p class="prose-table-hint">Desplaza la tabla horizontalmente para consultar todas las columnas.</p>}
+      <div class="prose-table" role="region" aria-label={ariaLabel} aria-labelledby={ariaLabel ? undefined : labelId} tabindex="0">
+        <Fragment set:html={part} />
+      </div>
+    </div>
+  );
+})}
 
 <style>
+  .prose-table-block { min-width: 0; }
+  .prose-table-hint { display: none; }
+  @media (max-width: 640px) {
+    .prose-table-block .prose-table-hint { display: block; margin: 0 0 .5rem; color: var(--c-ink-2); font-size: max(14px, var(--text-sm)); }
+  }
+  .prose-table:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
   .prose-table { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .prose-table :global(table) { display: table; width: 100%; min-width: min-content; font-variant-numeric: tabular-nums; border-collapse: collapse; border: 1px solid var(--c-border); color: var(--c-ink-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
-  .prose-table :global(th) { background: var(--c-ink); color: var(--c-white); font-weight: var(--weight-semibold); text-align: left; }
+  .prose-table :global(th) { font-size: max(14px, var(--text-sm)); overflow-wrap: normal; word-break: normal; background: var(--c-ink); color: var(--c-white); font-weight: var(--weight-semibold); text-align: left; }
   .prose-table :global(th), .prose-table :global(td) { border: 1px solid var(--c-border); padding: var(--sp-4) var(--sp-5); vertical-align: top; }
   .prose-table :global(tbody tr:nth-child(even)) { background: var(--c-surface); }
   .prose-table :global(td:first-child) { font-weight: var(--weight-semibold); color: var(--c-ink); }
-  .prose-table :global(a) { color: var(--c-primary-dark); text-decoration: underline; text-underline-offset: .12em; }
+  .prose-table :global(th a) { color: inherit; }
+  .prose-table :global(td a) { color: var(--c-primary-dark); text-decoration: underline; text-underline-offset: .12em; }
   @media (max-width:767px) {
     .prose-table :global(th), .prose-table :global(td) { padding: .5rem; }
-    .prose-table :global(table:has(th:nth-child(3))) { min-width: 36rem; }
+    .prose-table :global(table:has(th:nth-child(3))) { min-width: 42rem; }
   }
 </style>

@@ -42,7 +42,7 @@ const Tag = as
 </header>
 
 <style>
-  .sech { margin-bottom: var(--sp-8, 2rem); }
+  .sech { margin-bottom: var(--heading-bottom, var(--sp-8)); }
   .sech__eyebrow { display: inline-flex; align-items: center; gap: var(--sp-2, .5rem); font-size: var(--text-xs, .8125rem); font-weight: var(--weight-bold, 700); text-transform: uppercase; letter-spacing: .08em; color: var(--color-red, var(--c-primary, var(--c-primary))); margin: 0 0 var(--sp-3, .75rem); }
   .sech__eyebrow-bar { width: 20px; height: 2px; background: currentColor; border-radius: 2px; }
   .sech__title { font-size: var(--text-fluid-28-44); font-weight: var(--weight-semibold, 600); line-height: var(--leading-tight, 1.2); letter-spacing: -.035em; color: var(--c-ink, var(--color-gray-900, var(--c-ink-2))); margin: 0; }
@@ -74,5 +74,10 @@ const Tag = as
 
   @media (max-width: 768px) {
     .sech--duo { grid-template-columns: 1fr; gap: var(--sp-5, 1.25rem); align-items: start; }
+  }
+  :global(.cf--compact) .sech__eyebrow { margin-bottom: .3rem; }
+  @media (max-width:799px) {
+    :global(.cf--compact) .sech__eyebrow { letter-spacing:0; text-transform:none; }
+    :global(.cf--compact) .sech__eyebrow-bar { display:none; }
   }
 </style>

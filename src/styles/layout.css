@@ -15,3 +15,12 @@
 }
 @container contenido (320px <= width < 48rem) { .reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container contenido (48rem <= width < 66rem) { .reticula { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* En portada, las secciones contiguas comparten el espacio entre sus bordes. */
+main.portada {
+  --section-py: var(--space-fluid-24-48);
+  --heading-bottom: var(--sp-4);
+}
+@media (max-width: 767px) {
+  main.portada .reticula { gap: var(--sp-2); }
+}

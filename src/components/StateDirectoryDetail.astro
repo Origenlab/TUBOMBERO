@@ -1,4 +1,5 @@
 ---
+import { inicialMayuscula } from '@lib/anclas';
 import { CATEGORIES, DIRECTORY_STATES, directoryStatePath, SERVICES, stationsForDirectoryState, stateDirectoryMetaDescription } from '@config/site';
 import type { DirectoryState } from '@config/site';
 import { faqDirectorio } from '@lib/faq';
@@ -39,7 +40,7 @@ const description = stateDirectoryMetaDescription(state.label);
     ]}
   />
     <figure class="state-detail-photo container">
-      <img src={foto.src} srcset={foto.srcset} sizes="(min-width: 960px) 900px, 100vw" alt={foto.alt}
+      <img src={foto.src} srcset={foto.srcset} sizes="(min-width: 1440px) 1344px, 100vw" alt={foto.alt}
         width="1200" height="800" loading="eager" decoding="async" />
     </figure>
   </header>
@@ -58,7 +59,7 @@ const description = stateDirectoryMetaDescription(state.label);
             <p>
               El directorio no sustituye a los servicios de emergencia. Ante una situación de riesgo, llama al 911. Las fichas se ampliarán solo cuando exista una fuente pública verificable para cada dato adicional.
             </p>
-            <a class="state-detail-cta state-detail-cta--inline" href="#estaciones-documentadas">registros documentados de bomberos</a>
+            <a class="state-detail-cta state-detail-cta--inline" href="#estaciones-documentadas">Registros documentados de bomberos</a>
           </div>
         </section>
 
@@ -140,9 +141,9 @@ const description = stateDirectoryMetaDescription(state.label);
         <section class="state-detail-sidebar__widget">
           <SectionHeading align="left" title="Guías técnicas" />
           <ul class="state-detail-sidebar__list state-detail-sidebar__list--links">
-            {guides.map((guide) => guide && <li><a href={`/guias/${guide.id}`}>{guide.data.keyword}</a></li>)}
+            {guides.map((guide) => guide && <li><a href={`/guias/${guide.id}`}>{inicialMayuscula(guide.data.keyword)}</a></li>)}
           </ul>
-          <a class="state-detail-sidebar__action" href="/guias">guías de protección contra incendios</a>
+          <a class="state-detail-sidebar__action" href="/guias">Guías de protección contra incendios</a>
         </section>
       </aside>
     </div>
@@ -151,7 +152,7 @@ const description = stateDirectoryMetaDescription(state.label);
 
 <style>
   .state-detail-photo { margin-block: 0; }
-  .state-detail-photo img { display: block; width: 100%;  object-fit: cover; }
+  .state-detail-photo img { display: block; width: 100%; height: 20rem; object-fit: cover; object-position: center 72%; }
   .state-detail-content a { min-height: 44px; }
   .state-detail-content .state-detail-station-card__phone a, .state-detail-content .state-detail-next__links a { display: inline-flex; align-items: center; }
   .state-detail-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .75rem 1rem; border-radius: var(--radius-sm); font-family: var(--font-heading); font-size: var(--text-sm); font-weight: var(--weight-bold); line-height: 1.2; text-align: center; text-decoration: none; }
@@ -191,6 +192,8 @@ const description = stateDirectoryMetaDescription(state.label);
 
   .state-detail-sidebar { display: grid; gap: var(--sp-4); min-width: 0; }
   .state-detail-sidebar__widget { padding: var(--space-fluid-20-28); border: 1px solid var(--c-border); background: var(--c-white); }
+  .state-detail-sidebar__widget :global(.sech) { margin-bottom: var(--sp-3); }
+  .state-detail-sidebar__widget :global(.sech__title) { font-size: var(--text-xl); line-height: var(--leading-snug); }
   .state-detail-sidebar__widget--directory { border-top: 3px solid var(--c-primary); }
   .state-detail-sidebar__widget > p { margin: var(--sp-3) 0 0; color: var(--c-muted); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
   .state-detail-sidebar__list { display: grid; gap: 0;  margin: var(--sp-4) 0 0; padding: 0;  list-style: none; border-top: 1px solid var(--c-border); }
@@ -212,7 +215,7 @@ const description = stateDirectoryMetaDescription(state.label);
     .state-detail-stations__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  @media (min-width: 840px) {
-    .state-detail-stations__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 48rem) {
+    .state-detail-photo img { height: 12.5rem; }
   }
 </style>

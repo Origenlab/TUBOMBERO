@@ -10,7 +10,8 @@ const { filas } = Astro.props;
 </div>
 <style>
   table { width:100%; border-collapse:collapse; }
-  th, td { padding:.75rem; text-align:left; border-bottom:1px solid var(--c-border); overflow-wrap:anywhere; }
+  th, td { padding:.75rem; text-align:left; border-bottom:1px solid var(--c-border); overflow-wrap:normal; word-break:normal; }
+  th { font-size: max(14px, var(--text-sm)); }
   thead { color:white; background:var(--c-ink); } tbody th { font-family:monospace; }
   .tabla-partes { max-width:100%; overflow-x:auto; }
   table { display:table; min-width:18rem; font-variant-numeric:tabular-nums; }

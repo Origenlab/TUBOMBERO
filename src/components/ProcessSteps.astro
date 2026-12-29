@@ -7,7 +7,7 @@ interface Props { eyebrow?: string; title: string; titleAccent?: string; desc?: 
 const { eyebrow = 'Cómo trabajamos', title, titleAccent, desc, body = [], steps } = Astro.props;
 const routes = [
   { href: '/contacto', label: 'Contacto para cotización', media: SERVICES[0] },
-  { href: '/productos', label: 'catálogo de equipo', media: CATEGORIES[0] },
+  { href: '/productos', label: 'Catálogo de equipo', media: CATEGORIES[0] },
   { href: '/guias', label: 'Guías de protección contra incendios', media: CATEGORIES[1] },
   { href: '/contacto', label: 'Asesoría de equipo contra incendios', media: SERVICES[3] },
 ];
@@ -23,4 +23,7 @@ const routes = [
     </ol>
   </div>
 </section>
-<style>.process-grid { list-style: none; padding: 0; margin: 0; }</style>
+<style>.process-grid { list-style: none; padding: 0; margin: 0; } @supports (grid-template-rows: subgrid) {
+    .process-grid > li { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; }
+  }
+</style>

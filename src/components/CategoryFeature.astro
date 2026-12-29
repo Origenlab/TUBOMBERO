@@ -72,9 +72,11 @@ const gallery = [imgMain, imgA, imgB];
 <section id={id} class:list={['cf', surface && 'cf--surface', compact && 'cf--compact', flip && 'cf--flip']}>
   <div class="cf__inner">
     <div>
-      <SectionHeading as={heading} eyebrow={eyebrow} title={title} titleAccent={titleAccent} desc={description} align="left" />
-      {features.length > 0 && <details class="cf__details">
+      <SectionHeading as={heading} eyebrow={eyebrow} title={title} titleAccent={titleAccent} desc={compact ? undefined : description} align="left" />
+      {compact && <p class="cf__description-large">{description}</p>}
+      {(compact || features.length > 0) && <details class="cf__details">
         <summary>Componentes y aplicaciones de {eyebrow.toLocaleLowerCase('es-MX')}</summary>
+        {compact && <p class="cf__description-small">{description}</p>}
         <ul>{features.map(f => <li><strong>{f.label}</strong>{f.desc && <span> — {f.desc}</span>}</li>)}</ul>
       </details>}
       {brands.length > 0 && <div><p>Marcas disponibles</p><ul>{brands.map(b => <li>{b.name} {b.note}</li>)}</ul></div>}
@@ -109,6 +111,23 @@ const gallery = [imgMain, imgA, imgB];
     .cf:not(.cf--compact) .cf__inner { grid-template-columns: 1fr 1fr; }
     .cf--flip .cf__gallery { order: -1; }
     .cf--compact .cf__inner { grid-template-columns: minmax(0,1fr) minmax(6rem,28%); align-items: start; }
-    .cf--compact .cf__gallery { grid-template-columns: 1fr; }
+    .cf--compact .cf__gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .cf--compact .cf__gallery :global(picture:first-child) { grid-column: 1 / -1; }
+
+  }
+  .cf--compact { padding: var(--sp-3); }
+  .cf--compact .cf__inner { gap: var(--sp-3); }
+  .cf__description-large { display:none; margin:0 0 .45rem; }
+  .cf__description-large, .cf--compact .cf__details p { font-size: var(--text-sm); line-height: var(--leading-normal); }
+  @media (min-width:800px) {
+    .cf__description-large { display:block; }
+    .cf__description-small { display:none; }
+  }
+  @media (max-width: 799px) {
+    .cf--compact { padding: var(--sp-2); }
+    .cf--compact .cf__inner { gap: .35rem; }
+    .cf--compact :global(.sech__title) { font-size: 1rem; line-height: 1.25; }
+    .cf--compact .cf__cta, .cf--compact summary { font-size: var(--text-sm); line-height: 1.3; }
+    .cf--compact .cf__gallery { gap: .25rem; }
   }
 </style>

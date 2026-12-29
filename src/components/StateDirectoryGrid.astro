@@ -1,4 +1,5 @@
 ---
+import { inicialMayuscula } from '@lib/anclas';
 import { CATEGORIES, publishedDirectoryStatePath, SERVICES } from '@config/site';
 import type { DirectoryState } from '@config/site';
 import { getGuides } from '@lib/guides';
@@ -51,13 +52,16 @@ const guides = await getGuides();
             />
           </div>
           <div class="state-directory-card__body">
-            <h3 class="state-directory-card__title">Estaciones de bomberos en {state.label}</h3>
-            <details><summary>Registros de {state.label}</summary><p class="state-directory-card__description">
-              El directorio de estaciones de bomberos en {state.label} se publicará con registros institucionales verificables. Será un punto de consulta para localizar cuerpos de bomberos y canales de atención de emergencia cuando cada ficha esté confirmada.
-            </p></details>
-            {statePath
-              ? <a class="state-directory-card__cta" href={statePath}>Directorio de bomberos en {state.label}</a>
-              : <span class="state-directory-card__cta state-directory-card__cta--disabled" aria-disabled="true">Directorio en preparación</span>}
+            <h3 id={`entidad-${state.slug}`} class="state-directory-card__title">
+              {statePath ? <a href={statePath}>Estaciones de bomberos en {state.label}</a> : <>Estaciones de bomberos en {state.label}</>}
+            </h3>
+            {!statePath && <span class="state-directory-card__cta state-directory-card__cta--disabled">Directorio en preparación</span>}
+            <details><summary aria-describedby={`entidad-${state.slug}`}>Registros</summary>
+              <p class="state-directory-card__description">
+                El directorio de estaciones de bomberos en {state.label} se publicará con registros institucionales verificables. Será un punto de consulta para localizar cuerpos de bomberos y canales de atención de emergencia cuando cada ficha esté confirmada.
+              </p>
+              {statePath && <a class="state-directory-card__cta" href={statePath}>Directorio de bomberos en {state.label}</a>}
+            </details>
           </div>
         </article>
       );
@@ -100,9 +104,9 @@ const guides = await getGuides();
     <section class="state-directory-sidebar__widget state-directory-sidebar__widget--guides">
       <p class="widget-label">Guías técnicas</p>
       <ul class="state-directory-sidebar__link-list">
-        {guides.map((guide) => guide && <li><a href={`/guias/${guide.id}`}>{guide.data.keyword}</a></li>)}
+        {guides.map((guide) => guide && <li><a href={`/guias/${guide.id}`}>{inicialMayuscula(guide.data.keyword)}</a></li>)}
       </ul>
-      <a class="state-directory-sidebar__all-link" href="/guias">guías de protección contra incendios</a>
+      <a class="state-directory-sidebar__all-link" href="/guias">Guías de protección contra incendios</a>
     </section>
 
     <section class="state-directory-sidebar__widget state-directory-sidebar__widget--contact">
@@ -168,4 +172,15 @@ const guides = await getGuides();
     .state-directory-sidebar__states { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 .6rem; }
   }
   .state-directory-sidebar a { min-height: 44px; }
+  .state-directory-card__body details { width: 100%; }
+  .state-directory-card__title a {
+    display:flex; align-items:center; min-height:44px;
+    color:var(--c-primary-dark); text-decoration:underline; text-underline-offset:.15em;
+  }
+  @media (max-width:839px) {
+    .state-directory-card__body { padding:.45rem .6rem; }
+    .state-directory-card__title { flex:1; }
+    .state-directory-card__cta--disabled { min-height:0; padding:0; border:0; }
+    .state-directory-card summary { padding:.6rem 0; }
+  }
 </style>

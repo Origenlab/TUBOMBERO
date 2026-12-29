@@ -4,3 +4,20 @@
 .prosa a { color: var(--c-primary-dark); text-underline-offset: .16em; }
 .prosa :is(table,dl) { font-variant-numeric: tabular-nums; }
 .prosa blockquote { margin-inline: 0; padding-inline-start: var(--sp-4); border-inline-start: 3px solid var(--c-primary); }
+
+/* Los enlaces de lectura conservan su subrayado también después de visitarlos. */
+:where(main, aside) :where(a:any-link) {
+  color: var(--c-primary-dark);
+  text-decoration-line: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .18em;
+}
+:where(main, aside) :where(a:hover, a:focus-visible) {
+  text-decoration-thickness: .14em;
+}
+.reticula h3 > a:any-link {
+  color: var(--c-ink);
+  font: inherit;
+  text-decoration-color: var(--c-primary);
+}
+.reticula h3 > a:is(:hover, :focus-visible) { color: var(--c-primary-dark); }

@@ -14,8 +14,8 @@ import { SECTORS, SERVICES } from '@config/site';
   <section id="servicios" class="section">
     <div class="container">
       <SectionHeading eyebrow="Servicios" title="Asesoría, instalación y mantenimiento de sistemas contra incendios" desc="Cuatro líneas de servicio que acompañan cada etapa: elegir el equipo, instalarlo, mantenerlo en condiciones y preparar a las personas que lo utilizarán." layout="duo" body={["Comprar equipo contra incendio es solo una parte de la protección de una instalación: el equipo debe elegirse bien, instalarse correctamente, mantenerse en condiciones y ser utilizado por personas preparadas.", "Las líneas de servicio de Tu Bombero se organizan alrededor de ese ciclo completo."]} />
-      <a class="service-link" href="/servicios">servicios de protección contra incendios</a>
-      <div class="reticula service-grid">{SERVICES.map((service) => <ServiceCard title={service.label} description={service.desc} image={service.image} imageAlt={service.imageAlt} href={`/servicios#${service.id}`} ctaLabel={service.cta.toLocaleLowerCase('es-MX')} />)}</div>
+      <a class="service-link" href="/servicios">Servicios de protección contra incendios</a>
+      <div class="reticula service-grid">{SERVICES.map((service) => <ServiceCard title={service.label} description={service.desc} image={service.image} imageAlt={service.imageAlt} href={`/servicios#${service.id}`} ctaLabel={service.cta} />)}</div>
     </div>
   </section>
 

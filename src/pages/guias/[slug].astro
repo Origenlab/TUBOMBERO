@@ -42,7 +42,7 @@ const imageData = image ? img(image) : undefined;
     <div class="container">
       <SectionHeading eyebrow="También te puede servir" title="Guías relacionadas" layout="simple" align="left" />
       <div class="reticula">
-        {categoryData && <CategoryCard label={categoryData.label} href={`/productos/${categoryData.slug}`} image={categoryData.image} imageAlt={categoryData.imageAlt} imagePosition={categoryData.imagePosition} badge={categoryData.tag} blurb={categoryData.description} subcategories={categoryData.subcategories} ctaLabel={categoryData.cta.toLocaleLowerCase('es-MX')} />}
+        {categoryData && <CategoryCard label={categoryData.label} href={`/productos/${categoryData.slug}`} image={categoryData.image} imageAlt={categoryData.imageAlt} imagePosition={categoryData.imagePosition} badge={categoryData.tag} blurb={categoryData.description} subcategories={categoryData.subcategories} ctaLabel={categoryData.cta} />}
         {relatedGuides.map((relatedGuide) => <ArticleCard title={relatedGuide.data.title} excerpt={relatedGuide.data.excerpt} href={`/guias/${relatedGuide.id}`} cta={`Guía de ${relatedGuide.data.keyword}`} />)}
         {relatedGuides.length + Number(Boolean(categoryData)) < 4 && <ArticleCard title="Guías de protección contra incendios" excerpt="Índice de lectura sobre protección activa y pasiva, materiales y sistemas contra incendios." href="/guias" cta="Guías técnicas de protección contra incendios" />}
       </div>
