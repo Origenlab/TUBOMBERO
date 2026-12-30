@@ -24,3 +24,8 @@ p, li { text-wrap: pretty; }
   .ccard, .ccard__body, .scard, .scard__body, .cf, .cf__content, .cf__gallery,
   .category-grid, .guide-grid, .sectors__grid, .footer__grid { min-width: 0; }
 }
+
+@media (min-width: 1024px) {
+  details[data-grupo][open] > summary { display: none; }
+  details[data-grupo][open] > [data-rotulo-escritorio] { display: block; cursor: auto; }
+}

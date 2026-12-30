@@ -74,7 +74,7 @@ const gallery = [imgMain, imgA, imgB];
     <div>
       <SectionHeading as={heading} eyebrow={eyebrow} title={title} titleAccent={titleAccent} desc={compact ? undefined : description} align="left" />
       {compact && <p class="cf__description-large">{description}</p>}
-      {(compact || features.length > 0) && <details class="cf__details">
+      {(compact || features.length > 0) && <details data-grupo class="cf__details">
         <summary>Componentes y aplicaciones de {eyebrow.toLocaleLowerCase('es-MX')}</summary>
         {compact && <p class="cf__description-small">{description}</p>}
         <ul>{features.map(f => <li><strong>{f.label}</strong>{f.desc && <span> — {f.desc}</span>}</li>)}</ul>

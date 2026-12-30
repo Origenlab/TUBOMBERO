@@ -70,6 +70,7 @@ const contentLinked = !disabled && linkContent;
 const MediaTag = contentLinked ? "a" : "div";
 // Orden alfabético (es-MX) para que todas las cards lean igual.
 const sortedSubs = [...subcategories].sort((a, b) => a.localeCompare(b, 'es-MX', { sensitivity: 'base' }));
+const rotulo = 'Incluye';
 ---
 
 <article id={id} class="ccard">
@@ -107,8 +108,9 @@ const sortedSubs = [...subcategories].sort((a, b) => a.localeCompare(b, 'es-MX',
     {blurb && <p class="ccard__desc">{blurb}</p>}
 
     {sortedSubs.length > 0 && (
-      <details class="ccard__subs-wrap">
-        <summary class="ccard__subs-label">Incluye</summary>
+      <details data-grupo class="ccard__subs-wrap">
+        <summary class="ccard__subs-label">{rotulo}</summary>
+        <p class="ccard__subs-label" data-rotulo-escritorio hidden>{rotulo}</p>
         <ul class="ccard__subs" aria-label={`Subcategorías de ${label}`}>
           {sortedSubs.map((subcategory) => (
             <li class="ccard__sub">{subcategory}</li>

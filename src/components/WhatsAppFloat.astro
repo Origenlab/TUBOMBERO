@@ -20,11 +20,9 @@ const href = waUrl(WA_MESSAGES[message])
 </a></aside>)}
 
 <script>
-  (() => {
-    const button = document.querySelector<HTMLElement>('.wa-float')
-    if (!button) return
-    const targets = document.querySelectorAll('main a, main button, main input, main select, main textarea, main summary, main label, #cotizar, footer')
-    const controls = Array.from(targets)
+  const button = document.querySelector<HTMLElement>('.wa-float')
+  if (button) {
+    const controls = [...document.querySelectorAll('main :is(a,button,input,select,textarea,summary,label),#cotizar,footer')]
     const collides = (a: DOMRect, b: DOMRect) => b.width && b.height && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
     function update() {
       const box = button!.getBoundingClientRect()
@@ -32,11 +30,9 @@ const href = waUrl(WA_MESSAGES[message])
     }
     update()
     document.fonts.ready.then(update)
-    addEventListener('load', update)
     document.addEventListener('toggle', update, true)
-    addEventListener('scroll', update, {passive:true})
-    addEventListener('resize', update)
-  })()
+    for (const event of ['load', 'scroll', 'resize']) addEventListener(event, update)
+  }
 </script>
 <style>
   .wa-float.is-hidden { visibility: hidden; pointer-events: none; }

@@ -4,13 +4,15 @@ import { SECTORS } from '@config/site';
 interface Item { slug: string; summary: string; points: string[]; links: { label: string; href: string }[] }
 interface Props { items: Item[] }
 const { items } = Astro.props;
+const rotulo = 'Puntos de atención';
 ---
 <div class="reticula sector-details">
   {items.map((item) => {
     const sector = SECTORS.find((entry) => entry.slug === item.slug);
     if (!sector) return null;
     return <CategoryCard id={`sector-${item.slug}`} label={sector.label} image={sector.image} imageAlt={sector.imageAlt} blurb={item.summary} href="/contacto" ctaLabel="Cotización del proyecto" linkContent={false}>
-      <details><summary class="points-label">Puntos de atención</summary>
+      <details data-grupo><summary class="points-label">{rotulo}</summary>
+      <p class="points-label" data-rotulo-escritorio hidden>{rotulo}</p>
       <ul class="points">{item.points.map((point) => <li>{point}</li>)}</ul>
       <ul class="links" aria-label={`Enlaces de ${sector.label}`}>
         {item.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}

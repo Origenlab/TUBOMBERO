@@ -126,6 +126,22 @@ const GUIDE_CSS = `.hbg,.bcg{background:var(--c-surface);border-bottom:1px solid
     <ExploreNext />
   </main>
 
+  <script>
+    const escritorio = matchMedia('(width >= 1024px)');
+    for (const grupo of document.querySelectorAll<HTMLDetailsElement>('[data-grupo]')) {
+      let movil = grupo.open;
+      const ajustar = () => {
+        if (escritorio.matches) {
+          movil = grupo.open;
+          grupo.open = true;
+        } else {
+          grupo.open = movil;
+        }
+      };
+      ajustar();
+      escritorio.addEventListener('change', ajustar);
+    }
+  </script>
   <Footer />
   <WhatsAppFloat />
 </BaseLayout>

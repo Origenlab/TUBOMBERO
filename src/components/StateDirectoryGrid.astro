@@ -56,7 +56,7 @@ const guides = await getGuides();
               {statePath ? <a href={statePath}>Estaciones de bomberos en {state.label}</a> : <>Estaciones de bomberos en {state.label}</>}
             </h3>
             {!statePath && <span class="state-directory-card__cta state-directory-card__cta--disabled">Directorio en preparación</span>}
-            <details><summary aria-describedby={`entidad-${state.slug}`}>Registros</summary>
+            <details data-grupo><summary aria-describedby={`entidad-${state.slug}`}>Registros</summary>
               <p class="state-directory-card__description">
                 El directorio de estaciones de bomberos en {state.label} se publicará con registros institucionales verificables. Será un punto de consulta para localizar cuerpos de bomberos y canales de atención de emergencia cuando cada ficha esté confirmada.
               </p>

@@ -51,7 +51,7 @@ for (const caudal of [undefined, ...filtrosCaudal]) {
         formats={['avif','webp']} fallbackFormat="avif" sizes="(min-width:1024px) 30vw, (min-width:768px) 46vw, 92vw" loading="lazy" />
         </figure>
       <span>{p.data.marca}</span><h3>{p.data.nombre}</h3>
-      <details><summary>Datos de {p.data.modelo}</summary><p>{p.data.resumen}</p>
+      <details data-grupo><summary>Datos de {p.data.modelo}</summary><p>{p.data.resumen}</p>
       <dl>{p.data.datosClave.slice(0,3).map(d => <div><dt>{d.campo}</dt><dd>{d.valor}</dd></div>)}</dl></details>
       <a href={`${familia.href}/${p.id}`}>{p.data.nombre}</a>
     </li>)}
