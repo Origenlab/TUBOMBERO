@@ -25,6 +25,7 @@
 
 import { SITE } from "@config/site";
 import { buildMeta, buildSchema, serializeJsonLd, buildKeywordTitle, buildKeywordDescription, type PageType, type SchemaData } from "@lib/seo";
+import titulos from '../config/titulos.json';
 import '@fontsource-variable/inter';
 
 // Tokens de diseño (FUENTE ÚNICA, C2). Se importa UNA sola vez aquí — todo el
@@ -86,7 +87,10 @@ const ogType = pageType === "article" || pageType === "techArticle" ? "article" 
 // genera con la tripleta (kw1 | kw2 | kw3, sin marca) y la description se obliga
 // a abrir con kw1. Si no, se usan title/description tal cual (compatibilidad).
 const hasKw = Array.isArray(keywords) && keywords.length > 0;
-const resolvedTitle = hasKw ? buildKeywordTitle(keywords!) : title;
+// Título de Google por ruta (búsqueda real). Si la ruta no está en el mapa, se usa el de la página.
+const rutaTitulo = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+const tituloBuscado = (titulos as Record<string, string>)[rutaTitulo];
+const resolvedTitle = tituloBuscado ?? (hasKw ? buildKeywordTitle(keywords!) : title);
 const resolvedDescription = hasKw
   ? buildKeywordDescription(keywords!, description ?? SITE.seo?.description ?? "")
   : description;
