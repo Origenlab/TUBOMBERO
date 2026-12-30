@@ -1,4 +1,5 @@
 ---
+import CreditoWeb from './CreditoWeb.astro';
 import { inicialMayuscula } from '@lib/anclas';
 import Icon from '@components/Icon.astro';
 import { SITE, CONTACT, PRODUCT_CATEGORIES, SERVICES, SECTORS, LEGAL, SOCIAL, contactAnchor, contextualCta, waUrl, telUrl, WA_MESSAGES } from '@config/site';
@@ -86,7 +87,7 @@ const isCurrent = (href: string) => currentPath === href ? 'page' as const : und
   {SOCIAL.length > 0 && <nav class="container" aria-label="Redes sociales">{SOCIAL.map(link => <a href={link.url} rel="noopener nofollow">{link.label}</a>)}</nav>}
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
-      <p>© {currentYear} {SITE.name}. Todos los derechos reservados.</p>
+      <p>© {currentYear} {SITE.name}. Todos los derechos reservados. <CreditoWeb /></p>
       <nav aria-label="Enlaces legales">{LEGAL.map((item) => <a href={item.href} aria-current={isCurrent(item.href)}>{item.label}</a>)}</nav>
       <a class="footer__top" href="#main-content">Contenido principal<Icon name="arrow-up" size={16} /></a>
     </div>
