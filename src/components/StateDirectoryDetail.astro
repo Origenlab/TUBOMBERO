@@ -1,4 +1,5 @@
 ---
+import BannerLateral from './BannerLateral.astro';
 import { inicialMayuscula } from '@lib/anclas';
 import { CATEGORIES, DIRECTORY_STATES, directoryStatePath, SERVICES, stationsForDirectoryState, stateDirectoryMetaDescription } from '@config/site';
 import type { DirectoryState } from '@config/site';
@@ -145,6 +146,8 @@ const description = stateDirectoryMetaDescription(state.label);
           </ul>
           <a class="state-detail-sidebar__action" href="/guias">Guías de protección contra incendios</a>
         </section>
+
+        <BannerLateral apilaHasta={1179} />
       </aside>
     </div>
   </section>

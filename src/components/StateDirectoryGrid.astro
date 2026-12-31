@@ -1,4 +1,5 @@
 ---
+import BannerLateral from './BannerLateral.astro';
 import { inicialMayuscula } from '@lib/anclas';
 import { CATEGORIES, publishedDirectoryStatePath, SERVICES } from '@config/site';
 import type { DirectoryState } from '@config/site';
@@ -108,6 +109,8 @@ const guides = await getGuides();
       </ul>
       <a class="state-directory-sidebar__all-link" href="/guias">Guías de protección contra incendios</a>
     </section>
+
+    <BannerLateral apilaHasta={1179} />
 
     <section class="state-directory-sidebar__widget state-directory-sidebar__widget--contact">
       <p>¿Buscas equipo para tu instalación?</p>

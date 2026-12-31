@@ -1,4 +1,5 @@
 ---
+import BannerLateral from '../components/BannerLateral.astro';
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import { Picture } from 'astro:assets';
@@ -47,7 +48,10 @@ const secciones = [
       </nav>}
       <slot />
     </article>
-    <BlogSidebar resumen={excerpt} equipo={commerce} related={related.map(g => ({href: `/guias/${g.id}`, title: g.data.title}))} />
+    <div class="lateral">
+      <BlogSidebar resumen={excerpt} equipo={commerce} related={related.map(g => ({href: `/guias/${g.id}`, title: g.data.title}))} />
+      <BannerLateral excluir={[commerce.href]} apilaHasta={899} />
+    </div>
   </div>
 </section>
 <slot name="preguntas" />
@@ -63,6 +67,7 @@ const secciones = [
   .articulo { display: grid; align-items: start; gap: var(--sp-6); }
   #indice a { display: inline-flex; align-items:center; min-height:44px; }
   .articulo > * { min-width: 0; }
+  .lateral { display: grid; gap: var(--sp-5); }
   .articulo :global(img) { max-width: 100%; height: auto; }
   .cierre-guia a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 1.5rem; }
   @media (min-width: 900px) { .articulo { grid-template-columns: minmax(0,1fr) minmax(20rem,24rem); } }
